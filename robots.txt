@@ -12,3 +12,7 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://alannedias.com/sitemap.xml
+
+# ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
