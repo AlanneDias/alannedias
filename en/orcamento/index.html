@@ -1274,5 +1274,8 @@ html[data-theme="light"] .studio-footer-links a:focus-visible { color: #303030; 
 html[data-theme="light"] .studio-cta-secondary:hover { color: #303030 !important; -webkit-text-fill-color: #303030 !important; }
 html[data-theme="light"] header.top .eyebrow { color: #303030 !important; }
 </style>
-</body>
+<script id="quote-funnel-events">(function(){var seen={};function g(n,p){if(typeof gtag==='function')gtag('event',n,p)}function svc(){return (location.hash||'').replace('#','')||'geral'}
+document.addEventListener('change',function(e){var i=e.target;if(!i||i.tagName!=='INPUT'||!i.checked)return;var l=i.closest('label');var item=l?(l.textContent||'').replace(/\s+/g,' ').trim().slice(0,60):i.name;var k=svc()+'|'+item;if(seen[k])return;seen[k]=1;g('quote_select',{service:svc(),item:item,page_path:location.pathname});},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#copiar');if(b)g('quote_copy',{service:svc(),page_path:location.pathname});},true);
+var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script></body>
 </html>
