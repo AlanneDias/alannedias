@@ -504,7 +504,17 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
 <link rel="alternate" hreflang="x-default" href="https://alannedias.com/">
 <script src="/assets/studio-language.js" defer></script>
 <script defer src="/studio-analytics.js"></script>
-</head>
+<style id="mobile-home-menu">@media (max-width:760px){
+html body nav.dock{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100vw - 16px)!important;max-width:420px!important;box-sizing:border-box!important;justify-content:space-between!important;gap:2px!important;padding:4px!important}
+html body nav.dock>a{flex:1 1 auto!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10px!important;letter-spacing:.04em!important;text-align:center!important;justify-content:center!important}
+html body .studio-language-tab,html body > #studio-theme-toggle{position:absolute!important;top:15px!important;bottom:auto!important;transform:none!important;width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;gap:0!important;border-radius:50%!important;border-right-width:1px!important;border-right-style:solid!important;box-shadow:none!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;writing-mode:horizontal-tb!important}
+html body > #studio-theme-toggle{right:108px!important}
+html body .studio-language-tab{right:146px!important}
+html body .studio-language-tab__currency,html body > #studio-theme-toggle .theme-label{display:none!important}
+html body > #studio-theme-toggle{display:flex!important}html body > #studio-theme-toggle .theme-icon{margin:0!important;width:14px!important;height:14px!important;flex:0 0 14px!important;line-height:0!important;position:static!important;transform:none!important}
+html body .studio-language-tab__code{border:0!important;width:auto!important;height:auto!important;font-size:10px!important}
+}
+@media (max-width:340px){html body .studio-language-tab{display:none!important}}</style></head>
 <body>
 <a class="studio-language-tab" data-studio-language href="/" lang="pt-BR" hreflang="pt-BR" aria-label="Português e preços em reais" title="Português e preços em reais">
   <span class="studio-language-tab__code" aria-hidden="true">PT</span>
