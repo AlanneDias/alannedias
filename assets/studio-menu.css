@@ -180,3 +180,26 @@ html[data-theme="light"] .studio-language-tab:hover {
     gap: 4px;
   }
 }
+
+/* Menu com 6 links (inclui Orçamento): uma linha só em qualquer largura. */
+.studio-menu__links:has(> a:nth-child(6)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(100%, 600px);
+}
+
+@media (max-width: 760px) {
+  .studio-menu__links:has(> a:nth-child(6)) {
+    width: min(100%, calc(100vw - 16px));
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.4fr);
+    gap: 2px;
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .studio-menu__links:has(> a:nth-child(6)) {
+    font-size: 8.5px;
+    gap: 1px;
+  }
+}
