@@ -160,7 +160,13 @@ html.menu-aberto #studio-theme-toggle{z-index:30}
   .studio-footer{padding-bottom:90px}
 }
 </style>
-</head>
+<style id="mobile-side-tabs">@media (max-width:760px){
+.studio-language-tab,html body > #studio-theme-toggle,html body #journal-theme.floating-tab{position:absolute!important;top:100px!important;bottom:auto!important;transform:none!important;flex-direction:row!important;writing-mode:horizontal-tb!important;width:auto!important;min-width:0!important;min-height:0!important;height:30px!important;padding:0 10px!important;gap:6px!important;border-radius:999px!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
+.studio-language-tab{right:112px!important;border-right-width:1px!important;border-right-style:solid!important}
+html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12px!important}
+.studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
+.studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
+}</style></head>
 <body>
 <div class="page">
   <div class="frame">
