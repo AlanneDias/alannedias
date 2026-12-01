@@ -31,13 +31,6 @@
 #studio-theme-toggle .theme-icon::before{content:"";display:block;width:14px;height:14px;border:1.7px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-sizing:border-box}
 html[data-theme="light"] #studio-theme-toggle .theme-icon::before{background:transparent}
 </style>
-<style id="black-friday-20-studio">
-.opt .p{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-.opt .bf-price-old{color:var(--muted);opacity:.8;text-decoration:line-through;font-size:12px;letter-spacing:.04em}
-.opt .bf-price-new{font-size:15px;font-weight:500;color:#FF2D95;letter-spacing:.04em}
-.opt .bf-price-suffix{font-size:11px;color:var(--soft);font-weight:300;letter-spacing:.02em}
-.bf-total-original{display:block;color:var(--muted);font-size:14px;letter-spacing:.04em;margin-top:2px}
-</style>
 <style id="studio-shared-footer-buttons">
 /* Mesma identidade para o rodapé e botões em todas as páginas. */
 .studio-footer{box-sizing:border-box;width:100%;max-width:1416px;margin:0 auto;padding:36px max(38px,env(safe-area-inset-left,0px)) 48px;color:var(--muted,#92908C);border-top:1px solid var(--line,#292929);background:transparent;font-family:'Jost',Arial,sans-serif}
@@ -77,73 +70,6 @@ body{min-height:100vh;min-height:100dvh}
  document.documentElement.style.backgroundColor=color;
 })();
 </script>
-<style id="studio-bf-banner-css">
-/* Identidade visual editorial: sem emojis, rosa pontual, letras leves. */
-.studio-bf-banner{position:relative;z-index:90;display:block;box-sizing:border-box;width:100%;margin:0;padding:0;background:#0A0A0A;color:#F2F0EC;border-bottom:1px solid rgba(255,255,255,.12);font-family:'Jost',Arial,sans-serif}
-.studio-bf-banner[hidden]{display:none!important}
-.studio-bf-banner *{box-sizing:border-box}
-.studio-bf-banner-inner{max-width:1416px;min-height:82px;margin:auto;display:flex;align-items:center;justify-content:center;gap:clamp(16px,2vw,32px);padding:15px 54px;position:relative}
-.studio-bf-copy{display:flex;flex-flow:row wrap;align-items:center;justify-content:center;column-gap:22px;row-gap:3px;margin:0!important;color:#F2F0EC!important;text-align:center;line-height:1.3}
-.studio-bf-intro{font-size:10px;letter-spacing:.15em;font-weight:400;color:#F2F0EC}
-.studio-bf-copy strong{font:300 clamp(17px,2.2vw,29px)/1.15 'Josefin Sans',sans-serif;letter-spacing:.055em;white-space:nowrap}
-.studio-bf-copy strong span{color:#FF2D95;font-weight:300}
-.studio-bf-copy small{font-size:10px;letter-spacing:.11em;color:#B6B6B6;white-space:nowrap}
-.studio-bf-link{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:8px 15px;border:1px solid #FF2D95;border-radius:999px;background:transparent;color:#FF2D95!important;text-decoration:none;font:500 10px/1.2 'Jost',Arial,sans-serif;letter-spacing:.08em;white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s}
-.studio-bf-link:hover{background:#FF2D95;color:#0A0A0A!important}
-.studio-bf-close{position:absolute!important;right:12px;top:50%;transform:translateY(-50%);width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:50%!important;background:transparent!important;color:#F2F0EC!important;box-shadow:none!important;cursor:pointer!important;line-height:1!important}
-.studio-bf-close span{font:300 25px/1 Arial,sans-serif}
-.studio-bf-close:hover{border-color:#FF2D95!important;color:#FF2D95!important}
-.studio-bf-close:focus-visible,.studio-bf-link:focus-visible{outline:2px solid #FF2D95;outline-offset:3px}
-@media(max-width:760px){
- .studio-bf-banner-inner{min-height:94px;flex-direction:column;gap:9px;padding:14px 46px 14px 14px}
- .studio-bf-copy{flex-direction:column;align-items:center;gap:4px}
- .studio-bf-intro{font-size:9px;letter-spacing:.1em}
- .studio-bf-copy strong{font-size:clamp(17px,5vw,24px);letter-spacing:.025em}
- .studio-bf-copy small{font-size:9px;letter-spacing:.065em;white-space:normal}
- .studio-bf-link{min-height:29px;padding:6px 13px;font-size:9px}
- .studio-bf-close{right:8px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
-}
-</style>
-<style id="studio-bf-centered-display">
-/* Modal editorial, centralizado na tela (não mais uma faixa no topo). */
-body > #studio-black-friday-banner{
- position:fixed!important;left:50%!important;top:50%!important;bottom:auto!important;right:auto!important;
- transform:translate(-50%,-50%)!important;z-index:9999!important;
- width:min(660px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
- border:1px solid #FF2D95!important;border-radius:6px!important;
- background:#0A0A0A!important;box-shadow:0 16px 70px rgba(0,0,0,.36)!important;
-}
-body > #studio-black-friday-banner[hidden]{display:none!important}
-body > #studio-black-friday-banner .studio-bf-banner-inner{
- width:100%!important;min-height:260px!important;display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;
- padding:42px 40px 36px!important;gap:23px!important;
-}
-body > #studio-black-friday-banner .studio-bf-copy{
- display:flex!important;flex-direction:column!important;gap:12px!important;text-align:center!important;
- align-items:center!important;justify-content:center!important;
-}
-body > #studio-black-friday-banner .studio-bf-intro{font-size:clamp(11px,1.5vw,14px)!important;letter-spacing:.17em!important}
-body > #studio-black-friday-banner .studio-bf-copy strong{
- display:block!important;font:200 clamp(24px,4.4vw,42px)/1.13 'Josefin Sans',sans-serif!important;
- letter-spacing:.045em!important;white-space:normal!important;
-}
-body > #studio-black-friday-banner .studio-bf-copy small{font-size:clamp(10px,1.5vw,12px)!important;letter-spacing:.11em!important;white-space:normal!important}
-body > #studio-black-friday-banner .studio-bf-link{min-height:42px!important;padding:10px 25px!important}
-body > #studio-black-friday-banner .studio-bf-close{
- top:14px!important;right:14px!important;transform:none!important;
- width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
-}
-@media(max-width:760px){
- body > #studio-black-friday-banner{width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important}
- body > #studio-black-friday-banner .studio-bf-banner-inner{
-  min-height:242px!important;padding:50px 20px 30px!important;gap:18px!important;
- }
- body > #studio-black-friday-banner .studio-bf-intro{font-size:10px!important;letter-spacing:.11em!important}
- body > #studio-black-friday-banner .studio-bf-copy strong{font-size:clamp(22px,7vw,31px)!important}
- body > #studio-black-friday-banner .studio-bf-copy small{font-size:10px!important}
-}
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://alannedias.com/en/orcamento/#webpage","url":"https://alannedias.com/en/orcamento/","name":"Quote for Monograms, Brand Identities and Websites | Alanne Dias","description":"Build a quote for a custom monogram, a business or wedding identity, or a website. Review your estimate and send it through WhatsApp.","inLanguage":"en","isPartOf":{"@id":"https://alannedias.com/#website"},"about":{"@id":"https://alannedias.com/#studio"}}</script>
 <style id="studio-unified-theme-and-cleanup">
 /* O mesmo controle de tema da Home, sempre na lateral direita. */
@@ -183,34 +109,6 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
   <span class="studio-language-tab__code" aria-hidden="true">PT</span>
   <span class="studio-language-tab__currency" aria-hidden="true">BRL</span>
 </a>
-<aside class="studio-bf-banner" id="studio-black-friday-banner" aria-label="Black Friday promotion">
-  <div class="studio-bf-banner-inner">
-    <p class="studio-bf-copy"><span class="studio-bf-intro">BLACK FRIDAY IS HERE!</span><strong>DESIGN SERVICES <span>20% OFF</span></strong><small>THROUGH NOVEMBER 30 · DESIGN SERVICES</small></p>
-    <a class="studio-bf-link" href="#tabs">EXPLORE THE OFFER</a>
-    <button class="studio-bf-close" id="studio-black-friday-close" type="button" aria-label="Dismiss the Black Friday offer"><span aria-hidden="true">×</span></button>
-  </div>
-</aside>
-<script id="studio-bf-dismiss">
-(function(){
-  var banner=document.getElementById('studio-black-friday-banner');
-  var close=document.getElementById('studio-black-friday-close');
-  if(!banner||!close)return;
-  try{if(sessionStorage.getItem('studio-black-friday-dismissed')==='1'){banner.hidden=true;}}catch(e){}
-  var apply=banner.querySelector('.studio-bf-link');
-  if(apply)apply.addEventListener('click',function(event){
-    const tabs = document.getElementById('tabs');
-    if(!tabs) return;
-    event.preventDefault();
-    close.click();
-    tabs.scrollIntoView();
-    tabs.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
-  });
-  close.addEventListener('click',function(){
-    banner.hidden=true;
-    try{sessionStorage.setItem('studio-black-friday-dismissed','1');}catch(e){}
-  });
-})();
-</script>
 
 <button id="studio-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">LIGHT</span></button>
 <script>
@@ -419,7 +317,6 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
   </div>
 </nav>
 <div class="wrap">
-<p class="eyebrow" style="margin:12px 0 24px;color:#FF2D95">BLACK FRIDAY · 20% OFF DESIGN SERVICES THROUGH NOVEMBER 30, 2026 · HOSTING EXCLUDED.</p>
   <header class="top">
     <p class="eyebrow">BRAND &amp; WEB DESIGNER</p>
     <h1>Build your project</h1>
@@ -435,7 +332,6 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       <ul class="lines" id="linhas"></ul>
       <div class="total">
         <span class="small">ESTIMATED UPFRONT TOTAL</span>
-        <del class="bf-total-original" id="total-original"></del>
         <span class="big" id="total" aria-live="polite" aria-atomic="true">BRL 0.00</span>
         <span class="pix" id="pix"></span>
         <span class="small" id="fx-note">USD amounts are estimates. I’ll confirm the final price on WhatsApp.</span>
@@ -561,8 +457,8 @@ const CATS = [
    urgencia:false},
   {id:'site', nome:'WEBSITES', titulo:'Websites',
    base:[
-     {id:'inst', n:'Business website', d:'A website to introduce your business, with services, photos, testimonials and a WhatsApp button. Suited to client-facing businesses that work by quote, including law firms, architects, interior designers, engineers and clinics.', p:720, referencia:900, mes:60, ano:800, inclui:0, tag:'BLACK FRIDAY −20%'},
-     {id:'loja', n:'Interactive catalog with WhatsApp orders', d:'A custom storefront for up to 25 products, with a cart and orders sent through WhatsApp. Inventory automation, payment integrations and custom features are quoted separately.', p:1120, referencia:1400, mes:97, ano:970, inclui:0, tag:'BLACK FRIDAY −20%'}, {id:'lojaonline', n:'Online store with checkout', d:'An online store with checkout and online payments. A custom quote covers integrations, platform fees, inventory, shipping and the final scope.', p:1800, referencia:2250, aPartir:true, mes:97, ano:970, inclui:0, tag:'BLACK FRIDAY −20%'}],
+     {id:'inst', n:'Business website', d:'A website to introduce your business, with services, photos, testimonials and a WhatsApp button. Suited to client-facing businesses that work by quote, including law firms, architects, interior designers, engineers and clinics.', p:900, mes:60, ano:800, inclui:0},
+     {id:'loja', n:'Interactive catalog with WhatsApp orders', d:'A custom storefront for up to 25 products, with a cart and orders sent through WhatsApp. Inventory automation, payment integrations and custom features are quoted separately.', p:1400, mes:97, ano:970, inclui:0}, {id:'lojaonline', n:'Online store with checkout', d:'An online store with checkout and online payments. A custom quote covers integrations, platform fees, inventory, shipping and the final scope.', p:2250, aPartir:true, mes:97, ano:970, inclui:0}],
      
      
    itens:null, extras:[], urgencia:false,
@@ -570,17 +466,6 @@ const CATS = [
 ];
 
 
-/* Promoção: 20% nos serviços de criação, inclusive opcionais.
-   Sites já têm desconto aplicado; não descontar duas vezes.
-   Hospedagem e manutenção permanecem em seus valores contratados. */
-const BF_RATE = 0.8;
-const BF_PRICE = value => Math.round(value*BF_RATE*100)/100;
-CATS.forEach(category => {
-  if(category.id==='site') return;
-  category.base.forEach(item=>{item.referencia=item.p;item.p=BF_PRICE(item.p);item.tag='BLACK FRIDAY −20%';});
-  category.extras.forEach(item=>{item.referencia=item.p;item.p=BF_PRICE(item.p);});
-  if(category.extraP){category.extraPReferencia=category.extraP;category.extraP=BF_PRICE(category.extraP);}
-});
 
 const FOTOS = {
   monograma:{slides:[{t:'ON SKIN · CLIENT TATTOOS', it:[['/img/key-alves.jpg','Client showing a monogram tattoo on their arm','50% 35%'],['/img/ig-casal.jpg','Couple with matching tattoos'],['/img/pele6.jpg','Several monograms tattooed on a forearm'],['/img/ig-braco.jpg','My first monogram design used as a tattoo'],['/img/pele8.jpg','Two friends showing their monogram tattoos'],['/img/ig-costela.jpg','Monogram tattoo on the ribs'],['/img/pele13.jpg','Family members with matching arm tattoos'],['/img/tat2.jpg','Monogram tattoo'],['/img/tat4.jpg','Monogram tattoo'],['/img/tat6.jpg','Monogram tattoo'],['/img/tat7.jpg','Monogram tattoo'],['/img/tat9.jpg','Monogram tattoo'],['/img/tat11.jpg','Monogram tattoo'],['/img/tat12.jpg','Monogram tattoo'],['/img/tat13.jpg','Monogram tattoo'],['/img/tat51.jpg','Monogram tattoo']]},{t:'SELECTED MONOGRAM DESIGNS', mono:true, it:[[29,'Robinson'],[30,'Tábata e Ton'],[31,'Gilmara'],[32,'Juliana'],[33,'Fábio'],[34,'Bernardo'],[35,'Cabelludo'],[36,'Yasmin'],[37,'Júlia'],[38,'Ana Júlia'],[39,'Gustavo']].map(([n,nome])=>['/img/gal'+n+'.jpg',nome])}], capa:'/img/key-alves.jpg', alt:'Client showing a monogram tattoo on their arm', leg:'ON SKIN · MONOGRAM', pos:'50% 35%', ex:[['/img/pele6.jpg','Several monograms tattooed on a forearm'],['/img/pele8.jpg','Two friends showing their monogram tattoos'],['/img/pele13.jpg','Family members with matching monogram tattoos']],
@@ -695,12 +580,7 @@ function opt(type,name,checked,disabled,n,d,p,tag,on){
   const a=document.createElement('span'); a.className='n'; a.textContent=n; l.appendChild(a);
   if(d){const b=document.createElement('span'); b.className='d'; b.textContent=d; l.appendChild(b);}
   const c=document.createElement('span'); c.className='p';
-  if(p && typeof p==='object' && p.novo!==undefined){
-    const before=document.createElement('del'); before.className='bf-price-old'; before.textContent=p.antigo;
-    const now=document.createElement('strong'); now.className='bf-price-new'; now.textContent=p.novo;
-    c.append(before,now);
-    if(p.sufixo){const suffix=document.createElement('span'); suffix.className='bf-price-suffix';suffix.textContent=p.sufixo;c.appendChild(suffix);}
-  }else{c.textContent=p;} l.appendChild(c);
+  c.textContent=p; l.appendChild(c);
   return l;
 }
 
@@ -793,7 +673,7 @@ function renderSteps(c,s,P){
   let n=1;
   const s1=step(n+++'. Choose a '+(c.id==='site'?'website type':'package'), c.base.length>1?'Choose one option':'');
   const g1=document.createElement('div'); g1.className='opts';
-  c.base.forEach(b=>g1.appendChild(opt('radio','base-'+c.id,s.base===b.id,false,b.n,b.d,{antigo:price(b.referencia||b.p),novo:'BLACK FRIDAY '+(b.aPartir?'FROM ':'')+price(b.p),sufixo:b.mes?' + monthly or annual hosting':''},b.tag,()=>{s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
+  c.base.forEach(b=>g1.appendChild(opt('radio','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'FROM ':'')+price(b.p)+(b.mes?' + monthly or annual hosting':''),b.tag,()=>{s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
   if(s.base){const lim=document.createElement('button'); lim.type='button'; lim.className='btn ghost lim'; lim.textContent='CLEAR SELECTION'; lim.dataset.quoteFocus='clear-choice'; lim.onclick=()=>{st[c.id]={base:null,itens:[],extras:[],urg:false}; render('clear-choice');}; s1.appendChild(g1); s1.appendChild(lim);} else s1.appendChild(g1);
   P.appendChild(s1);
 
@@ -801,12 +681,12 @@ function renderSteps(c,s,P){
   if(c.plano){ const sp=step(n+++'. Hosting and maintenance', b?'Choose monthly or annual billing':'Choose a website type first'); const gp=document.createElement('div'); gp.className='opts'; gp.appendChild(opt('radio','pg-'+c.id,!!b&&s.pg!=='ano',!b,'Design + monthly hosting','Pay for the website design upfront, then pay monthly for hosting and maintenance.',b?(b.aPartir?'From ':'')+price(b.p)+' + '+price(b.mes)+'/month':'',null,()=>{s.pg='mes'; render();})); gp.appendChild(opt('radio','pg-'+c.id,!!b&&s.pg==='ano',!b,'Design + annual hosting','Pay for the website design and the first year of hosting and maintenance upfront.'+(b&&b.mes*12>b.ano?' You save with the annual plan: '+price(b.mes*12-b.ano)+'.':''),b?(b.aPartir?'From ':'')+price(b.p)+' + '+price(b.ano)+'/year':'',null,()=>{s.pg='ano'; render();})); sp.appendChild(gp); P.appendChild(sp); } if(c.itens && b && b.inclui){
     const ativo = b && b.inclui;
     const usados=s.itens.length;
-    const sub = !ativo ? 'Available with the visual identity package' : (usados<b.inclui ? usados+' of '+b.inclui+' included pieces selected · choose the rest later' : 'Additional pieces: '+price(c.extraP)+' each during Black Friday (regular price '+price(c.extraPReferencia||c.extraP)+')');
+    const sub = !ativo ? 'Available with the visual identity package' : (usados<b.inclui ? usados+' of '+b.inclui+' included pieces selected · choose the rest later' : 'Additional pieces: '+price(c.extraP)+' each');
     const s2=step(n+++'. Choose your pieces', sub);
     const g2=document.createElement('div'); g2.className='opts';
     c.itens.forEach(([it,title,desc])=>{
       const idx=s.itens.indexOf(it); const marcado=idx>-1;
-      const appPromo={antigo:'+ '+price(c.extraPReferencia||c.extraP),novo:'+ '+price(c.extraP)};
+      const appPromo='+ '+price(c.extraP);
       const preco = !ativo ? '' : marcado ? (idx<b.inclui? 'INCLUDED '+(idx+1)+' OF '+b.inclui : appPromo) : (usados<b.inclui? 'INCLUDED' : appPromo);
       g2.appendChild(opt('checkbox','it-'+c.id,marcado,!ativo,title,desc,preco,null,e=>{ if(e.target.checked) s.itens.push(it); else s.itens.splice(s.itens.indexOf(it),1); render();}));
     });
@@ -815,7 +695,7 @@ function renderSteps(c,s,P){
   if(c.extras.length){
     const s3=step(n+++'. Extras', 'Optional');
     const g3=document.createElement('div'); g3.className='opts';
-    c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'',{antigo:'+ '+price(e.referencia||e.p),novo:'+ '+price(e.p)},null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
+    c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'','+ '+price(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
     s3.appendChild(g3);
     if(c.urgencia){const t=document.createElement('label'); t.className='toggle'; t.innerHTML='<input type="checkbox"> My wedding is less than 45 days away · +30% rush fee'; const i=t.querySelector('input'); i.checked=s.urg; i.disabled=!s.base; i.dataset.quoteFocus='urgencia'; i.onchange=()=>{s.urg=i.checked; render();}; s3.appendChild(t);}
     P.appendChild(s3);
@@ -834,21 +714,10 @@ function resumoTexto(){
 }
 
 function renderResumo(){
-  const L=document.getElementById('linhas'); L.innerHTML=''; let T=0, originalTotal=0;
+  const L=document.getElementById('linhas'); L.innerHTML=''; let T=0;
   CATS.forEach(c=>{const r=custo(c); if(!r.total) return; const g=document.createElement('li'); g.className='grp'; g.textContent=c.titulo.toUpperCase(); L.appendChild(g);
     r.linhas.forEach(([n,v,lab,aPartir,monthly])=>{const li=document.createElement('li'); const a=document.createElement('span'); a.textContent=n; const b=document.createElement('span'); b.textContent=v?(aPartir?'From ':'')+price(v):monthly?price(monthly)+'/month':(lab||''); li.append(a,b); L.appendChild(li);}); T+=r.total;
-    const selected=c.base.find(x=>x.id===st[c.id].base);
-    if(selected){
-      let baseOriginal=selected.referencia||selected.p;
-      baseOriginal+=Math.max(0,st[c.id].itens.length-selected.inclui)*(c.extraPReferencia||c.extraP||0);
-      st[c.id].extras.forEach(id=>{const item=c.extras.find(x=>x.id===id);if(item)baseOriginal+=item.referencia||item.p;});
-      if(c.urgencia&&st[c.id].urg)baseOriginal+=emCentavos(baseOriginal*.3);
-      if(c.plano&&st[c.id].pg==='ano')baseOriginal+=selected.ano;
-      originalTotal+=baseOriginal;
-    }
   });
-  const oldTotalEl=document.getElementById('total-original');
-  if(oldTotalEl)oldTotalEl.textContent=T&&originalTotal>T?'Regular price: '+price(originalTotal):'';
   if(!T){const e=document.createElement('li'); e.className='empty'; e.textContent='Choose a package to see an estimate.'; L.appendChild(e);}
   const prefixo = temPrecoInicial() ? 'From ' : '';
   document.getElementById('total').textContent=prefixo+price(T);
@@ -1403,7 +1272,6 @@ window.addEventListener('resize',mount);
 html[data-theme="light"] .studio-footer-links a:hover,
 html[data-theme="light"] .studio-footer-links a:focus-visible { color: #303030; }
 html[data-theme="light"] .studio-cta-secondary:hover { color: #303030 !important; -webkit-text-fill-color: #303030 !important; }
-html[data-theme="light"] .opt .bf-price-new { color: #303030; }
 html[data-theme="light"] header.top .eyebrow { color: #303030 !important; }
 </style>
 </body>
