@@ -42,3 +42,8 @@ html body .entry>p.eyebrow,
 html body main>p.eyebrow,
 html body main figure>figcaption,
 html body .journal-kicker{display:none!important}
+
+/* Título principal (h1) padrão: uma cor, uma linha por palavra, mesmo tamanho e espaçamento.
+   A home mantém o título "BRAND & WEB DESIGNER" próprio. */
+html body h1:not(.h2t),html body .frame h1:not(.h2t),html body h1.h:not(.h2t),html body #topo h1:not(.h2t){font-size:clamp(36px,6vw,72px)!important;line-height:1.05!important;letter-spacing:.04em!important;color:inherit}
+html body .hero h1 span,html body .hero h1 span.end{display:inline!important;padding:0!important;margin:0!important;color:inherit!important}
