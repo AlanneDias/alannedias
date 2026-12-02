@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "humanizar": {
+      "commit": "de8a12dcdd657e2c36eeea2c090c03d101055acb",
+      "computedHash": "c1246dd8a0bbb3e47391d32b806e39b48ea0ffb7b35285db89eb82e0b38164d5",
+      "skillPath": "skills/humanizar/SKILL.md",
+      "source": "fabricioctelles/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
