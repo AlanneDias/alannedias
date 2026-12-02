@@ -203,3 +203,10 @@ html[data-theme="light"] .studio-language-tab:hover {
     gap: 1px;
   }
 }
+
+/* Menu mais compacto no celular. */
+@media (max-width: 760px) {
+  .studio-menu { height: 52px; }
+  .studio-menu__links { padding: 3px; }
+  .studio-menu__links > a { min-height: 34px; }
+}
