@@ -378,10 +378,10 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
 <section class="hero"><p class="eyebrow">STUDIO ALANNE DIAS / PROJETOS AUTORAIS</p><h1><span>PORT</span><span class="end">FÓLIO.</span><span class="sr-only"> Portfólio de identidade visual, sites e monogramas</span></h1><div class="hero-bottom"><p>Sites pensados para marcas diferentes, com experiências próprias. Design, navegação e detalhes que fazem parte de cada história.</p><span class="index">WEB DESIGN · 2026</span></div></section>
 
 <div class="portfolio-tabs" role="tablist" aria-label="Categorias do portfólio">
-<button type="button" class="portfolio-tab active" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="true" tabindex="0" data-tab="sites">SITES</button>
-<button type="button" class="portfolio-tab" role="tab" id="tab-marcas" aria-controls="panel-marcas" aria-selected="false" tabindex="-1" data-tab="marcas">EMPRESAS</button>
-<button type="button" class="portfolio-tab" role="tab" id="tab-monogramas" aria-controls="panel-monogramas" aria-selected="false" tabindex="-1" data-tab="monogramas">MONOGRAMAS</button>
-<button type="button" class="portfolio-tab" role="tab" id="tab-casamentos" aria-controls="panel-casamentos" aria-selected="false" tabindex="-1" data-tab="casamentos">CASAMENTOS</button>
+<button type="button" class="portfolio-tab" role="tab" id="tab-monogramas" aria-controls="panel-monogramas" aria-selected="false" tabindex="-1" data-tab="monogramas">MONOGRAMA</button>
+<button type="button" class="portfolio-tab" role="tab" id="tab-casamentos" aria-controls="panel-casamentos" aria-selected="false" tabindex="-1" data-tab="casamentos">CASAMENTO</button>
+<button type="button" class="portfolio-tab" role="tab" id="tab-marcas" aria-controls="panel-marcas" aria-selected="false" tabindex="-1" data-tab="marcas">EMPRESA</button>
+<button type="button" class="portfolio-tab active" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="true" tabindex="0" data-tab="sites">SITE</button>
 </div>
 <div id="panel-sites" class="portfolio-panel" role="tabpanel" aria-labelledby="tab-sites"><div class="sectionbar"><h2>Projetos digitais</h2><small>01 — 06</small></div>
 <section class="projects" aria-label="Projetos de sites">
@@ -480,7 +480,7 @@ function previewScale(){
 window.addEventListener('resize',previewScale);previewScale();
 const portfolioTabs=[...document.querySelectorAll('.portfolio-tab')];
 function showPortfolioTab(name,focus){
- const active=portfolioTabs.find(t=>t.dataset.tab===name)||portfolioTabs[0];
+ const active=portfolioTabs.find(t=>t.dataset.tab===name)||portfolioTabs.find(t=>t.dataset.tab==='sites')||portfolioTabs[0];
  portfolioTabs.forEach(t=>{const on=t===active;t.classList.toggle('active',on);t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById('panel-'+t.dataset.tab).hidden=!on});
  if(focus) active.focus();
 }
