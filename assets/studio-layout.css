@@ -1,0 +1,44 @@
+/* Ritmo vertical padrão do site e correções de sobreposição
+   Escala de espaços:  texto 16px · bloco 40px · seção 64px (celular) a 120px (desktop) */
+:root{--space-text:16px;--space-block:40px;--space-section:clamp(64px,9vw,120px);--lh-text:1.6}
+
+/* Entrelinha: textos corridos 1,6 · títulos 1,05 / 1,1 / 1,2 */
+html body p:not([class]),html body li:not([class]){line-height:var(--lh-text)}
+html body h1:not([class]){line-height:1.05}
+html body h2:not([class]){line-height:1.1}
+html body h3:not([class]){line-height:1.2}
+
+/* Posts e landings: mesma distância entre seções, títulos e parágrafos */
+main section{margin-block:var(--space-block)}
+main section>h2{margin:0 0 var(--space-text)}
+main section>h3,.entry h3{margin:24px 0 8px}
+.entry p,.entry ul,.entry ol,main section>p,main section>ul,main section>ol{margin-block:0 var(--space-text)}
+.entry li{margin:6px 0}
+
+/* Seções grandes das páginas principais: mesma distância */
+html body .ed-h,html body #mapa-alanne,html body #contato.contact,html body .sec-h{padding-top:var(--space-section)}
+html body #topo.duo,html body .cta-card{margin-top:var(--space-section)}
+html body section.close{margin-top:var(--space-section);margin-bottom:var(--space-block)}
+html body section.galeria{margin-top:var(--space-block)}
+
+/* Sem sobreposição de botões */
+@media(min-width:761px){
+  html body .h2soc{right:max(72px,6vw)}                 /* longe das abas laterais de idioma/tema */
+  html body .portfolio-tabs{scroll-margin-bottom:96px}
+  html body section.hero{padding-top:clamp(72px,8vw,96px)!important;padding-bottom:24px!important} /* abas do portfólio acima do menu suspenso */
+}
+
+/* Menos texto: sem contadores, numeração e legendas repetidas
+   (os textos alternativos das imagens continuam no código, para acessibilidade) */
+html body .portfolio-panel .sectionbar small,
+html body .project .corner,
+html body .project .corner-r,
+html body .u-mobile-caption,
+html body section.hero>p.eyebrow,
+html body .hero-bottom .index,
+html body .portfolio-gallery-intro,
+html body .portfolio-panel figcaption,
+html body .entry>p.eyebrow,
+html body main>p.eyebrow,
+html body main figure>figcaption,
+html body .journal-kicker{display:none!important}
