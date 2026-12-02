@@ -37,7 +37,7 @@
 
 .studio-menu__links > a[aria-current="page"],
 .studio-menu__links > a:hover {
-  background: #FF2D95;
+  background: #7BC4C4;
   color: #0A0A0A;
 }
 
@@ -133,11 +133,11 @@ html[data-theme="light"] .studio-menu__links {
 
 .studio-language-tab:hover {
   background: #353535;
-  border-color: #FF2D95;
+  border-color: #7BC4C4;
 }
 
 .studio-language-tab:focus-visible {
-  outline: 3px solid #FF2D95;
+  outline: 3px solid #7BC4C4;
   outline-offset: -4px;
 }
 
