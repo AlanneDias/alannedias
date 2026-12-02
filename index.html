@@ -451,10 +451,17 @@ body{min-height:100vh;min-height:100dvh}
 <style id="studio-guaranteed-thin-heading">
 /* Josefin Sans oficial da biblioteca Google Fonts, carregada explicitamente.
    Evita substituir o título por uma fonte grossa enquanto a fonte original carrega. */
+@font-face{
+ font-family:'Studio Josefin Light';
+ src:url('https://raw.githubusercontent.com/google/fonts/main/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf') format('truetype');
+ font-style:normal;
+ font-weight:100 700;
+ font-display:block;
+}
 body .h2o h1.h2t,
 body .h2o h1.h2t span.l1,
 body .h2o h1.h2t span.l2{
- font-family:'Josefin Sans',sans-serif!important;
+ font-family:'Studio Josefin Light','Josefin Sans',sans-serif!important;
  font-weight:200!important;
  font-variation-settings:'wght' 200!important;
  font-synthesis:none!important;
