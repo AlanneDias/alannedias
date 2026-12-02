@@ -110,7 +110,7 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
 .studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
 .studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
 }</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"></head>
-<body>
+<body data-studio-page="quote">
 <a class="studio-language-tab" data-studio-language href="/en/orcamento/" lang="en" hreflang="en" aria-label="English and prices in US dollars" title="English and prices in US dollars">
   <span class="studio-language-tab__code" aria-hidden="true">EN</span>
   <span class="studio-language-tab__currency" aria-hidden="true">USD</span>
@@ -1269,5 +1269,6 @@ html[data-theme="light"] header.top .eyebrow { color: #303030 !important; }
 <script id="quote-funnel-events">(function(){var seen={};function g(n,p){if(typeof gtag==='function')gtag('event',n,p)}function svc(){return (location.hash||'').replace('#','')||'geral'}
 document.addEventListener('change',function(e){var i=e.target;if(!i||i.tagName!=='INPUT'||!i.checked)return;var l=i.closest('label');var item=l?(l.textContent||'').replace(/\s+/g,' ').trim().slice(0,60):i.name;var k=svc()+'|'+item;if(seen[k])return;seen[k]=1;g('quote_select',{service:svc(),item:item,page_path:location.pathname});},true);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#copiar');if(b)g('quote_copy',{service:svc(),page_path:location.pathname});},true);
-var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script></body>
+var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script><link rel="stylesheet" href="/assets/studio-editorial.css">
+</body>
 </html>
