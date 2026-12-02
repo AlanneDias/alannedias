@@ -109,7 +109,26 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
 html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12px!important}
 .studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
 .studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
-}</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"></head>
+}</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"><style id="studio-option-cards">
+/* Opções do orçamento em cards */
+html{--opt-bg:#1B1A19}html[data-theme="light"]{--opt-bg:#FAFAFA}
+html:not(#_) body .opts{gap:14px}
+html:not(#_) body .opt{border:1px solid var(--line)!important;border-radius:16px!important;background:var(--opt-bg)!important;color:var(--fg)!important;padding:22px 56px 20px 22px!important;gap:8px;box-shadow:none;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
+html:not(#_) body .opt:hover{background:var(--opt-bg)!important;border-color:var(--fg)!important;transform:translateY(-1px)}
+html:not(#_) body .opt .d{color:var(--soft)!important}
+html:not(#_) body .opt .p{color:var(--fg)!important}
+html:not(#_) body .opt .tag{background:transparent!important;border:1px solid var(--line);color:var(--soft)!important;padding:3px 10px}
+html:not(#_) body .opt::after{top:22px;right:22px;width:18px;height:18px;background:transparent!important;border:2px solid var(--muted)}
+html:not(#_) body .opt:has(input:checked){background:color-mix(in srgb,#85CED1 16%,var(--opt-bg))!important;border:2px solid #85CED1!important;padding:21px 55px 19px 21px!important;color:var(--fg)!important}
+html:not(#_) body .opt:has(input:checked) .n{font-weight:500;color:var(--fg)!important}
+html:not(#_) body .opt:has(input:checked) .d,html:not(#_) body .opt:has(input:checked) .p{color:var(--fg)!important}
+html:not(#_) body .opt:has(input:checked) .tag{border-color:var(--fg);color:var(--fg)!important}
+html:not(#_) body .opt:has(input:checked)::after{background:#85CED1!important;border-color:var(--fg)}
+html:not(#_) body .opt:has(input:focus-visible){outline:3px solid var(--fg);outline-offset:3px}
+html:not(#_) body .opt:active{background:color-mix(in srgb,#85CED1 28%,var(--opt-bg))!important}
+html:not(#_) body .btn.lim{background:transparent!important;color:var(--fg)!important;border:1px solid var(--fg)!important}
+html:not(#_) body .btn.lim:hover{background:#85CED1!important;color:#0A0A0A!important;border-color:#85CED1!important}
+</style></head>
 <body>
 <a class="studio-language-tab" data-studio-language href="/en/orcamento/" lang="en" hreflang="en" aria-label="English and prices in US dollars" title="English and prices in US dollars">
   <span class="studio-language-tab__code" aria-hidden="true">EN</span>
