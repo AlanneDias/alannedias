@@ -358,21 +358,21 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
 html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12px!important}
 .studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
 .studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
-}</style></head>
+}</style><link rel="stylesheet" href="/assets/studio-nav.css"><style id="studio-tabs-standard">
+/* Mesmo padrão de abas do Orçamento */
+.portfolio-tabs{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;margin:36px 0 8px!important;border-bottom:0!important;overflow-x:auto;scrollbar-width:none}
+.portfolio-tabs::-webkit-scrollbar{display:none}
+.portfolio-tab{flex:0 0 auto;white-space:nowrap;text-align:center!important;font:300 11px/1.3 'Jost',sans-serif!important;letter-spacing:.24em!important;text-indent:.24em;padding:14px 20px!important;color:var(--fg)!important;border:0!important;border-bottom:1px solid var(--line)!important;transition:none}
+.portfolio-tab.active{font-weight:500!important;border-bottom:3px solid var(--fg)!important;color:var(--fg)!important}
+.portfolio-tab:hover{color:var(--fg)!important}
+</style></head>
 <body>
 <a class="studio-language-tab" data-studio-language href="/portfolio/" lang="pt-BR" hreflang="pt-BR" aria-label="Português e preços em reais" title="Português e preços em reais">
   <span class="studio-language-tab__code" aria-hidden="true">PT</span>
   <span class="studio-language-tab__currency" aria-hidden="true">BRL</span>
 </a>
 
-<nav class="studio-menu" aria-label="Main menu">
-  <div class="studio-menu__links">
-    <a href="/en/">HOME</a>
-    <a href="/en/portfolio/" aria-current="page">PORTFOLIO</a>
-    <a href="/en/sobre/">ABOUT</a>
-    <a href="/en/orcamento/">GET A QUOTE</a>
-  </div>
-</nav>
+<header class="studio-nav" aria-label="Main menu"><a class="studio-logo" href="/en/">ALANNE DIAS</a><a class="studio-quote" href="/en/orcamento/">GET A QUOTE</a></header><nav class="studio-dock" aria-label="Sections"><a href="/en/">HOME</a><a href="/en/portfolio/" class="on" aria-current="page">PORTFOLIO</a><a href="/en/sobre/">ABOUT</a></nav>
 <button id="studio-theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">LIGHT</span></button>
 <main>
 <section class="hero"><p class="eyebrow">STUDIO ALANNE DIAS / SELECTED WORK</p><h1><span>PORT</span><span class="end">FOLIO.</span></h1><div class="hero-bottom"><p>Every brand has its own story. Each of these websites tells it through design, navigation and details made for that brand.</p><span class="index">WEB DESIGN · 2026</span></div></section>

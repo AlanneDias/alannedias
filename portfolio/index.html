@@ -358,22 +358,21 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
 html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12px!important}
 .studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
 .studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
-}</style></head>
+}</style><link rel="stylesheet" href="/assets/studio-nav.css"><style id="studio-tabs-standard">
+/* Mesmo padrão de abas do Orçamento */
+.portfolio-tabs{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;margin:36px 0 8px!important;border-bottom:0!important;overflow-x:auto;scrollbar-width:none}
+.portfolio-tabs::-webkit-scrollbar{display:none}
+.portfolio-tab{flex:0 0 auto;white-space:nowrap;text-align:center!important;font:300 11px/1.3 'Jost',sans-serif!important;letter-spacing:.24em!important;text-indent:.24em;padding:14px 20px!important;color:var(--fg)!important;border:0!important;border-bottom:1px solid var(--line)!important;transition:none}
+.portfolio-tab.active{font-weight:500!important;border-bottom:3px solid var(--fg)!important;color:var(--fg)!important}
+.portfolio-tab:hover{color:var(--fg)!important}
+</style></head>
 <body>
 <a class="studio-language-tab" data-studio-language href="/en/portfolio/" lang="en" hreflang="en" aria-label="English and prices in US dollars" title="English and prices in US dollars">
   <span class="studio-language-tab__code" aria-hidden="true">EN</span>
   <span class="studio-language-tab__currency" aria-hidden="true">USD</span>
 </a>
 
-<nav class="studio-menu" aria-label="Menu principal">
-  <div class="studio-menu__links">
-    <a href="/">INÍCIO</a>
-    <a href="/portfolio/" aria-current="page">PORTFÓLIO</a>
-    <a href="/sobre/">SOBRE</a>
-    <a href="/blog/">BLOG</a>
-    <a href="/orcamento/">ORÇAMENTO</a>
-  </div>
-</nav>
+<header class="studio-nav" aria-label="Menu principal"><a class="studio-logo" href="/">ALANNE DIAS</a><a class="studio-quote" href="/orcamento/">ORÇAMENTO</a></header><nav class="studio-dock" aria-label="Seções"><a href="/">INÍCIO</a><a href="/portfolio/" class="on" aria-current="page">PORTFÓLIO</a><a href="/sobre/">SOBRE</a><a href="/blog/">BLOG</a></nav>
 <button id="studio-theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">CLARO</span></button>
 <main>
 <section class="hero"><p class="eyebrow">STUDIO ALANNE DIAS / PROJETOS AUTORAIS</p><h1><span>PORT</span><span class="end">FÓLIO.</span><span class="sr-only"> Portfólio de identidade visual, sites e monogramas</span></h1><div class="hero-bottom"><p>Sites pensados para marcas diferentes, com experiências próprias. Design, navegação e detalhes que fazem parte de cada história.</p><span class="index">WEB DESIGN · 2026</span></div></section>
