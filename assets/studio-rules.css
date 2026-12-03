@@ -107,3 +107,37 @@ html:not(#_):not(#__) body nav.nav .pill.cta{min-height:44px!important;height:44
 /* ---------- Barra do topo da home em tema claro: fundo claro quando rola, nome sempre legível ---------- */
 html:not(#_):not(#__) body nav.nav.stuck{background:rgba(236,236,236,.94)!important;box-shadow:0 0 0 100vmax rgba(236,236,236,.94)!important}
 html:not(#_):not(#__) body .studio-services-links,html:not(#_):not(#__) body .studio-services-links a{font-family:'Jost',Arial,sans-serif!important;font-size:.875rem;font-weight:300;letter-spacing:var(--ls-text);color:#303030}
+
+/* =====================================================================
+   MENU ÚNICO: a mesma barra do topo e o mesmo menu suspenso em todas as páginas
+   (vale para .studio-nav / .studio-dock e para o nav.nav / nav.dock da home)
+   ===================================================================== */
+html:not(#_):not(#__) body :is(.studio-nav,nav.nav){
+  box-sizing:border-box;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  height:56px!important;min-height:56px!important;margin:0 auto!important;padding:0!important;
+  width:min(75rem,calc(100% - 2*var(--studio-gutter,clamp(1.25rem,5vw,4rem))))!important;max-width:none!important}
+html:not(#_):not(#__) body :is(.studio-nav .studio-logo,nav.nav .logo){
+  font:400 17px/28px 'Josefin Sans',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#0A0A0A!important;white-space:nowrap;text-decoration:none}
+html:not(#_):not(#__) body :is(.studio-nav .studio-quote,nav.nav .pill.cta){
+  box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 20px!important;
+  border:0!important;border-radius:999px!important;background:#85CED1!important;color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important;
+  font:400 12px/1 'Jost',Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
+html:not(#_):not(#__) body :is(.studio-nav .studio-quote,nav.nav .pill.cta):hover{background:#F2F0EC!important}
+html:not(#_):not(#__) body :is(.studio-nav,nav.nav) .studio-language-tab{background:#85CED1!important;color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important}
+html:not(#_):not(#__) body nav.nav .pills{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow:visible;max-width:none}
+html:not(#_):not(#__) body :is(.studio-dock,nav.dock){
+  box-sizing:border-box;position:fixed!important;z-index:50;left:50%!important;right:auto!important;top:auto!important;bottom:22px!important;transform:translateX(-50%)!important;
+  display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px!important;width:auto!important;height:54px!important;max-width:calc(100vw - 20px);margin:0!important;padding:5px!important;
+  border-radius:999px;background:#000!important;overflow:auto;scrollbar-width:none}
+html:not(#_):not(#__) body :is(.studio-dock a,nav.dock a){
+  box-sizing:border-box;flex:0 0 auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 16px!important;
+  border-radius:999px;color:#F2F0EC!important;font:400 12px/1 'Jost',Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap}
+html:not(#_):not(#__) body :is(.studio-dock a.on,.studio-dock a:hover,nav.dock a.on,nav.dock a:hover){background:#85CED1!important;color:#0A0A0A!important}
+@media(max-width:760px){
+  html:not(#_):not(#__) body :is(.studio-nav .studio-logo,nav.nav .logo){font-size:15px!important}
+  html:not(#_):not(#__) body :is(.studio-dock,nav.dock){bottom:calc(14px + env(safe-area-inset-bottom))!important;gap:2px!important}
+  html:not(#_):not(#__) body :is(.studio-dock a,nav.dock a){padding:0 clamp(8px,2.4vw,16px)!important}
+}
+/* a seção 1 da home passa a começar sob a barra de 56 px */
+html:not(#_):not(#__) body header.h2o{margin-top:-56px!important}
+html:not(#_):not(#__) body nav.nav{width:min(75rem,calc(100vw - 2*var(--studio-gutter,clamp(1.25rem,5vw,4rem))))!important}
