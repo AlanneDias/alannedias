@@ -17,7 +17,7 @@ html{scroll-padding-top:88px;scroll-padding-bottom:96px}  /* foco nunca fica sob
 html body :is(p,li,dd,td,small,summary):not([class]),
 html body :is(.d,.desc,.nota,.journal-description,.journal-subtitle,.lead,.resultado,.escolha,.aviso){letter-spacing:var(--ls-text)!important}
 html body :is(h1:not(.h2t),h2,h3,.h:not(.h2t),.tab-title,.opt .n){letter-spacing:var(--ls-title)!important}
-html body :is(.btn,.cta,.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,
+html body :is(.btn,.cta:not(nav.nav .cta),.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,
   .studio-quote,.studio-dock a,.studio-footer-credit,.studio-footer-links a,.journal-category,.journal-read,
   .opt .p,.opt .tag,.step-h small){letter-spacing:var(--ls-label)!important}
 html:not(:has(.h2o)) body :is(#studio-theme-toggle,.studio-language-tab,#journal-theme){letter-spacing:var(--ls-label)!important}   /* na home os controles ficam como estão */
@@ -29,18 +29,14 @@ html body h3,html body .svc .h{font-size:clamp(1.125rem,1rem + .6vw,1.5rem)!impo
 html body :is(p,li):not([class]){font-size:clamp(1rem,.95rem + .2vw,1.125rem);line-height:var(--lh-text)}
 html body :is(.entry,main section) :is(p,li){max-width:70ch}                     /* 60–75 caracteres por linha */
 html body :is(small,.nota,.opt .d,.aviso){font-size:.875rem;line-height:1.5}      /* auxiliares: 14 px */
-html body :is(.btn,.cta,.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,
+html body :is(.btn,.cta:not(nav.nav .cta),.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,
   .studio-quote,.studio-dock a,.studio-footer-credit,.studio-footer-links a,.journal-category,.journal-read,
   .opt .p,.opt .tag,.step-h small){font-size:.75rem!important}                    /* rótulos em caixa alta: mínimo 12 px */
 
-/* ---------- Grid e margens (conteúdo até 1.200 px) ---------- */
-html body main{max-width:calc(var(--container) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
-html body .studio-nav,html body .studio-footer{max-width:calc(var(--container) + 2*var(--gutter));padding-inline:var(--gutter);margin-inline:auto}
-html body :is(.ed-h,#servicos,#mapa-alanne,#contato){max-width:calc(var(--container) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
-html body .ed-h,html body #mapa-alanne,html body #contato.contact{padding-top:var(--space-section)}
+/* Grid e margens: definidos por assets/studio-editorial.css (largura 1.200 px, margens e seções) */
 
 /* ---------- Botões: altura mínima de 44 px, foco visível ---------- */
-html body :is(.btn,.cta,.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.ver-mais,.studio-quote){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html body :is(.btn,.cta:not(nav.nav .cta),.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.ver-mais,.studio-quote){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 html body .studio-dock a{min-height:44px;display:inline-flex;align-items:center}
 html body :is(a,button,summary,input,select,textarea,[tabindex]):is(:focus-visible):not(.h2soc a):not(.dock a):not(.h2d){outline:3px solid #85CED1;outline-offset:3px;box-shadow:0 0 0 6px rgba(10,10,10,.92)}
 
@@ -78,3 +74,8 @@ html body .passos b{font-size:.75rem!important;letter-spacing:var(--ls-label)!im
   html:not(:has(.h2o)):not(#_) body .studio-language-tab__code{width:auto!important;height:auto!important;border:0!important;font-size:.75rem!important;font-weight:500}
   html[data-theme="light"]:not(:has(.h2o)):not(#_) body :is(.studio-language-tab,#studio-theme-toggle,#journal-theme.floating-tab){background:#FFFFFF!important;color:#000!important;border-color:#B9B9B9!important;box-shadow:0 2px 10px rgba(0,0,0,.18)!important}
 }
+
+/* ---------- Espaçamento entre letras: vale também sobre o padrão editorial (3 valores) ---------- */
+html:not(#_):not(#__) body :is(h1:not(.h2t),h2,h3,.h:not(.h2t),.stat-num,.tab-title,.opt .n){letter-spacing:var(--ls-title)!important}
+html:not(#_):not(#__) body :is(.btn,.cta:not(nav.nav .cta),.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,.arrow,.action,.studio-cta,.portfolio-behance-all,
+  .studio-quote,.studio-dock a,.studio-footer-credit,.studio-footer-links a,.journal-category,.journal-read,.opt .p,.opt .tag,.step-h small){letter-spacing:var(--ls-label)!important}

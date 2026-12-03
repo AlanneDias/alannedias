@@ -523,7 +523,7 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
 .h2soc a:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 6px #0A0A0A;background:#85CED1!important;color:#0A0A0A!important}
 @media(max-width:760px){.h2soc{gap:10px}}
 </style><link rel="stylesheet" href="/assets/studio-layout.css"><link rel="stylesheet" href="/assets/studio-rules.css"></head>
-<body>
+<body data-studio-page="home">
 <a class="studio-language-tab" data-studio-language href="/" lang="pt-BR" hreflang="pt-BR" aria-label="Português e preços em reais" title="Português e preços em reais">
   <span class="studio-language-tab__code" aria-hidden="true">PT</span>
   <span class="studio-language-tab__currency" aria-hidden="true">BRL</span>
@@ -582,8 +582,9 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
     </nav>
   </header>
 
-  <div class="ed-h"><h2 class="h">Services</h2></div>
-  <section id="servicos" class="svcs" aria-label="Services">
+  <main id="studio-home-content">
+  <div class="ed-h"><h2 class="h" id="studio-services-title">Services</h2></div>
+  <section id="servicos" class="svcs" aria-labelledby="studio-services-title">
     <article class="card svc">
       <h3 class="h">Monograms</h3>
       <p>My signature work turns names and initials into a unique symbol for tattoos, framed art and personalized items.</p>
@@ -684,6 +685,7 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
     </div>
     <div class="mp-wrap" id="map-wrap"><div class="tip" id="mp-tip"></div></div>
 
+    <details id="studio-countries" hidden><summary>See countries on the map</summary><p class="studio-country-list"></p></details>
     <div class="stats-row">
       <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">live websites</div></div>
       <div class="stat-card"><div class="stat-num" id="m-paises">32</div><div class="stat-label">countries served</div></div>
@@ -720,6 +722,12 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
     const served=new Set();
     pins.forEach(p=>{ const f=feats.find(f=>d3.geoContains(f,[p.x,p.y])); if(f) served.add(f.id); });
     const nome=f=>f.properties.name;
+    const countryList = document.getElementById('studio-countries');
+    const countryNames = feats.filter(f => served.has(f.id)).map(nome).sort((a, b) => a.localeCompare(b, document.documentElement.lang));
+    if (countryNames.length) {
+      countryList.querySelector('p').textContent = countryNames.join(', ');
+      countryList.hidden = false;
+    }
     const g=svg.append('g');
     const paths=g.selectAll('path').data(feats).join('path').attr('d',path).attr('class',f=>'land'+(served.has(f.id)?' on':''));
     function show(f, ev){ const r=wrap.getBoundingClientRect(); const pt=ev.touches?ev.touches[0]:ev; tip.textContent=nome(f); tip.style.left=(pt.clientX-r.left)+'px'; tip.style.top=(pt.clientY-r.top)+'px'; tip.classList.add('on'); }
@@ -757,6 +765,8 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
       <p>A brand, a website or a symbol: tell me what you have in mind. I work with clients online in Brazil and around the world.</p>
       <a class="btn line studio-cta studio-cta-secondary" href="https://wa.me/5583998361156">WHATSAPP +55 83 99836-1156</a>
     </div>
+  </section>
+  </main>
     <footer class="studio-footer" aria-label="Studio Alanne Dias footer">
   <div class="studio-footer-inner">
     <p class="studio-footer-credit">© 2026 STUDIO ALANNE DIAS <span aria-hidden="true">·</span> BRAND &amp; WEB DESIGN</p>
@@ -768,7 +778,6 @@ html .h2soc a:hover,html .h2soc a:active{background:#85CED1!important;color:#0A0
     </nav>
   </div>
 </footer>
-  </section>
 
 </div>
 </div>
@@ -1332,6 +1341,7 @@ html[data-theme="light"] .studio-footer-links a:focus-visible { color: #303030; 
 html[data-theme="light"] .studio-cta-secondary:hover { color: #303030 !important; -webkit-text-fill-color: #303030 !important; }
 html[data-theme="light"] .h2soc a { color: #303030; }
 </style>
-<section aria-label="Explore services" style="max-width:1360px;margin:0 auto;padding:24px 32px;font-family:Jost,sans-serif;font-size:14px;text-align:center;color:var(--fg,#aaa)"><a href="/en/monogramas/">Custom monograms</a> · <a href="/en/monogramas-para-tatuagem/">Monogram tattoo designs</a> · <a href="/en/identidade-visual/">Brand identity</a> · <a href="/en/criacao-de-sites/">Web design</a> · <a href="/en/catalogos-interativos/">Interactive catalogs</a> · <a href="/en/casamentos/">Weddings</a></section>
+<nav class="studio-services-links" aria-label="Explore services"><a href="/en/monogramas/">Custom monograms</a><a href="/en/monogramas-para-tatuagem/">Monogram tattoo designs</a><a href="/en/identidade-visual/">Brand identity</a><a href="/en/criacao-de-sites/">Web design</a><a href="/en/catalogos-interativos/">Interactive catalogs</a><a href="/en/casamentos/">Weddings</a></nav>
+<link rel="stylesheet" href="/assets/studio-editorial.css">
 </body>
 </html>
