@@ -195,3 +195,18 @@ html:not(#_):not(#__):not(#___) body aside{border-radius:20px!important;backgrou
 /* botões cinza padronizados: mesma altura, mesma largura mínima; no card do orçamento, todos com a largura do card */
 html:not(#_):not(#__) body :is(.btn,.cta,.lk,.journal-read,.action,.studio-cta,.portfolio-behance-all,main a.cta,#studio-home-content .svc a.lk,button.ver-mais){min-width:12rem!important}
 html:not(#_):not(#__):not(#___) body aside :is(.btn,#zap,#enviar-email,#copiar){align-self:stretch!important;width:100%!important;min-width:0!important}
+
+/* Menu e botões do cabeçalho: pretos (os demais botões seguem o cinza padrão) */
+html:not(#_):not(#__):not(#___) body :is(.studio-dock,nav.dock){background:#0A0A0A!important}
+html:not(#_):not(#__):not(#___) body :is(.studio-dock a,nav.dock a){color:#F2F0EC!important;-webkit-text-fill-color:#F2F0EC!important}
+html:not(#_):not(#__):not(#___) body :is(.studio-dock a.on,.studio-dock a:hover,nav.dock a.on,nav.dock a:hover){background:#85CED1!important;color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important}
+html:not(#_):not(#__):not(#___) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab){background:#0A0A0A!important;color:#F2F0EC!important;-webkit-text-fill-color:#F2F0EC!important}
+html:not(#_):not(#__):not(#___) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab):hover{background:#303030!important}
+
+/* O botão ORÇAMENTO do cabeçalho tem a largura do texto (não passa da tela no celular) */
+html:not(#_):not(#__):not(#___) body :is(nav.nav .pill.cta,.studio-nav .studio-quote){min-width:0!important;width:auto!important;flex:0 0 auto}
+html:not(#_):not(#__):not(#___) body nav.nav .pills{flex:0 0 auto;min-width:0}
+@media (max-width:359px){
+  html:not(#_):not(#__):not(#___) body :is(.studio-nav,nav.nav){flex-wrap:wrap!important;height:auto!important;row-gap:4px;padding-block:6px!important}
+  html:not(#_):not(#__):not(#___) body nav.nav .pills{flex-wrap:nowrap}
+}
