@@ -141,3 +141,22 @@ html:not(#_):not(#__) body :is(.studio-dock a.on,.studio-dock a:hover,nav.dock a
 /* a seção 1 da home passa a começar sob a barra de 56 px */
 html:not(#_):not(#__) body header.h2o{margin-top:-56px!important}
 html:not(#_):not(#__) body nav.nav{width:min(75rem,calc(100vw - 2*var(--studio-gutter,clamp(1.25rem,5vw,4rem))))!important}
+
+/* =====================================================================
+   Minimalista editorial: sem molduras (bordas em volta, contornos e sombras)
+   ===================================================================== */
+html:not(#_):not(#__) body :is(.card,aside,.tag,.opt .tag,figure,.prompt-box,.aviso,.nota){border:0!important;box-shadow:none!important;border-radius:0!important}
+html:not(#_):not(#__) body :is(a.btn.line,.btn.line,.studio-cta-secondary){border:0!important;box-shadow:none!important}
+html:not(#_):not(#__) body aside{background:transparent!important;padding-inline:0!important}
+/* opções do orçamento: linhas separadas por um fio, sem caixa */
+html:not(#_):not(#__) body .opts{gap:0 32px!important}
+html:not(#_):not(#__) body .opt{border:0!important;border-bottom:1px solid #B2B2B2!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:22px 52px 22px 0!important;transform:none!important}
+html:not(#_):not(#__) body .opt:hover{background:transparent!important;transform:none!important}
+html:not(#_):not(#__) body .opt:has(input:checked){border:0!important;border-bottom:1px solid #0A0A0A!important;background:rgba(133,206,209,.2)!important;padding:22px 52px 22px 12px!important}
+html:not(#_):not(#__) body .opt::after{right:12px}
+html:not(#_):not(#__) body .opt .tag{padding:0!important;background:transparent!important}
+/* redes sociais: só os ícones oficiais, pequenos */
+.studio-footer-links{display:flex;align-items:center;gap:4px}
+html:not(#_):not(#__) body .studio-footer-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;color:#0A0A0A!important}
+html:not(#_):not(#__) body .studio-footer-links a:hover{background:transparent!important;opacity:.6}
+html:not(#_):not(#__) body .studio-footer-links svg{width:20px;height:20px;display:block}
