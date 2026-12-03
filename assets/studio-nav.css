@@ -29,3 +29,6 @@ html[data-theme="light"] #journal-theme .theme-icon{background:transparent}
 .studio-nav .studio-logo{color:inherit}
 html[data-theme="light"] .studio-nav .studio-logo{color:#000}
 html[data-theme="dark"] .studio-nav .studio-logo{color:#f2f0ec}
+.studio-nav,.studio-dock{font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300}
+.studio-nav .studio-quote{font-weight:500}
+.studio-logo{font-weight:300}
