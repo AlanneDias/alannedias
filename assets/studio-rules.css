@@ -59,23 +59,51 @@ html body :is(p,li,details) :is(b,strong){letter-spacing:var(--ls-text)!importan
 html:not(:has(.h2o)) body :is(.theme-label,.studio-language-tab__code,.studio-language-tab__currency){letter-spacing:var(--ls-label)!important;font-size:.75rem!important}
 html body .passos b{font-size:.75rem!important;letter-spacing:var(--ls-label)!important}
 
-/* ---------- Idioma e tema: sempre visíveis no celular (a home mantém os seus na seção 1) ---------- */
-@media (max-width:760px){
-  html:not(:has(.h2o)):not(#_) body :is(.studio-language-tab,#studio-theme-toggle,#journal-theme.floating-tab){
-    position:fixed!important;top:auto!important;left:auto!important;right:12px!important;transform:none!important;
-    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;gap:0!important;
-    border-radius:50%!important;border:1px solid rgba(242,240,236,.35)!important;background:#242424!important;color:#F2F0EC!important;
-    box-shadow:0 2px 10px rgba(0,0,0,.35)!important;z-index:1200!important;writing-mode:horizontal-tb!important}
-  html:not(:has(.h2o)):not(#_) body #studio-theme-toggle,
-  html:not(:has(.h2o)):not(#_) body #journal-theme.floating-tab{bottom:calc(88px + env(safe-area-inset-bottom))!important}
-  html:not(:has(.h2o)):not(#_) body .studio-language-tab{bottom:calc(140px + env(safe-area-inset-bottom))!important}
-  html:not(:has(.h2o)):not(#_) body :is(.studio-language-tab__currency,.theme-label){display:none!important}
-  html:not(:has(.h2o)):not(#_) body .studio-language-tab__code{width:auto!important;height:auto!important;border:0!important;font-size:.75rem!important;font-weight:500}
-  html[data-theme="light"]:not(:has(.h2o)):not(#_) body :is(.studio-language-tab,#studio-theme-toggle,#journal-theme.floating-tab){background:#FFFFFF!important;color:#000!important;border-color:#B9B9B9!important;box-shadow:0 2px 10px rgba(0,0,0,.18)!important}
-}
-
 /* ---------- Espaçamento entre letras: vale também sobre o padrão editorial (3 valores) ---------- */
 html:not(#_):not(#__) body :is(h1:not(.h2t),h2,h3,.h:not(.h2t),.stat-num,.tab-title,.opt .n){letter-spacing:var(--ls-title)!important}
 html:not(#_):not(#__) body :is(.btn,.cta:not(nav.nav .cta),.lk,.pill:not(nav.nav .pill),.tab,.portfolio-tab,.tag,.lbl,.eyebrow,.stat-label,.price,.selo,.ver-mais,.arrow,.action,.studio-cta,.portfolio-behance-all,
   .studio-quote,.studio-dock a,.studio-footer-credit,.studio-footer-links a,.journal-category,.journal-read,.opt .p,.opt .tag,.step-h small){letter-spacing:var(--ls-label)!important}
+
+
+/* ---------- Tema: só o claro, sem botão ---------- */
+#studio-theme-toggle,#journal-theme{display:none!important}
+
+/* ---------- Idioma: círculo ao lado do ORÇAMENTO, mesma cor e mesmo formato ---------- */
+.studio-nav-actions{display:flex;align-items:center;gap:8px}
+html:not(#_):not(#__) body .studio-language-tab{position:static!important;transform:none!important;inset:auto!important;
+  display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;
+  width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0;padding:0!important;gap:0!important;
+  border:0!important;border-radius:50%!important;box-shadow:none!important;writing-mode:horizontal-tb!important;
+  background:var(--studio-button,#171717)!important;color:var(--studio-button-text,#fff)!important;-webkit-text-fill-color:var(--studio-button-text,#fff)!important;text-decoration:none}
+html:not(#_):not(#__) body .studio-language-tab__currency{display:none!important}
+html:not(#_):not(#__) body .studio-language-tab__code{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;
+  font:400 .75rem/1 'Jost',Arial,sans-serif!important;letter-spacing:var(--ls-label)!important;text-indent:.14em}
+html:not(#_):not(#__) body nav.nav .studio-language-tab{background:#85CED1!important;color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important}
+
+/* ---------- Sem negrito: nenhum peso acima de 400 ---------- */
+html:not(#_):not(#__) body :is(b,strong,th,summary,label,button,.btn,.cta,.lk,.arrow,.journal-read,.action,.studio-cta,.studio-quote,.pill,.tab,.portfolio-behance-all,.opt .n,.tag,.price,p strong,li strong,.passos b){font-weight:400!important}
+html:not(#_):not(#__) body :is(.btn,.cta,.lk,.arrow,.journal-read,.action,.studio-cta,.studio-quote,.portfolio-behance-all,.portfolio-slide-arrow,.project .arrow,main a.cta){font-weight:400!important;font-family:'Jost',Arial,sans-serif!important}
+
+/* ---------- Menu igual em todas as páginas (inclui Sobre) ---------- */
+html:not(#_):not(#__) body .studio-nav{height:56px!important;min-height:56px!important;align-items:center}
+html:not(#_):not(#__) body .studio-dock{height:54px!important;padding:5px!important;align-items:center;gap:4px}
+html:not(#_):not(#__) body .studio-dock a{height:44px!important;min-height:44px!important;padding:0 16px!important;line-height:1!important;display:inline-flex!important;align-items:center;font-size:.75rem!important;font-weight:400!important}
+
+/* ---------- Nome ALANNE DIAS com contraste ---------- */
+html:not(#_):not(#__) body nav.nav .logo,html:not(#_):not(#__) body .studio-logo{color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important;font-weight:400!important}
+
+/* ---------- Redes sociais no rodapé: botões ---------- */
+.studio-footer-links{display:flex;flex-wrap:wrap;gap:8px}
+html:not(#_):not(#__) body .studio-footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  border:1px solid #0A0A0A;border-radius:999px;color:#0A0A0A!important;text-decoration:none!important;background:transparent}
+html:not(#_):not(#__) body .studio-footer-links a:hover{background:#85CED1;border-color:#85CED1}
+html:not(#_):not(#__) body :is(main p a,main li a,p a,li a):not(.cta):not(.btn){font-weight:400!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ---------- Ajustes: caixa igual em todas as páginas, tema oculto também na home, botão do topo da home ---------- */
+html:not(#_):not(#__) body :is(.studio-nav,.studio-dock,.studio-dock a,.studio-quote,.studio-language-tab,nav.nav .pill){box-sizing:border-box}
+html:not(#_):not(#__) body :is(#studio-theme-toggle,#journal-theme,button#studio-theme-toggle){display:none!important}
+html:not(#_):not(#__) body nav.nav .pill.cta{min-height:44px!important;height:44px!important;padding:0 20px!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:.75rem!important;font-weight:400!important}
+
+/* ---------- Barra do topo da home em tema claro: fundo claro quando rola, nome sempre legível ---------- */
+html:not(#_):not(#__) body nav.nav.stuck{background:rgba(236,236,236,.94)!important;box-shadow:0 0 0 100vmax rgba(236,236,236,.94)!important}
+html:not(#_):not(#__) body .studio-services-links,html:not(#_):not(#__) body .studio-services-links a{font-family:'Jost',Arial,sans-serif!important;font-size:.875rem;font-weight:300;letter-spacing:var(--ls-text);color:#303030}

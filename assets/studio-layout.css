@@ -50,7 +50,7 @@ html body .hero h1 span,html body .hero h1 span.end{display:inline!important;pad
 
 /* Revisão de design: contraste do botão principal, alinhamento e botões iguais */
 html body .svc::before{content:none!important}                                  /* serviços não são uma sequência */
-html body .contact .btn.line,html body .contact .studio-cta-secondary{background:#85CED1!important;color:#0A0A0A!important;border:1px solid #85CED1!important;font-weight:500}
+html body .contact .btn.line,html body .contact .studio-cta-secondary{background:#85CED1!important;color:#0A0A0A!important;border:1px solid #85CED1!important;font-weight:400}
 html body .contact .btn.line:hover,html body .contact .studio-cta-secondary:hover{background:#F2F0EC!important;border-color:#F2F0EC!important}
 @media(min-width:761px){html body #mapa-alanne .stat-card:first-child{padding-left:38px}}  /* alinha com o título */
 html body main .cta{display:inline-flex;align-items:center;font-size:12px!important;letter-spacing:.14em;padding:15px 28px;border-radius:999px;background:#85CED1;color:#0A0A0A!important;text-decoration:none}

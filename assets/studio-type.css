@@ -6,7 +6,7 @@
    - Texto corrido: caixa normal, Jost leve (300); negrito = 500, nunca mais pesado */
 h1,h2{font-family:'Josefin Sans',sans-serif;font-weight:200!important;text-transform:uppercase!important;letter-spacing:.04em}
 h3{font-family:'Josefin Sans',sans-serif;font-weight:300!important;text-transform:uppercase!important;letter-spacing:.06em}
-.cta,.lk,.btn,.studio-quote{text-transform:uppercase!important;font-weight:500!important}
+.cta,.lk,.btn,.studio-quote{text-transform:uppercase!important;font-weight:400!important}
 .studio-dock a,.studio-nav a,.pill,.tab,.portfolio-tab,.ver-mais{text-transform:uppercase!important}
 .eyebrow,.lbl,.journal-kicker,.journal-category,.journal-read{text-transform:uppercase!important;font-weight:300!important}
-p strong,p b,li strong,li b,.entry strong,.entry b,details strong,details b,main p strong,main li strong{font-weight:500!important}
+p strong,p b,li strong,li b,.entry strong,.entry b,details strong,details b,main p strong,main li strong{font-weight:400!important}
