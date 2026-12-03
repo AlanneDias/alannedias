@@ -160,3 +160,38 @@ html:not(#_):not(#__) body .opt .tag{padding:0!important;background:transparent!
 html:not(#_):not(#__) body .studio-footer-links a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0!important;border-radius:0!important;background:transparent!important;color:#0A0A0A!important}
 html:not(#_):not(#__) body .studio-footer-links a:hover{background:transparent!important;opacity:.6}
 html:not(#_):not(#__) body .studio-footer-links svg{width:20px;height:20px;display:block}
+
+/* =====================================================================
+   BOTÕES: um só padrão, cinza, discretos (largura do texto, nada preto)
+   ===================================================================== */
+:root{--btn-bg:#D4D4D4;--btn-bg-hover:#C2C2C2;--btn-ink:#0A0A0A}
+html:not(#_):not(#__) body :is(.btn,.cta,.lk,.arrow,.journal-read,.action,.studio-cta,.portfolio-behance-all,.portfolio-slide-arrow,.project .arrow,main a.cta,
+  #studio-home-content .svc a.lk,#studio-home-content .btn,.wrap a.btn,.wrap button.btn,.duo a.studio-cta,.close .action,button.ver-mais){
+  box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;
+  width:auto!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;margin:0;padding:0 22px!important;
+  border:0!important;border-radius:999px!important;box-shadow:none!important;
+  background:var(--btn-bg)!important;color:var(--btn-ink)!important;-webkit-text-fill-color:var(--btn-ink)!important;
+  font:400 12px/1 'Jost',Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap!important;transition:background .2s}
+html:not(#_):not(#__) body :is(.btn,.cta,.lk,.arrow,.journal-read,.action,.studio-cta,.portfolio-behance-all,.portfolio-slide-arrow,.project .arrow,main a.cta,
+  #studio-home-content .svc a.lk,#studio-home-content .btn,.wrap a.btn,.wrap button.btn,.duo a.studio-cta,.close .action,button.ver-mais):hover{background:var(--btn-bg-hover)!important}
+html:not(#_):not(#__) body :is(.btn,.cta,.lk)[disabled],html:not(#_):not(#__) body .btn[aria-disabled="true"]{opacity:.45}
+/* o botão "limpar" e os secundários seguem o mesmo padrão */
+html:not(#_):not(#__) body :is(.btn.ghost,.btn.lim,.btn.line){background:var(--btn-bg)!important;color:var(--btn-ink)!important}
+/* menu suspenso também em cinza, item ativo em aqua */
+html:not(#_):not(#__) body :is(.studio-dock,nav.dock){background:var(--btn-bg)!important}
+html:not(#_):not(#__) body :is(.studio-dock a,nav.dock a){color:var(--btn-ink)!important}
+html:not(#_):not(#__) body :is(.studio-dock a.on,.studio-dock a:hover,nav.dock a.on,nav.dock a:hover){background:#85CED1!important;color:var(--btn-ink)!important}
+html:not(#_):not(#__) body :is(#zap,#enviar-email,#copiar,.total .btn,aside .btn){align-self:flex-start}
+html:not(#_):not(#__) body #prompts-lib .tab{background:#E2E2E2!important;color:#0A0A0A!important;border-radius:999px}
+html:not(#_):not(#__) body #prompts-lib .tab[aria-selected="true"]{background:#BDBDBD!important;color:#0A0A0A!important}
+
+/* ORÇAMENTO e círculo do idioma: o mesmo cinza dos botões, em todas as páginas (home inclusa) */
+html:not(#_):not(#__) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab){background:var(--btn-bg)!important;color:var(--btn-ink)!important;-webkit-text-fill-color:var(--btn-ink)!important}
+html:not(#_):not(#__) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab):hover{background:var(--btn-bg-hover)!important}
+
+/* Orçamento: um único card (o resumo), mais claro que a página, sem moldura, cantos arredondados */
+html:not(#_):not(#__) body aside{background:#F8F8F8!important;border:0!important;box-shadow:none!important;border-radius:20px!important;padding:32px 28px!important;outline:0!important}
+html:not(#_):not(#__):not(#___) body aside{border-radius:20px!important;background:#F8F8F8!important;border:0!important;box-shadow:none!important}
+/* botões cinza padronizados: mesma altura, mesma largura mínima; no card do orçamento, todos com a largura do card */
+html:not(#_):not(#__) body :is(.btn,.cta,.lk,.journal-read,.action,.studio-cta,.portfolio-behance-all,main a.cta,#studio-home-content .svc a.lk,button.ver-mais){min-width:12rem!important}
+html:not(#_):not(#__):not(#___) body aside :is(.btn,#zap,#enviar-email,#copiar){align-self:stretch!important;width:100%!important;min-width:0!important}
