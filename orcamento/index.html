@@ -1410,5 +1410,35 @@ body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!importa
   ajustar();
   tela.addEventListener('change',ajustar);
 }
-</script></body>
+</script><style id="quote-editorial-stages">
+@media(min-width:761px){
+  body[data-studio-page="quote"] .wrap .quote-process > .passos:not([hidden]){
+    display:flex;gap:8px;align-items:stretch;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .passos li{
+    flex:1 1 0;min-width:0;position:relative;border-radius:3px!important;
+    background:color-mix(in srgb,var(--quote-card-bg) 84%,currentColor 16%)!important;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .passos li:has(.quote-stage[open]){
+    flex-grow:1.7;background:var(--quote-card-bg)!important;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage{height:100%}
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage summary{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+    align-items:start;gap:14px;min-height:220px;padding:16px 14px;box-sizing:border-box;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage summary .pt{
+    align-self:start;font-size:clamp(14px,1.45vw,19px)!important;line-height:1.25;
+    overflow-wrap:normal;hyphens:auto;
+  }
+  .quote-process .quote-stage summary::after{
+    display:grid;place-items:center;width:25px;height:25px;border:1px solid currentColor;
+    border-radius:50%;font-size:16px;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage[open] summary{
+    min-height:0;grid-template-rows:auto auto auto;
+  }
+  .quote-process .quote-stage-copy{padding:0 14px 16px}
+}
+</style></body>
 </html>
