@@ -562,7 +562,26 @@ function renderSteps(c,s,P){
   s1.querySelector('.step-h').remove();
   s1.classList.add('quote-start');
   const g1=document.createElement('div'); g1.className='opts';
-  c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'A partir de ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
+  c.base.forEach(b=>{
+    const service=opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?"A partir de ":'')+brl(b.p),b.tag,event=>{
+      if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false};render(event.target.dataset.quoteFocus);return;}
+      if(s.base!==b.id && c.id==='casamento'){s.itens=[];s.extras=[];s.urg=false;}
+      s.base=b.id;if(!b.inclui)s.itens=[];render();
+    });
+    if(!c.urgencia){g1.appendChild(service);return;}
+    const card=document.createElement('div');card.className='quote-service-with-rush';
+    const select=document.createElement('select');select.className='quote-rush-select';select.id='quote-rush-'+c.id+'-'+b.id;select.dataset.quoteFocus=select.id;
+    select.setAttribute('aria-label',"Prazo de entrega: "+b.n);
+    [[false,"Prazo normal"],[true,"Urgência + 20%"]].forEach(([rush,name])=>{
+      const option=document.createElement('option');option.value=rush?'rush':'normal';option.textContent=name;select.appendChild(option);
+    });
+    select.value=s.base===b.id && s.urg?'rush':'normal';
+    select.onchange=()=>{
+      if(s.base!==b.id){s.base=b.id;s.itens=[];s.extras=[];}
+      s.urg=select.value==='rush';render(select.dataset.quoteFocus);
+    };
+    card.append(service,select);g1.appendChild(card);
+  });
   s1.appendChild(g1);
   P.appendChild(s1);
 
@@ -640,18 +659,6 @@ function renderSteps(c,s,P){
     c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'Registro em vídeo do processo de desenho do monograma.','+ '+brl(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
     s3.appendChild(g3);
     P.appendChild(s3);
-  }
-  if(c.urgencia && b){
-    const rushSection=document.createElement('section');rushSection.className='step quote-rush-step';
-    const label=document.createElement('label');label.className='quote-rush-label';label.htmlFor='quote-rush-select';label.textContent="Prazo de entrega";
-    const select=document.createElement('select');select.id='quote-rush-select';select.className='quote-rush-select';select.dataset.quoteFocus='rush-select';
-    const options=[[false,"Prazo normal"],[true,"Urgência + 20%"]];
-    options.forEach(([rush,name])=>{const option=document.createElement('option');option.value=rush?'rush':'normal';option.textContent=name;select.appendChild(option);});
-    select.value=s.urg?'rush':'normal';
-    select.onchange=()=>{s.urg=select.value==='rush';render('rush-select');};
-    const note=document.createElement('p');note.className='quote-rush-note';
-    note.textContent=b.id==='mono'?"Urgência: entrega em 24 horas.":"Urgência para casamentos em menos de 45 dias.";
-    rushSection.append(label,select,note);P.appendChild(rushSection);
   }
  if(c.obs){const p=document.createElement('p'); p.className='note'; p.textContent=c.obs; P.appendChild(p);}
 }
@@ -1578,11 +1585,10 @@ body[data-studio-page="quote"] #painel .quote-hosting-cards .opt input{grid-colu
 }
 @media(max-width:380px){#painel .quote-hosting-cards{gap:8px!important}}
 </style><style id="quote-rush-visual">
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-step{display:grid;gap:8px;margin-block:24px 0}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-label{font-size:16px!important;line-height:1.4;letter-spacing:normal!important;text-transform:none!important}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-select{box-sizing:border-box;display:block;width:100%;max-width:340px;min-height:44px;padding:10px 14px;background:var(--quote-card-bg,#f7f7f7);color:inherit;border:0;border-radius:8px;font-family:inherit;font-size:14px!important;letter-spacing:normal!important;cursor:pointer}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-select:focus-visible{outline:2px solid #85CED1;outline-offset:2px}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-note{font-size:13px!important;line-height:1.45;letter-spacing:normal!important;margin:0}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 12px;margin-bottom:8px;min-width:0}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush .opt{padding-bottom:4px!important}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #painel .quote-service-with-rush .quote-rush-select{box-sizing:border-box;display:block;width:calc(100% - 37px);max-width:205px;min-height:36px;padding:7px 12px;margin:2px 0 0 37px;background:var(--quote-card-bg,#f7f7f7);color:inherit;border:0;border-radius:6px;font-family:inherit;font-size:13px!important;letter-spacing:normal!important;cursor:pointer}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush .quote-rush-select:focus-visible{outline:2px solid #85CED1;outline-offset:2px}
 </style><style id="quote-readable-tracking">
 body[data-studio-page="quote"] .wrap{--ls-label:0em;--ls-text:0em;--ls-title:0em}
 html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] .wrap :is(.step-h small,.opt .n,.opt .d,.opt .p,.quote-piece-count,.quote-piece-note,.quote-included-name,.quote-included p,.quote-stage-copy,.quote-stage-copy .pd,.faq p,#resumo-orcamento .small,#resumo-orcamento .pix,#resumo-orcamento .lines,#resumo-orcamento .quote-secondary-actions a,#resumo-orcamento .quote-secondary-actions button){letter-spacing:normal!important;word-spacing:normal!important}
