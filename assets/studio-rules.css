@@ -222,3 +222,8 @@ html:not(#_):not(#__):not(#___):not(#____) body :is(.studio-nav .studio-quote,na
     text-transform:uppercase!important;
   }
 }
+/* FAQ alinhado à largura útil do orçamento, com margens responsivas. */
+body[data-studio-page="quote"] .wrap .quote-faq,
+body[data-studio-page="quote"] .wrap .quote-faq .faq {
+  width:100%;max-width:none;box-sizing:border-box;
+}
