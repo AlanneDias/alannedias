@@ -1381,6 +1381,10 @@ body[data-studio-page="quote"] .wrap .quote-process + .quote-faq{margin-top:32px
 #resumo-orcamento #enviar-email,#resumo-orcamento #copiar{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;width:auto!important;min-width:0!important;padding:0!important}
 }
 </style><style id="quote-stage-responsive">
+@media(min-width:761px){
+  body[data-studio-page="quote"] .wrap .quote-process > .passos{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+  .quote-process .quote-stage summary .pt{min-width:0;overflow-wrap:anywhere}
+}
 body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!important;min-height:0}
 .quote-process .quote-stage{width:100%}
 .quote-process .quote-stage summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;padding:10px 12px;box-sizing:border-box;list-style:none;cursor:pointer}
