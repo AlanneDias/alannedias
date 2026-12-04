@@ -124,7 +124,7 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
   <span class="studio-language-tab__currency" aria-hidden="true">BRL</span>
 </a>
 
-<button id="studio-theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">CLARO</span></button>
+<button id="studio-theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">LIGHT</span></button>
 <script>
 (function(){
   var button=document.getElementById('studio-theme-toggle');
@@ -132,9 +132,9 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
   function sync(){
     var light=root.getAttribute('data-theme')==='light';
     button.setAttribute('aria-pressed',String(light));
-    button.setAttribute('aria-label',light?'Ativar tema escuro':'Ativar tema claro');
+    button.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
     button.querySelector('.theme-icon').textContent='';
-    button.querySelector('.theme-label').textContent=light?'ESCURO':'CLARO';
+    button.querySelector('.theme-label').textContent=light?'DARK':'LIGHT';
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute('content',light?'#ECECEC':'#0A0A0A');
     root.style.backgroundColor=light?'#ECECEC':'#0A0A0A';
@@ -402,7 +402,7 @@ function custo(c){
   const b=c.base.find(x=>x.id===s.base);
   const L=[[b.n,b.p,'',b.aPartir]]; let t=b.p;
   if(c.itens && b.inclui){
-    s.itens.forEach((it,i)=>{ const pago = i>=b.inclui; L.push([it, pago? c.extraP : 0, pago? '' : (i+1)+' de '+b.inclui]); if(pago) t+=c.extraP; });
+    s.itens.forEach((it,i)=>{ const pago = i>=b.inclui; L.push([it, pago? c.extraP : 0, pago? '' : (i+1)+' of '+b.inclui]); if(pago) t+=c.extraP; });
     const restantes = b.inclui - s.itens.length;
     if(restantes > 0){
       L.push([restantes + (restantes === 1 ? ' digital design still to choose' : ' digital designs still to choose'), 0, 'Included in the package']);
