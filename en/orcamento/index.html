@@ -333,6 +333,13 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
     <aside aria-label="Quote summary" id="resumo-orcamento" tabindex="-1" style="scroll-margin-top:72px">
       <h2>Your quote</h2>
       <ul class="lines" id="linhas"></ul>
+      <div id="quote-summary-delivery" hidden>
+        <label for="quote-summary-rush">Delivery time</label>
+        <select id="quote-summary-rush" data-quote-focus="quote-summary-rush">
+          <option value="normal">Standard delivery</option>
+          <option value="rush">Rush delivery + 20%</option>
+        </select>
+      </div>
       <div class="total">
         <span class="small" id="total-label">Estimated total</span>
         <span class="big" id="total" aria-live="polite" aria-atomic="true">BRL 0.00</span>
@@ -501,19 +508,7 @@ function renderSteps(c,s,P){
       if(s.base!==b.id && c.id==='casamento'){s.itens=[];s.extras=[];s.urg=false;}
       s.base=b.id;if(!b.inclui)s.itens=[];render();
     });
-    if(!c.urgencia){g1.appendChild(service);return;}
-    const card=document.createElement('div');card.className='quote-service-with-rush';
-    const select=document.createElement('select');select.className='quote-rush-select';select.id='quote-rush-'+c.id+'-'+b.id;select.dataset.quoteFocus=select.id;
-    select.setAttribute('aria-label',"Delivery time: "+b.n);
-    [[false,"Standard delivery"],[true,"Rush delivery + 20%"]].forEach(([rush,name])=>{
-      const option=document.createElement('option');option.value=rush?'rush':'normal';option.textContent=name;select.appendChild(option);
-    });
-    select.value=s.base===b.id && s.urg?'rush':'normal';
-    select.onchange=()=>{
-      if(s.base!==b.id){s.base=b.id;s.itens=[];s.extras=[];}
-      s.urg=select.value==='rush';render(select.dataset.quoteFocus);
-    };
-    card.append(service,select);g1.appendChild(card);
+    g1.appendChild(service);
   });
   s1.appendChild(g1);
   P.appendChild(s1);
@@ -636,6 +631,14 @@ function renderResumo(){
   document.getElementById('pix').textContent=T?(window.StudioFx?.note?.()||'I’ll confirm the final price before payment.'):'';
   const z=document.getElementById('zap'), cp=document.getElementById('copiar'), av=document.getElementById('aviso');
   const pronto = temPedido();
+  const delivery=document.getElementById('quote-summary-delivery');
+  const rushSelect=document.getElementById('quote-summary-rush');
+  const canRush=pronto && categoriaAtual().urgencia===true;
+  delivery.hidden=!canRush;
+  rushSelect.disabled=!canRush;
+  rushSelect.value=canRush && st[atual].urg?'rush':'normal';
+  rushSelect.onchange=()=>{if(!temPedido()||!categoriaAtual().urgencia)return;st[atual].urg=rushSelect.value==='rush';render('quote-summary-rush');};
+
   const identity=!!categoriaAtual().base.find(x=>x.id===st[atual].base&&x.inclui);
   document.body.classList.toggle('quote-identity-active',identity);
   document.getElementById('quote-mobile-total').textContent=prefixo+brl(T);
@@ -1537,10 +1540,11 @@ body[data-studio-page="quote"] #painel .quote-hosting-cards .opt input{grid-colu
 }
 @media(max-width:380px){#painel .quote-hosting-cards{gap:8px!important}}
 </style><style id="quote-rush-visual">
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 12px;margin-bottom:8px;min-width:0}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush .opt{padding-bottom:4px!important}
-html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #painel .quote-service-with-rush .quote-rush-select{box-sizing:border-box;display:block;width:calc(100% - 37px);max-width:205px;min-height:36px;padding:7px 12px;margin:2px 0 0 37px;background:var(--quote-card-bg,#f7f7f7);color:inherit;border:0;border-radius:6px;font-family:inherit;font-size:13px!important;letter-spacing:normal!important;cursor:pointer}
-html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-service-with-rush .quote-rush-select:focus-visible{outline:2px solid #85CED1;outline-offset:2px}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #resumo-orcamento #quote-summary-delivery{display:grid;gap:6px;margin:2px 0 6px;min-width:0}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #resumo-orcamento #quote-summary-delivery[hidden]{display:none!important}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #resumo-orcamento #quote-summary-delivery label{font-size:13px!important;letter-spacing:normal!important;line-height:1.4;text-transform:none!important}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #resumo-orcamento #quote-summary-rush{box-sizing:border-box;display:block;width:100%;min-height:40px;padding:8px 12px;background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;border:0;border-radius:6px;font-family:inherit;font-size:14px!important;letter-spacing:normal!important;cursor:pointer}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #resumo-orcamento #quote-summary-rush:focus-visible{outline:2px solid #85CED1;outline-offset:2px}
 </style><style id="quote-readable-tracking">
 body[data-studio-page="quote"] .wrap{--ls-label:0em;--ls-text:0em;--ls-title:0em}
 html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] .wrap :is(.step-h small,.opt .n,.opt .d,.opt .p,.quote-piece-count,.quote-piece-note,.quote-included-name,.quote-included p,.quote-stage-copy,.quote-stage-copy .pd,.faq p,#resumo-orcamento .small,#resumo-orcamento .pix,#resumo-orcamento .lines,#resumo-orcamento .quote-secondary-actions a,#resumo-orcamento .quote-secondary-actions button){letter-spacing:normal!important;word-spacing:normal!important}
