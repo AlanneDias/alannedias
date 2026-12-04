@@ -117,7 +117,7 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
 #painel .quote-art-list input{appearance:auto;width:18px;height:18px;flex:none;margin:0;accent-color:#18767b}
 .quote-reference textarea{box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px}
 #linhas span{overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="/assets/studio-rules.css"></head>
+</style><link rel="stylesheet" href="/assets/studio-rules.css?v=c0cf981a"></head>
 <body data-studio-page="quote">
 <a class="studio-language-tab" data-studio-language href="/en/orcamento/" lang="en" hreflang="en" aria-label="English and prices in US dollars" title="English and prices in US dollars">
   <span class="studio-language-tab__code" aria-hidden="true">EN</span>
@@ -1406,7 +1406,11 @@ body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!importa
 <script>
 {
   const tela=window.matchMedia('(max-width: 760px)');
-  const ajustar=()=>document.querySelectorAll('.quote-process .quote-stage').forEach(card=>{card.open=tela.matches;});
+  const ajustar=()=>document.querySelectorAll('.quote-process [data-process]').forEach(lista=>{
+    const cards=[...lista.querySelectorAll('.quote-stage')];
+    cards.forEach(card=>card.name='etapas-'+lista.dataset.process);
+    if(tela.matches && !cards.some(card=>card.open) && cards.length) cards[0].open=true;
+  });
   ajustar();
   tela.addEventListener('change',ajustar);
 }
@@ -1440,5 +1444,9 @@ body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!importa
   }
   .quote-process .quote-stage-copy{padding:0 14px 16px}
 }
+</style><style id="quote-one-stage">
+.quote-process .quote-stage summary::after{content:"+";width:auto;height:auto;border:0;border-radius:0;font-size:17px}
+.quote-process .quote-stage[open] summary::after{content:"+";visibility:hidden}
+@media(min-width:761px){.quote-process .quote-stage summary::after{position:absolute;inset:auto auto 16px 14px}}
 </style></body>
 </html>
