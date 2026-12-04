@@ -329,7 +329,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
   <div class="tabs" role="tablist" aria-label="Services" id="tabs" style="scroll-margin-top:72px"></div>
 
   <div class="grid">
-    <main id="painel" role="tabpanel"></main>
+    <main id="painel" role="tabpanel"></main><div class="quote-mobile-bar"><div><span>Estimated total</span><strong id="quote-mobile-total"></strong></div><a href="#resumo-orcamento" class="studio-cta">View quote</a></div>
     <aside aria-label="Quote summary" id="resumo-orcamento" tabindex="-1" style="scroll-margin-top:72px">
       <h2>Your quote</h2>
       <ul class="lines" id="linhas"></ul>
@@ -485,6 +485,7 @@ function renderPainel(){
     entrega.textContent='You receive a ready-to-use digital file. For a name and a date, choose two monograms, one design for each.';
     painel.appendChild(entrega);
   }
+  if(categoria.id==='empresa' && !st.empresa.base) st.empresa.base=categoria.base[0].id;
   renderSteps(categoria,st[categoria.id],painel);
 }
 
@@ -505,7 +506,12 @@ function renderSteps(c,s,P){
   s1.querySelector('.step-h').remove();
   s1.classList.add('quote-start');
   const g1=document.createElement('div'); g1.className='opts';
-  c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'From ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
+  if(c.id==='empresa'){
+    const b=c.base[0];
+    const h=document.createElement('h2'); h.className='quote-package-title';h.textContent=b.n;
+    const p=document.createElement('p');p.className='quote-package-price';p.textContent=brl(b.p);
+    g1.append(h,p);
+  } else c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'From ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
   s1.appendChild(g1);
   P.appendChild(s1);
 
@@ -523,24 +529,37 @@ function renderSteps(c,s,P){
     hospedagem.appendChild(opcoes);
     P.appendChild(hospedagem);
   } if(c.itens && b && b.inclui){
-    const ativo = b && b.inclui;
     const usados=s.itens.length;
-    const sub=Math.min(usados,b.inclui)+' of '+b.inclui+' designs selected. The first '+b.inclui+' are covered. Each extra design costs '+brl(c.extraP)+'.';
-    const s2=step('Choose your digital designs', sub);
-    const g2=document.createElement('ul'); g2.className='quote-art-list';
-    c.itens.forEach(([it,desc])=>{
-      const idx=s.itens.indexOf(it); const marcado=idx>-1;
-      const appPromo='Extra design · + '+brl(c.extraP);
-      const preco = (marcado ? idx>=b.inclui : usados>=b.inclui) ? appPromo : '';
-      const linha=document.createElement('li');
-      linha.appendChild(opt('checkbox','it-'+c.id,marcado,!ativo,it,desc,preco,null,e=>{
-        if(e.target.checked) s.itens.push(it);
-        else s.itens.splice(s.itens.indexOf(it),1);
-        render();
-      }));
-      g2.appendChild(linha);
+    const s2=step("Choose your pieces","Choose four personalized designs. You can choose the remaining pieces with me later.");
+    s2.classList.add('quote-piece-step');
+    const included=document.createElement('div');included.className='quote-included';
+    included.innerHTML="<strong>Already included in your package</strong><p>Visual identity, color palette, typography and four finished designs. Digital delivery; printing is not included.</p>";
+    P.insertBefore(included,s1.nextSibling);
+    const count=document.createElement('p');count.className='quote-piece-count';count.textContent=Math.min(usados,b.inclui)+' / '+b.inclui+' '+"included pieces selected"+(usados>b.inclui?' · '+(usados-b.inclui)+' '+"extra":'')+' · '+"Extra piece: "+brl(c.extraP);
+    s2.appendChild(count);
+    const bar=document.createElement('div');bar.className='quote-piece-progress';bar.setAttribute('aria-hidden','true');
+    const fill=document.createElement('span');fill.style.width=(Math.min(usados,b.inclui)/b.inclui*100)+'%';bar.appendChild(fill);s2.appendChild(bar);
+    const groups=c.id==='empresa' ? [["Business stationery",[0,3,2,9]],["Digital presence",[1]],["Packaging and physical spaces",[4,5,6,7,8]]] : [["Before the wedding",[0,1,6,9]],["Ceremony and reception",[2,3,4,10]],["Favors and details",[5,7,8]]];
+    const g2=document.createElement('div');g2.className='quote-piece-groups';
+    groups.forEach(([title,indices])=>{
+      const heading=document.createElement('h3');heading.textContent=title;g2.appendChild(heading);
+      const list=document.createElement('ul');list.className='quote-art-list';
+      indices.forEach(i=>{
+        const [it,desc]=c.itens[i];const idx=s.itens.indexOf(it);const marcado=idx>-1;
+        const price=(marcado?idx>=b.inclui:usados>=b.inclui)?'+ '+brl(c.extraP):marcado?"Included":'';
+        const li=document.createElement('li');
+        const label=opt('checkbox','it-'+c.id,marcado,false,it,desc,price,null,e=>{
+          if(e.target.checked) s.itens.push(it);else s.itens.splice(s.itens.indexOf(it),1);render();
+        });
+        const art=document.createElement('span');art.className='quote-piece-art';art.setAttribute('aria-hidden','true');
+        const shapes=c.id==='empresa'?['cards','phone','screen','paper','tag','bag','shirt','sign','paper','screen']:['envelope','phone','tag','paper','sign','tag','book','cards','pattern','seal','tag'];
+        const drawings={cards:'<rect x="17" y="22" width="56" height="34" rx="2"/><rect x="29" y="34" width="56" height="34" rx="2" fill="var(--piece-paper)"/><path d="M40 46h24m-24 7h15"/>',phone:'<rect x="37" y="10" width="26" height="62" rx="5"/><circle cx="50" cy="33" r="7"/><path d="M44 47h12m-9 17h6"/>',screen:'<rect x="13" y="16" width="74" height="49" rx="3"/><path d="M13 27h74M24 39h26m-26 8h45m-45 8h33M40 72h20"/>',paper:'<rect x="29" y="9" width="42" height="64" rx="1"/><path d="M39 22h22m-22 13h22m-22 8h22m-22 8h17m-17 8h22"/>',tag:'<path d="M34 17h32l9 10v42H25V27z"/><circle cx="50" cy="26" r="3"/><path d="M50 9v14m-14 24h28m-23 8h18"/>',bag:'<path d="M24 30h52l5 43H19zM38 30V22a12 12 0 0 1 24 0v8"/><circle cx="50" cy="51" r="10"/>',shirt:'<path d="M36 13l-22 12 10 17 9-5v36h34V37l9 5 10-17-22-12q-14 15-28 0z"/><path d="M55 40h8v8h-8z"/>',sign:'<rect x="26" y="12" width="48" height="49" rx="1"/><path d="M33 61l-6 14m40-14 6 14M39 29h22m-22 8h22m-16 8h10"/>',envelope:'<rect x="15" y="21" width="70" height="45" rx="2"/><path d="M15 22l35 27 35-27M15 65l24-25m46 25L61 40"/>',book:'<path d="M12 16q20-5 38 7 18-12 38-7v49q-20-4-38 7-18-11-38-7zM50 23v49M22 33l17 3m-17 7 17 3m22-10 17-3m-17 13 17-3"/>',pattern:'<rect x="22" y="12" width="56" height="60"/><path d="M22 31l19-19M22 54l42-42M26 72l52-52M49 72l29-29M70 72l8-8M22 20l52 52M22 43l29 29M37 12l41 41M60 12l18 18"/>',seal:'<circle cx="50" cy="42" r="27"/><circle cx="50" cy="42" r="20"/><path d="M40 48l10-15 10 15m-17-5h14"/>'};
+        art.innerHTML='<svg viewBox="0 0 100 82" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'+drawings[shapes[i]]+'</svg>';
+        label.prepend(art);li.appendChild(label);list.appendChild(li);
+      });g2.appendChild(list);
     });
-    s2.appendChild(g2); P.appendChild(s2);
+    const note=document.createElement('p');note.className='quote-piece-note';note.textContent="Illustrative drawings. Need a piece not listed here? Tell me when you send your quote.";s2.appendChild(g2);s2.appendChild(note);P.appendChild(s2);
+
   }
   if(c.extras.length && b){
     const s3=step('Extras', 'Optional');
@@ -593,6 +612,9 @@ function renderResumo(){
   document.getElementById('pix').textContent=T?(window.StudioFx?.note?.()||'I’ll confirm the final price before payment.'):'';
   const z=document.getElementById('zap'), cp=document.getElementById('copiar'), av=document.getElementById('aviso');
   const pronto = temPedido();
+  const identity=!!categoriaAtual().base.find(x=>x.id===st[atual].base&&x.inclui);
+  document.body.classList.toggle('quote-identity-active',identity);
+  document.getElementById('quote-mobile-total').textContent=prefixo+brl(T);
   document.getElementById('resumo-orcamento').classList.toggle('quote-empty', !pronto);
   cp.disabled=!pronto; cp.style.opacity=cp.disabled?'.4':'';
   av.textContent='I’ll confirm the price before payment.';
@@ -1338,14 +1360,21 @@ body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!importa
 </style>
 <script>
 {
-  const tela=window.matchMedia('(max-width: 760px)');
-  const ajustar=()=>document.querySelectorAll('.quote-process [data-process]').forEach(lista=>{
+  document.querySelectorAll('.quote-process [data-process]').forEach(lista=>{
     const cards=[...lista.querySelectorAll('.quote-stage')];
-    cards.forEach(card=>card.name='etapas-'+lista.dataset.process);
-    if(tela.matches && !cards.some(card=>card.open) && cards.length) cards[0].open=true;
+    if(!cards.length)return;
+    const active=cards.find(card=>card.open)||cards[0];
+    cards.forEach(card=>{
+      card.name='etapas-'+lista.dataset.process;
+      card.open=card===active;
+      card.querySelector('summary').addEventListener('click',event=>{
+        event.preventDefault();
+        if(card.open)return;
+        card.open=true;
+        cards.forEach(other=>{if(other!==card)other.open=false;});
+      });
+    });
   });
-  ajustar();
-  tela.addEventListener('change',ajustar);
 }
 </script><style id="quote-editorial-stages">
 @media(min-width:761px){
@@ -1425,6 +1454,41 @@ body[data-studio-page="quote"] .wrap .quote-faq .faq {
   body[data-studio-page="quote"] .quote-process .quote-stage[open] :is(summary,.pt,.pd,.quote-stage-number){
     color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;
   }
+}
+</style><style id="quote-piece-catalog-v1">
+body[data-studio-page="quote"] .quote-package-title{font-size:clamp(22px,3vw,30px)!important;letter-spacing:normal!important;line-height:1.25;text-transform:none!important}
+body[data-studio-page="quote"] .quote-package-price{margin:0;font-size:20px!important;font-weight:500}
+body[data-studio-page="quote"] .quote-included{padding:16px;background:var(--quote-card-bg,#f7f7f7);border-radius:8px;margin-top:12px}
+body[data-studio-page="quote"] .quote-included p{margin:5px 0 0;letter-spacing:normal!important;line-height:1.5;font-size:14px!important}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-step .step-h small{letter-spacing:normal!important;font-size:14px!important;line-height:1.5}
+body[data-studio-page="quote"] .quote-piece-count{margin:0;font-size:13px!important;letter-spacing:normal!important;line-height:1.4}
+body[data-studio-page="quote"] .quote-piece-progress{height:3px;background:color-mix(in srgb,currentColor 13%,transparent);overflow:hidden}
+body[data-studio-page="quote"] .quote-piece-progress span{display:block;height:100%;background:#85ced1}
+body[data-studio-page="quote"] #painel .quote-piece-groups h3{margin:20px 0 10px;font-size:16px!important;line-height:1.4;letter-spacing:normal!important;text-transform:none!important}
+body[data-studio-page="quote"] #painel .quote-piece-groups .quote-art-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:0}
+body[data-studio-page="quote"] #painel .quote-piece-groups .quote-art-list li{min-width:0;border:0!important;margin:0}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-groups .opt{display:grid!important;grid-template-columns:minmax(0,1fr) 18px!important;gap:5px 6px!important;align-content:start;height:100%;min-height:0!important;padding:10px!important;border:0!important;border-radius:8px!important;background:var(--quote-card-bg,#f7f7f7)!important;cursor:pointer}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-groups .opt:has(input:checked){background:#85ced1!important;color:#0a0a0a!important;--piece-paper:#d8efef}
+body[data-studio-page="quote"] #painel .quote-piece-groups .opt:has(input:checked) :is(.n,.d,.p){color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important}
+body[data-studio-page="quote"] #painel .quote-piece-groups .quote-piece-art{grid-column:1/-1;display:grid;place-items:center;aspect-ratio:2/1;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:4px;--piece-paper:var(--quote-card-bg,#f7f7f7);color:inherit}
+body[data-studio-page="quote"] .quote-piece-art svg{width:70%;height:76%;max-height:84px}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-groups .opt input{position:static!important;grid-column:2!important;grid-row:2!important;margin:2px 0 0!important;width:16px!important;height:16px!important;border-radius:3px!important;opacity:1!important}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-groups .opt .n{grid-column:1!important;grid-row:2!important;font-size:14px!important;line-height:1.25!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-piece-groups .opt :is(.d,.p){grid-column:1/-1!important;font-size:12px!important;line-height:1.4!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+body[data-studio-page="quote"] #painel .quote-piece-groups .opt .p:empty{display:none!important}
+body[data-studio-page="quote"] .quote-piece-note{font-size:13px!important;letter-spacing:normal!important;line-height:1.5;margin:12px 0 0}
+body[data-studio-page="quote"] .quote-mobile-bar{display:none}
+@media(min-width:901px){body[data-studio-page="quote"] #painel .quote-piece-groups .quote-art-list{grid-template-columns:repeat(3,minmax(0,1fr))}body[data-studio-page="quote"] #resumo-orcamento{position:sticky;top:88px;max-height:calc(100vh - 105px);overflow:auto}}
+@media(max-width:900px){
+html:not(#_):not(#__):not(#___):not(#____) body.quote-identity-active .studio-dock{display:none!important}
+body.quote-identity-active .quote-mobile-bar{position:fixed;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:55;left:0;right:0;bottom:0;padding:10px max(18px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));background:var(--bg,#ececec);color:var(--fg,#111);border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+body.quote-identity-active .quote-mobile-bar div{display:grid;gap:1px}
+body.quote-identity-active .quote-mobile-bar span{font-size:11px!important;letter-spacing:normal!important}
+body.quote-identity-active .quote-mobile-bar strong{font-size:18px!important;line-height:1.2;letter-spacing:normal!important}
+body.quote-identity-active{padding-bottom:100px!important}
+body[data-studio-page="quote"] .wrap #tabs{margin-top:14px!important}
+body[data-studio-page="quote"] .wrap{padding-top:22px!important}
+body[data-studio-page="quote"] #resumo-orcamento{scroll-margin-bottom:100px}
 }
 </style></body>
 </html>
