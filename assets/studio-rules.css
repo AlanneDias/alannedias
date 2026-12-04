@@ -214,3 +214,11 @@ html:not(#_):not(#__):not(#___) body nav.nav .pills{flex:0 0 auto;min-width:0}
 /* ORÇAMENTO e idioma: azul (Aqua Splash), texto escuro; o menu suspenso segue preto */
 html:not(#_):not(#__):not(#___):not(#____) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab){background:#85CED1!important;color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important}
 html:not(#_):not(#__):not(#___):not(#____) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,.studio-nav .studio-language-tab,nav.nav .studio-language-tab):hover{background:#6FBFC3!important}
+/* Caixa alta nos menus e nos títulos das etapas de contratação. */
+@layer studio-navigation-case {
+  body :is(nav,.studio-nav) :is(a,button,[role="menuitem"]),
+  body :is(#tabs .tab,.portfolio-tabs .portfolio-tab,.studio-language-tab),
+  body[data-studio-page="quote"] .quote-process .passos .pt {
+    text-transform:uppercase!important;
+  }
+}
