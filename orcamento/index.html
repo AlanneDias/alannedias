@@ -529,7 +529,6 @@ function renderPainel(){
   titulo.textContent=categoria.titulo;
   titulo.classList.add('sr-only');
   painel.appendChild(titulo);
-  if(categoria.id==='empresa' && !st.empresa.base) st.empresa.base=categoria.base[0].id;
   renderSteps(categoria,st[categoria.id],painel);
 }
 
@@ -563,12 +562,7 @@ function renderSteps(c,s,P){
   s1.querySelector('.step-h').remove();
   s1.classList.add('quote-start');
   const g1=document.createElement('div'); g1.className='opts';
-  if(c.id==='empresa'){
-    const b=c.base[0];
-    const h=document.createElement('h2'); h.className='quote-package-title';h.textContent=b.n;
-    const p=document.createElement('p');p.className='quote-package-price';p.textContent=brl(b.p);
-    g1.append(h,p);
-  } else c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'A partir de ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
+  c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'A partir de ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
   s1.appendChild(g1);
   P.appendChild(s1);
 
