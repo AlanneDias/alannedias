@@ -103,39 +103,28 @@ body > #studio-theme-toggle .theme-label{font-size:9px!important}
 <link rel="alternate" hreflang="x-default" href="https://alannedias.com/orcamento/">
 <script src="/assets/studio-language.js" defer></script>
 <script defer src="/studio-analytics.js"></script>
-<style id="mobile-side-tabs">@media (max-width:760px){
+<style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style><style id="mobile-side-tabs">@media (max-width:760px){
 .studio-language-tab,html body > #studio-theme-toggle,html body #journal-theme.floating-tab{position:absolute!important;top:70px!important;bottom:auto!important;transform:none!important;flex-direction:row!important;writing-mode:horizontal-tb!important;width:auto!important;min-width:0!important;min-height:0!important;height:30px!important;padding:0 10px!important;gap:6px!important;border-radius:999px!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
 .studio-language-tab{right:112px!important;border-right-width:1px!important;border-right-style:solid!important}
 html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12px!important}
 .studio-language-tab *,html body > #studio-theme-toggle *,html body #journal-theme.floating-tab *{writing-mode:horizontal-tb!important;transform:none!important}
 .studio-language-tab__code{width:18px!important;height:18px!important;font-size:8px!important}
-}</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"><style id="studio-option-cards">
-/* Opções do orçamento em cards */
-html{--opt-bg:#1B1A19}html[data-theme="light"]{--opt-bg:#FAFAFA}
-html:not(#_) body .opts{gap:14px}
-html:not(#_) body .opt{border:1px solid var(--line)!important;border-radius:16px!important;background:var(--opt-bg)!important;color:var(--fg)!important;padding:22px 56px 20px 22px!important;gap:8px;box-shadow:none;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
-html:not(#_) body .opt:hover{background:var(--opt-bg)!important;border-color:var(--fg)!important;transform:translateY(-1px)}
-html:not(#_) body .opt .d{color:var(--soft)!important}
-html:not(#_) body .opt .p{color:var(--fg)!important}
-html:not(#_) body .opt .tag{background:transparent!important;border:1px solid var(--line);color:var(--soft)!important;padding:3px 10px}
-html:not(#_) body .opt::after{top:22px;right:22px;width:18px;height:18px;background:transparent!important;border:2px solid var(--muted)}
-html:not(#_) body .opt:has(input:checked){background:color-mix(in srgb,#85CED1 16%,var(--opt-bg))!important;border:2px solid #85CED1!important;padding:21px 55px 19px 21px!important;color:var(--fg)!important}
-html:not(#_) body .opt:has(input:checked) .n{font-weight:500;color:var(--fg)!important}
-html:not(#_) body .opt:has(input:checked) .d,html:not(#_) body .opt:has(input:checked) .p{color:var(--fg)!important}
-html:not(#_) body .opt:has(input:checked) .tag{border-color:var(--fg);color:var(--fg)!important}
-html:not(#_) body .opt:has(input:checked)::after{background:#85CED1!important;border-color:var(--fg)}
-html:not(#_) body .opt:has(input:focus-visible){outline:3px solid var(--fg);outline-offset:3px}
-html:not(#_) body .opt:active{background:color-mix(in srgb,#85CED1 28%,var(--opt-bg))!important}
-html:not(#_) body .btn.lim{background:transparent!important;color:var(--fg)!important;border:1px solid var(--fg)!important}
-html:not(#_) body .btn.lim:hover{background:#85CED1!important;color:#0A0A0A!important;border-color:#85CED1!important}
-</style><link rel="stylesheet" href="/assets/studio-rules.css"></head>
+}</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"><style>
+.quote-reference{display:block;margin:20px 0;font-size:15px}
+#painel .quote-art-list{display:block;list-style:none;margin:8px 0 0;padding:0}
+#painel .quote-art-list li{margin:0;padding:0}
+#painel .quote-art-list label{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;box-sizing:border-box;cursor:pointer;font-size:16px;letter-spacing:normal}
+#painel .quote-art-list input{appearance:auto;width:18px;height:18px;flex:none;margin:0;accent-color:#18767b}
+.quote-reference textarea{box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px}
+#linhas span{overflow-wrap:anywhere}
+</style><link rel="stylesheet" href="/assets/studio-rules.css?v=c0cf981a"></head>
 <body data-studio-page="quote">
 <a class="studio-language-tab" data-studio-language href="/orcamento/" lang="pt-BR" hreflang="pt-BR" aria-label="Português e preços em reais" title="Português e preços em reais">
   <span class="studio-language-tab__code" aria-hidden="true">PT</span>
   <span class="studio-language-tab__currency" aria-hidden="true">BRL</span>
 </a>
 
-<button id="studio-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">LIGHT</span></button>
+<button id="studio-theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">CLARO</span></button>
 <script>
 (function(){
   var button=document.getElementById('studio-theme-toggle');
@@ -143,9 +132,9 @@ html:not(#_) body .btn.lim:hover{background:#85CED1!important;color:#0A0A0A!impo
   function sync(){
     var light=root.getAttribute('data-theme')==='light';
     button.setAttribute('aria-pressed',String(light));
-    button.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+    button.setAttribute('aria-label',light?'Ativar tema escuro':'Ativar tema claro');
     button.querySelector('.theme-icon').textContent='';
-    button.querySelector('.theme-label').textContent=light?'DARK':'LIGHT';
+    button.querySelector('.theme-label').textContent=light?'ESCURO':'CLARO';
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute('content',light?'#ECECEC':'#0A0A0A');
     root.style.backgroundColor=light?'#ECECEC':'#0A0A0A';
@@ -336,9 +325,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
 <header class="studio-nav" aria-label="Main menu"><a class="studio-logo" href="/en/">ALANNE DIAS</a><a class="studio-quote" href="/en/orcamento/" aria-current="page">GET A QUOTE</a></header><nav class="studio-dock" aria-label="Sections"><a href="/en/">HOME</a><a href="/en/sobre/">ABOUT</a></nav>
 <div class="wrap">
   <header class="top">
-    <p class="eyebrow">BRAND &amp; WEB DESIGNER</p>
-    <h1>Build your project</h1>
-    <p class="lead">Choose one or more services and review your estimate before sending it by email or WhatsApp. <a href="#resumo-orcamento" id="ir-para-resumo">View summary</a></p>
+    <h1>Build your quote</h1>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Services" id="tabs" style="scroll-margin-top:72px"></div>
@@ -346,161 +333,41 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
   <div class="grid">
     <main id="painel" role="tabpanel"></main>
     <aside aria-label="Quote summary" id="resumo-orcamento" tabindex="-1" style="scroll-margin-top:72px">
-      <h2>Your project</h2>
+      <h2>Your quote</h2>
       <ul class="lines" id="linhas"></ul>
       <div class="total">
-        <span class="small">ESTIMATED UPFRONT TOTAL</span>
+        <span class="small" id="total-label">Estimated total</span>
         <span class="big" id="total" aria-live="polite" aria-atomic="true">BRL 0.00</span>
         <span class="pix" id="pix"></span>
-        <span class="small" id="fx-note">USD amounts are estimates. I’ll confirm the final price on WhatsApp.</span>
       </div>
-      <a class="btn studio-cta" id="zap" target="_blank" rel="noopener" aria-disabled="true">REQUEST A QUOTE ON WHATSAPP</a>
-      <a class="btn ghost studio-cta studio-cta-secondary" id="enviar-email" aria-disabled="true">SEND BY EMAIL</a>
-      <button class="btn ghost studio-cta studio-cta-secondary" id="copiar" type="button">COPY SUMMARY</button>
-      <p class="small"><span id="aviso">I’ll confirm your quote before any payment.</span> <a href="mailto:Criativo@alannedias.com">Criativo@alannedias.com</a></p>
+      <a class="btn studio-cta" id="zap" target="_blank" rel="noopener" aria-disabled="true">Request via WhatsApp</a>
+      <div class="quote-secondary-actions">
+      <a class="btn ghost studio-cta studio-cta-secondary" id="enviar-email" aria-disabled="true">Send by email</a>
+      <button class="btn ghost studio-cta studio-cta-secondary" id="copiar" type="button">Copy summary</button>
+      </div>
+      <p class="small"><span id="aviso" role="status">I’ll confirm the price before payment.</span></p>
     </aside>
   </div>
 
-  <section class="como" aria-labelledby="t-como">
-    <p class="eyebrow">AFTER YOU REQUEST A QUOTE</p>
-    <h2 id="t-como">How it works</h2>
-    <ol class="passos">
-      <li><b>01</b><span class="pt">Send your request</span><span class="pd">Send your summary by email or WhatsApp. I’ll confirm the items, price and delivery date within three business days.</span></li>
-      <li><b>02</b><span class="pt">Payment</span><span class="pd">Eligible services get a 5% discount when paid upfront via Pix. Card payments can be split into up to three installments. I don’t make previews before payment: every project is drawn from scratch afterwards, and you approve the artwork before the final files. Payment reserves your date.</span></li>
-      <li><b>03</b><span class="pt">Project brief</span><span class="pd">Tell me about the story, style and references for your design. The form takes about ten minutes.</span></li>
-      <li><b>04</b><span class="pt">Review the design</span><span class="pd">I draw the symbol by hand first. Once you approve it, I apply it to the pieces you selected.</span></li>
-      <li><b>05</b><span class="pt">Revisions</span><span class="pd">The price includes up to two rounds of revisions to the symbol and two to the selected pieces.</span></li>
-      <li><b>06</b><span class="pt">File delivery</span><span class="pd">You’ll receive print-ready PDF files and PNG and JPG files for digital use.</span></li>
-    </ol>
+  <section class="como quote-process" aria-labelledby="quote-process-title"><h2 id="quote-process-title">How wedding design works</h2>
+    <ol class="passos" data-process="monograma"><li style="--etapa:1"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">01</span><span class="pt">Choose a quantity</span></summary><div class="quote-stage-copy"><span class="pd">Select a single monogram or a pack.</span></div></details></li><li style="--etapa:2"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">02</span><span class="pt">Confirm payment</span></summary><div class="quote-stage-copy"><span class="pd">I confirm the price before I start.</span></div></details></li><li style="--etapa:3"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">03</span><span class="pt">Send your details</span></summary><div class="quote-stage-copy"><span class="pd">Send the name, initials or date for each design.</span></div></details></li><li style="--etapa:4"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">04</span><span class="pt">Review the design</span></summary><div class="quote-stage-copy"><span class="pd">You can request the revisions included in your order.</span></div></details></li><li style="--etapa:5"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">05</span><span class="pt">What you receive</span></summary><div class="quote-stage-copy"><span class="pd" data-quote-delivery-copy></span><span class="pd" data-quote-delivery-time></span></div></details></li></ol><ol class="passos" data-process="casamento"><li style="--etapa:1"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">01</span><span class="pt">Choose your project</span></summary><div class="quote-stage-copy"><span class="pd">Choose a digital monogram or a wedding identity with four digital designs.</span></div></details></li><li style="--etapa:2"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">02</span><span class="pt">Confirm your booking</span></summary><div class="quote-stage-copy"><span class="pd">I confirm the price and delivery date before payment.</span></div></details></li><li style="--etapa:3"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">03</span><span class="pt">Tell me about your wedding</span></summary><div class="quote-stage-copy"><span class="pd">Share the couple’s names, your style and any references.</span></div></details></li><li style="--etapa:4"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">04</span><span class="pt">Approve the designs</span></summary><div class="quote-stage-copy"><span class="pd">Review your monogram and, for an identity package, the pieces you chose.</span></div></details></li><li style="--etapa:5"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">05</span><span class="pt">What you receive</span></summary><div class="quote-stage-copy"><span class="pd" data-quote-delivery-copy></span><span class="pd" data-quote-delivery-time></span></div></details></li></ol><ol class="passos" data-process="empresa"><li style="--etapa:1"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">01</span><span class="pt">Choose your designs</span></summary><div class="quote-stage-copy"><span class="pd">Select the four pieces you want or choose them with me before work begins.</span></div></details></li><li style="--etapa:2"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">02</span><span class="pt">Confirm the project</span></summary><div class="quote-stage-copy"><span class="pd">I confirm the scope and price. Work starts after payment.</span></div></details></li><li style="--etapa:3"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">03</span><span class="pt">Share your brief</span></summary><div class="quote-stage-copy"><span class="pd">Tell me about your business, audience and visual references.</span></div></details></li><li style="--etapa:4"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">04</span><span class="pt">Approve your brand identity</span></summary><div class="quote-stage-copy"><span class="pd">Review the visual direction and the designs you selected.</span></div></details></li><li style="--etapa:5"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">05</span><span class="pt">What you receive</span></summary><div class="quote-stage-copy"><span class="pd" data-quote-delivery-copy></span><span class="pd" data-quote-delivery-time></span></div></details></li></ol><ol class="passos" data-process="site"><li style="--etapa:1"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">01</span><span class="pt">Choose a website and plan</span></summary><div class="quote-stage-copy"><span class="pd">Select a business website, catalog or online store, then choose monthly or annual hosting.</span></div></details></li><li style="--etapa:2"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">02</span><span class="pt">Confirm the quote</span></summary><div class="quote-stage-copy"><span class="pd">I confirm the scope and pricing with you before payment.</span></div></details></li><li style="--etapa:3"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">03</span><span class="pt">Send your content</span></summary><div class="quote-stage-copy"><span class="pd">Share your information, photos and, if needed, product details.</span></div></details></li><li style="--etapa:4"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">04</span><span class="pt">Review before launch</span></summary><div class="quote-stage-copy"><span class="pd">Once you approve the website, it goes live. You can request updates through WhatsApp.</span></div></details></li><li style="--etapa:5"><details class="quote-stage"><summary><span class="quote-stage-number" aria-hidden="true">05</span><span class="pt">What you receive</span></summary><div class="quote-stage-copy"><span class="pd" data-quote-delivery-copy></span><span class="pd" data-quote-delivery-time></span></div></details></li></ol>
   </section>
 
-  <section class="como" aria-labelledby="t-faq">
-    <p class="eyebrow">FAQ</p>
-    <h2 id="t-faq">Frequently asked questions</h2>
-    <div class="faq">
-      <div data-g="todos">
-      <p class="eyebrow faq-g">GENERAL</p>
-      <details><summary>Can I see a preview before paying?</summary><p>I start after payment because every design is created from scratch. You’ll review the design and use your included rounds of revisions before receiving the final files.</p></details>
-      <details><summary>How do I pay?</summary><p>Pay upfront via Pix for a 5% discount on eligible services, excluding monograms, or pay by card in up to three installments. Work starts after payment.</p></details>
-      <details><summary>How long does it take?</summary><p>Monograms: I email your design proposal within three business days. Brand identities: 20 business days after payment and the brief. Websites: 15 to 30 business days, depending on the site. A 30% rush fee applies when a wedding is less than 45 days away.</p></details>
-      <details><summary>Can I request revisions?</summary><p>Yes. Monograms include up to three rounds. Brand identities include up to two rounds on the symbol and two on the pieces. I’ll confirm any additional rounds and their fixed price before charging you.</p></details>
-      <details><summary>Do you work with clients in my city?</summary><p>Yes. I work online with clients in Brazil and around the world. I send files by email and coordinate revisions on WhatsApp, Monday through Saturday, 9 am to 7 pm.</p></details>
-      <details><summary>Can I cancel?</summary><p>Contact me by email or WhatsApp with any questions about cancellation.</p></details>
-
-      </div>
-      <div data-g="monograma">
-      <p class="eyebrow faq-g">MONOGRAMS</p>
-      <details><summary>Can I use it as a tattoo? What size works best?</summary><p>Yes, that’s the most popular use. I recommend at least 3.5 cm. Cut a 3.5 × 3.5 cm square of paper and place it on your skin to check the scale. I create the artwork, and your tattoo artist applies it.</p></details>
-      <details><summary>Can I add a date or number?</summary><p>Yes. Regular numerals work well. Roman numerals can blend in with letters and make the symbol harder to read.</p></details>
-      <details><summary>What’s the difference between a monogram and a visual identity?</summary><p>A monogram is a symbol based on letters, names or initials. A visual identity includes the symbol, colors, typography and the pieces where they’re used.</p></details>
-
-      </div>
-      <div data-g="casamento empresa">
-      <p class="eyebrow faq-g">VISUAL IDENTITY</p>
-      <details><summary>What are branded pieces?</summary><p>These are items that carry the design, such as an invitation, menu, business card or storefront sign. The first four are included. Additional pieces are priced individually in the list.</p></details>
-      <details><summary>Can I choose the pieces later?</summary><p>Yes. Send the quote with the pieces you’ve chosen and decide on the rest with me through WhatsApp. You can also swap a piece before I start.</p></details>
-      <details><summary>Is printing included?</summary><p>I deliver print-ready PDFs with bleed and crop marks for your preferred printer, plus PNG and JPG files for digital use. Printing is handled by your printer.</p></details>
-      </div>
-      <div data-g="empresa">
-      <details><summary>Will I own the design? Can I register it?</summary><p>Yes. After final payment, you can use your design and apply for trademark registration with Brazil’s INPI. You or your lawyer handle registration. I provide the files you need.</p></details>
-
-      </div>
-      <div data-g="site">
-      <p class="eyebrow faq-g">WEBSITES</p>
-      <details><summary>Are the domain and hosting included?</summary><p>Yes. The hosting plan covers your domain and keeps your site online. See the monthly and annual rates under Hosting and maintenance.</p></details> <details><summary>What does the plan include?</summary><p>Hosting, a domain, and unlimited update requests through WhatsApp for things like product listings, prices and collections. Your site is built for Google and paid campaigns, and I look after it every month.</p></details>
-      <details><summary>Who provides the text and photos?</summary><p>Send me your information and photos. I organize the material and edit the copy for the site.</p></details>
-      <details><summary>How do I update the finished website?</summary><p>Send me the text, photos, products or prices you want to change through WhatsApp. I’ll update the site with no per-change fee or limit on requests.</p></details>
-      </div>
-    </div>
+  <section class="como quote-faq" aria-labelledby="t-faq"><h2 id="t-faq">Frequently asked questions</h2><div class="faq"><div data-g="monograma"><details name="questions-monograma"><summary>How do I receive my monogram?</summary><p>I email your finished design in PNG and PDF. If you need another format, just ask.</p></details><details name="questions-monograma"><summary>Can I combine a name and a date?</summary><p>Choose two monograms if you want both a name and a date. I create one design for each so they stay legible.</p></details><details name="questions-monograma"><summary>Can I share the file with my tattoo artist?</summary><p>Yes. You can send the digital file to your tattoo artist as a reference.</p></details><details name="questions-monograma"><summary>What is the delivery time?</summary><p data-quote-faq-delivery></p></details></div><div data-g="casamento"><details name="questions-casamento"><summary>What is included in the wedding identity?</summary><p>The package includes the couple’s monogram, colors, fonts, mockups and four digital designs of your choice.</p></details><details name="questions-casamento"><summary>Can I choose the pieces later?</summary><p>Yes. We can finalize your choices before work begins. Additional pieces are priced separately.</p></details><details name="questions-casamento"><summary>Do you print wedding stationery?</summary><p>I deliver the artwork as PNG and PDF files. You can arrange printing with your preferred printer.</p></details><details name="questions-casamento"><summary>How does rush delivery work?</summary><p>Rush delivery for the couple’s monogram takes 24 hours. For wedding identity, select rush service if the wedding is less than 45 days away. The surcharge is 30%.</p></details><details name="questions-casamento"><summary>What is the delivery time?</summary><p data-quote-faq-delivery></p></details></div><div data-g="empresa"><details name="questions-empresa"><summary>What does the brand identity package include?</summary><p>You receive your logo, symbol, palette, fonts and four digital designs of your choice.</p></details><details name="questions-empresa"><summary>Can I send my own references?</summary><p>Yes. Send images, links or sketches and tell me what you like about them.</p></details><details name="questions-empresa"><summary>What file formats will I receive?</summary><p>You receive the digital designs in PNG and PDF. If you prefer another format, just ask.</p></details><details name="questions-empresa"><summary>Can I request revisions?</summary><p>The package includes up to two revision rounds for the symbol and two for the selected pieces.</p></details><details name="questions-empresa"><summary>What is the delivery time?</summary><p data-quote-faq-delivery></p></details></div><div data-g="site"><details name="questions-site"><summary>Which type of website should I choose?</summary><p>A business website introduces your business. A catalog takes orders through WhatsApp. An online store accepts payments at checkout.</p></details><details name="questions-site"><summary>What does hosting include?</summary><p>Both plans include your domain, hosting, maintenance and updates requested through WhatsApp.</p></details><details name="questions-site"><summary>What do I pay upfront?</summary><p>Monthly hosting is listed separately. For annual hosting, the first year is included in the upfront total.</p></details><details name="questions-site"><summary>What is the delivery time?</summary><p data-quote-faq-delivery></p></details></div></div>
   </section>
 </div>
 <footer class="studio-footer" aria-label="Studio Alanne Dias footer">
   <div class="studio-footer-inner">
     <p class="studio-footer-credit">© 2026 STUDIO ALANNE DIAS <span aria-hidden="true">·</span> BRAND &amp; WEB DESIGN</p>
-    <nav class="studio-footer-links" aria-label="Social networks and contact"><a href="https://www.instagram.com/alannedias.designer/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@alannedias.designer" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.behance.net/alannedias" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a><a href="https://wa.me/5583998361156" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></nav>
+    <nav class="studio-footer-links" aria-label="Social media and contact"><a href="https://www.instagram.com/alannedias.designer/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@alannedias.designer" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.behance.net/alannedias" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z"/></svg></a><a href="https://wa.me/5583998361156" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></nav>
   </div>
 </footer>
 
-<script src="/assets/studio-fx.js"></script>
-<script>
-const ITENS_CASAMENTO = [
-  ["Convite", "Invitation", "Print-ready artwork and a digital version for WhatsApp."],
-  ["Save the date digital", "Digital save-the-date", "A date announcement for WhatsApp and stories, ahead of the invitation."],
-  ["Tag \"Para as lágrimas de alegria\"", "“Tears of joy” tissue tag", "A tag for the tissues you provide to guests at the ceremony."],
-  ["Cardápio", "Menu", "A reception menu for the tables."],
-  ["Placa de boas-vindas", "Welcome sign", "Large-format artwork for the ceremony or reception entrance."],
-  ["Tag de lembrancinha", "Favor tag", "A tag featuring the monogram for guest favors."],
-  ["Manual dos padrinhos", "Wedding party guide", "A guide to the colors, attire and plans for the big day."],
-  ["Cartão de agradecimento", "Thank-you card", "A card to thank your guests after the wedding."],
-  ["Estampa personalizada", "Custom pattern", "A monogram pattern for backgrounds, envelopes and stationery."],
-  ["Selo / lacre do envelope", "Envelope seal", "A framed version of the monogram for seals and stickers."],
-  ["Etiqueta de bebidas", "Drink label", "A custom label for bottles and drinks."]];
-const ITENS_EMPRESA = [
-  ["Cartão de visita", "Business card", "Double-sided design, ready for printing."],
-  ["Capas de destaque", "Instagram highlight covers", "Icons for your Instagram highlights."],
-  ["Assinatura de e-mail", "Email signature", "A signature with your logo and contact information."],
-  ["Papel timbrado", "Letterhead", "Branded letterhead for quotes, prescriptions and documents."],
-  ["Etiqueta / tag de produto", "Product tag or label", "A tag or sticker for your products."],
-  ["Embalagem ou sacola", "Packaging or shopping bag", "Artwork for a box, bag or packaging sticker."],
-  ["Uniforme", "Uniform", "Brand artwork for a shirt, apron or coat."],
-  ["Fachada e identificação interna", "Storefront and interior signage", "Branded artwork for your storefront, doors and interior signage."],
-  ["Cardápio ou tabela de preços", "Menu or price list", "A design for a restaurant, salon or other service business."],
-  ["Apresentação comercial", "Sales presentation", "A branded slide template for proposals and meetings."]];
+<script src="/assets/studio-fx.js"></script><script>
+const CATS=[{"id":"monograma","nome":"MONOGRAMS","titulo":"Monograms","base":[{"id":"mono","n":"1 monogram","d":"You receive 1 custom digital design.","p":99,"inclui":0,"tag":"MOST POPULAR"},{"id":"mono2","n":"Pack of 2 monograms","d":"You receive 2 custom digital designs.","p":160,"inclui":0},{"id":"mono3","n":"Pack of 3 monograms","d":"You receive 3 custom digital designs.","p":240,"inclui":0}],"itens":null,"extras":[{"id":"video","n":"Video of the monogram being drawn","p":50}],"urgencia":false},{"id":"casamento","nome":"WEDDINGS","titulo":"Wedding visual identity","base":[{"id":"mono","n":"Couple’s monogram","d":"Send the couple’s names or initials. You receive a ready-to-use digital file.","p":99,"inclui":0},{"id":"idv","n":"Wedding visual identity package","d":"A couple’s monogram, color palette and typography, plus four pieces of your choice.","p":700,"inclui":4,"tag":"MOST POPULAR"}],"itens":[["Invitation","Print-ready artwork and a digital version for WhatsApp."],["Digital save-the-date","A date announcement for WhatsApp and stories, ahead of the invitation."],["“Tears of joy” tissue tag","A tag for the tissues you provide to guests at the ceremony."],["Menu","A reception menu for the tables."],["Welcome sign","Large-format artwork for the ceremony or reception entrance."],["Favor tag","A tag featuring the monogram for guest favors."],["Wedding party guide","A guide to the colors, attire and plans for the big day."],["Thank-you card","A card to thank your guests after the wedding."],["Custom pattern","A monogram pattern for backgrounds, envelopes and stationery."],["Envelope seal","A framed version of the monogram for seals and stickers."],["Drink label","A custom label for bottles and drinks."]],"extraP":75,"extras":[{"id":"video","n":"Video of the monogram being drawn","p":50}],"urgencia":true},{"id":"empresa","nome":"BUSINESS","titulo":"Business visual identity","base":[{"id":"idv","n":"Business visual identity","d":"A symbol and logo, color palette and typography, plus four branded pieces of your choice.","p":980,"inclui":4}],"itens":[["Business card","Double-sided design, ready for printing."],["Instagram highlight covers","Icons for your Instagram highlights."],["Email signature","A signature with your logo and contact information."],["Letterhead","Branded letterhead for quotes, prescriptions and documents."],["Product tag or label","A tag or sticker for your products."],["Packaging or shopping bag","Artwork for a box, bag or packaging sticker."],["Uniform","Brand artwork for a shirt, apron or coat."],["Storefront and interior signage","Branded artwork for your storefront, doors and interior signage."],["Menu or price list","A design for a restaurant, salon or other service business."],["Sales presentation","A branded slide template for proposals and meetings."]],"extraP":75,"extras":[],"urgencia":false},{"id":"site","nome":"WEBSITES","titulo":"Websites","base":[{"id":"inst","n":"Business website","d":"A website to introduce your business, with services, photos, testimonials and a WhatsApp button. Suited to client-facing businesses that work by quote, including law firms, architects, interior designers, engineers and clinics.","p":900,"mes":60,"ano":800,"inclui":0},{"id":"loja","n":"Interactive catalog with WhatsApp orders","d":"A custom storefront for up to 25 products, with a cart and orders sent through WhatsApp. Inventory automation, payment integrations and custom features are quoted separately.","p":1400,"mes":97,"ano":970,"inclui":0},{"id":"lojaonline","n":"Online store with checkout","d":"An online store with checkout and online payments. A custom quote covers integrations, platform fees, inventory, shipping and the final scope.","p":2250,"aPartir":true,"mes":97,"ano":970,"inclui":0}],"itens":null,"extras":[],"urgencia":false,"plano":true}];
 
-const CATS = [
-  {id:'monograma', nome:'MONOGRAMS', titulo:'Monograms',
-   base:[
-     {id:'mono', n:'1 monogram', d:'A name, initials or date drawn by hand as a custom symbol. For tattoos, framed art and personalized items. The couple\'s monogram is in the Wedding tab.', p:99, inclui:0, tag:'MOST POPULAR'},
-     {id:'mono2', n:'2 monograms', d:'Two original designs for different names.', p:160, inclui:0},
-     {id:'mono3', n:'3 monograms', d:'Three original designs. For four or more, contact me on WhatsApp.', p:240, inclui:0}],
-   itens:null,
-   extras:[{id:'video', n:'Video of the monogram being drawn', p:50}],
-   urgencia:false},
-  {id:'casamento', nome:'WEDDINGS', titulo:'Wedding visual identity',
-   base:[
-     {id:'mono', n:'Couple’s monogram', d:'A hand-drawn monogram without the additional pieces.', p:99, inclui:0},
-     {id:'idv', n:'Wedding visual identity package', d:'A couple’s monogram, color palette and typography, plus four pieces of your choice.', p:700, inclui:4, tag:'MOST POPULAR'}],
-   itens:ITENS_CASAMENTO, extraP:55,
-   extras:[{id:'video', n:'Video of the monogram being drawn', p:50}],
-   urgencia:true},
-  {id:'empresa', nome:'BUSINESS', titulo:'Business visual identity',
-   base:[{id:'idv', n:'Business visual identity', d:'A symbol and logo, color palette and typography, plus four branded pieces of your choice.', p:980, inclui:4}],
-   itens:ITENS_EMPRESA, extraP:75,
-   extras:[],
-   urgencia:false},
-  {id:'site', nome:'WEBSITES', titulo:'Websites',
-   base:[
-     {id:'inst', n:'Business website', d:'A website to introduce your business, with services, photos, testimonials and a WhatsApp button. Suited to client-facing businesses that work by quote, including law firms, architects, interior designers, engineers and clinics.', p:900, mes:60, ano:800, inclui:0},
-     {id:'loja', n:'Interactive catalog with WhatsApp orders', d:'A custom storefront for up to 25 products, with a cart and orders sent through WhatsApp. Inventory automation, payment integrations and custom features are quoted separately.', p:1400, mes:97, ano:970, inclui:0}, {id:'lojaonline', n:'Online store with checkout', d:'An online store with checkout and online payments. A custom quote covers integrations, platform fees, inventory, shipping and the final scope.', p:2250, aPartir:true, mes:97, ano:970, inclui:0}],
-     
-     
-   itens:null, extras:[], urgencia:false,
-   plano:{n:'Hosting and maintenance plan', t:'Monthly or annual plan', dif:'I design a site around how you sell. Customers can build an order or request a quote and send it to WhatsApp, or pay through an online checkout. I first learn how your business handles orders, purchases and quotes, then design the site around that process.', sub:'I look after your site every month.', it:[['Around-the-clock hosting','The plan covers hosting and your domain.'], ['Unlimited updates','Send changes to new or sold-out products and prices through WhatsApp. I can also create a section for new collections. There’s no per-change fee or limit on requests.'], ['Built-in SEO and GEO','Built to help people discover your products and services through Google search and AI tools such as ChatGPT and Gemini.'], ['Ready for paid campaigns','Loads quickly on mobile and gives visitors an easy way to reach you through WhatsApp.'], ['Updates on request','You can request other site adjustments too.'], ['Direct contact with Alanne','You work directly with me, the designer who built your site.'], ['Written agreement','Our agreement sets out the scope and terms in writing.']]}}
-];
-
-
-
-const FOTOS = {
-  monograma:{slides:[{t:'ON SKIN · CLIENT TATTOOS', it:[['/img/key-alves.jpg','Client showing a monogram tattoo on their arm','50% 35%'],['/img/ig-casal.jpg','Couple with matching tattoos'],['/img/pele6.jpg','Several monograms tattooed on a forearm'],['/img/ig-braco.jpg','My first monogram design used as a tattoo'],['/img/pele8.jpg','Two friends showing their monogram tattoos'],['/img/ig-costela.jpg','Monogram tattoo on the ribs'],['/img/pele13.jpg','Family members with matching arm tattoos'],['/img/tat2.jpg','Monogram tattoo'],['/img/tat4.jpg','Monogram tattoo'],['/img/tat6.jpg','Monogram tattoo'],['/img/tat7.jpg','Monogram tattoo'],['/img/tat9.jpg','Monogram tattoo'],['/img/tat11.jpg','Monogram tattoo'],['/img/tat12.jpg','Monogram tattoo'],['/img/tat13.jpg','Monogram tattoo'],['/img/tat51.jpg','Monogram tattoo']]},{t:'SELECTED MONOGRAM DESIGNS', mono:true, it:[[29,'Robinson'],[30,'Tábata e Ton'],[31,'Gilmara'],[32,'Juliana'],[33,'Fábio'],[34,'Bernardo'],[35,'Cabelludo'],[36,'Yasmin'],[37,'Júlia'],[38,'Ana Júlia'],[39,'Gustavo']].map(([n,nome])=>['/img/gal'+n+'.jpg',nome])}], capa:'/img/key-alves.jpg', alt:'Client showing a monogram tattoo on their arm', leg:'ON SKIN · MONOGRAM', pos:'50% 35%', ex:[['/img/pele6.jpg','Several monograms tattooed on a forearm'],['/img/pele8.jpg','Two friends showing their monogram tattoos'],['/img/pele13.jpg','Family members with matching monogram tattoos']],
-    video:{img:'/img/reel-mono.jpg', alt:'Video cover showing a monogram tattoo on the back of the neck', cat:'VIDEO · WAYS TO USE IT', t:'A symbol made for you.', d:'See how monograms can be used in tattoos, jewelry, embroidery, engraving, stationery and gifts.', link:'https://www.instagram.com/reel/Dc_2_KOhF5v/'},
-    gal:[
-      {t:'ON SKIN · CLIENT TATTOOS', big:true, it:[['/img/ig-casal.jpg','Couple with matching tattoos'],['/img/ig-braco.jpg','First tattoo'],['/img/ig-costela.jpg','From paper to skin']]},
-      {t:'SELECTED MONOGRAM DESIGNS', it:[[29,'Robinson'],[30,'Tábata e Ton'],[31,'Gilmara'],[32,'Juliana'],[33,'Fábio'],[34,'Bernardo'],[35,'Cabelludo'],[36,'Yasmin'],[37,'Júlia'],[38,'Ana Júlia'],[39,'Gustavo']].map(([n,nome])=>['/img/gal'+n+'.jpg',nome])}]},
-  casamento:{capa:'/img/jr-papelaria.webp', alt:'Júnior and Rayane’s wedding identity: olive-green envelope with a seal, invitation, save-the-date and monogram tag', leg:'WEDDING · JÚNIOR & RAYANE', pos:'50% 50%', vert:true, ex:[['/img/casamento-mono.jpg','Couple’s monogram blind-embossed on paper','50% 48%'],['/img/ex21.jpg','Gold monogram embossed on paper'],['/img/ex22.jpg','Couple’s gold monogram on an envelope']],
-    gal:[{t:'WEDDING MONOGRAMS · GOLD EMBOSSING', big:true, cor:true, fim:true, it:[['/img/casmono1.jpg',''],['/img/casmono2.jpg',''],['/img/casmono3.webp',''],['/img/casmono4.webp',''],['/img/casmono5.webp',''],['/img/casmono6.webp','']]}]},
-  empresa:{show:{cat:'VISUAL IDENTITY IN MOTION', t:'Policlínica Nossa Senhora das Graças', d:'A stained-glass-inspired seal with a fine-line image of Our Lady, applied to a mug, cards and stationery in dark teal and gold.', link:'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTM0OTgyOTU1NjI3NDEx', sl:[['/img/poli-selo.jpg','Circular seal for Policlínica Nossa Senhora das Graças'],['/img/poli-ilustra.jpg','Gold line illustration of Our Lady'],['/img/poli-cartao.jpg','Dark teal card with the clinic’s seal'],['/img/poli-caneca.jpg','Mug featuring the clinic’s monogram'],['/img/poli-papelaria.jpg','Clinic stationery: notebook, letterhead and card']]},
-    dests:[
-    {t:'Thaís Rossetti', cat:'REAL ESTATE AGENT', d:'A black-and-gold monogram with vertical lines inspired by columns and facades.', link:'https://www.behance.net/gallery/258509897/Thais-Rossetti-Corretora-de-Imoveis-Identidade-Visual', img:[['/img/tr-papelaria.jpg','Thaís Rossetti stationery: black-and-gold letterhead, envelope, cards and notebook','50% 40%'],['/img/tr-cartao.jpg','Black business cards with a gold monogram','50% 40%'],['/img/tr-logo.jpg','Gold Thaís Rossetti logo on a black background']]},
-    {t:'Dayana Silveira Makeup', cat:'MAKEUP ARTIST', d:'A single brush-like stroke links D and S in a palette of olive green, nude and rose gold.', link:'https://www.behance.net/gallery/258509807/Dayana-Silveira-Makeup-Identidade-Visual', img:[['/img/dayana-papelaria.jpg','Dayana Silveira Makeup letterhead, cards and mobile profile in olive green'],['/img/dayana-bandeira.jpg','Green storefront flag with Dayana Silveira’s monogram','50% 40%'],['/img/dayana-cartoes.jpg','Green cards with a rose-gold monogram on marble']]},
-    {t:'SALM Skin', cat:'SKINCARE', d:'A minimal identity for a skincare brand: symbol, gray and rose palette, packaging and shopping bag.', link:'https://www.behance.net/gallery/241397787/SALM-Skin-Branding-Minimalist-Visual-Identity', img:[['/img/salm-produtos.jpg','SALM Skin face wash, cream and serum packaging in gray and pink'],['/img/salm-caixa.jpg','Hand holding a gray SALM Skin box with the S symbol'],['/img/salm-sacola.jpg','Person holding a pink SALM Skin shopping bag','40% 50%']]},
-    {t:'Bibilica Boutique Infantil', cat:'CHILDREN’S FASHION', d:'A bow, watercolor cherry blossoms, embroidery and lace in pink, olive green and brown.', link:'https://www.behance.net/gallery/258152483/Bibilica-Boutique-Infantil-Identidade-Visual', img:[['/img/bib-sacola.jpg','Pink printed shopping bag and tags for Bibilica Boutique Infantil'],['/img/bib-logo.jpg','Bibilica logo with a pink watercolor bow'],['/img/bib-adesivos.jpg','Round Bibilica stickers on an olive-green background']]},
-    {t:'E-TAX', cat:'TAX CONSULTING', d:'Minimal branding and premium corporate stationery for a tax consultancy.', link:'https://www.behance.net/gallery/252061225/Identidade-Visual-Branding-Corporativo', img:[['/img/etax-cartao.png','Black E-TAX business card with a white symbol'],['/img/etax-simbolo.jpg','White E-TAX symbol on a black background'],['/img/etax-logo.jpg','E-TAX business tax consulting logo']]},
-    {t:'Juliana Vilar', cat:'PHOTOGRAPHER', d:'A fine-line camera symbol and moss-green stationery for a photographer.', link:'https://www.behance.net/gallery/211514287/Identidade-Visual-Fotografa', img:[['/img/foto-cartoes.jpg','Moss-green business cards for photographer Juliana Vilar'],['/img/foto-papelaria.jpg','Juliana Vilar stationery: letterhead, envelope, notepad and cards'],['/img/foto-envelope.jpg','Green envelope and seals with the camera symbol']]}],
-    },
-  site:{sites:[{t:'Bibilica Boutique Infantil', cat:'ONLINE STORE', url:'https://bibilica.com.br/', dom:'BIBILICA.COM.BR'},{t:'Renata Alves Ateliê de Doces', cat:'ONLINE STORE', url:'https://www.renataalvesdoces.com.br/', dom:'RENATAALVESDOCES.COM.BR'},{t:'SALM Skin', cat:'ONLINE STORE', url:'https://alannedias.github.io/salmskin/', dom:'VIEW WEBSITE'},{t:'LEGACY Propriedade Intelectual', cat:'BUSINESS WEBSITE', url:'https://www.sejadonodamarca.com/', dom:'SEJADONODAMARCA.COM'},{t:'Unora Clinic', cat:'BUSINESS WEBSITE', url:'https://www.unoraclinic.com.br/', dom:'UNORACLINIC.COM.BR'}]}
-};
 const st = {}; CATS.forEach(c=>st[c.id]={base:null, itens:[], extras:[], urg:false});
-const chaveRascunho = 'alanne-orcamento-v1';
+const chaveRascunho = 'alanne-orcamento-en-v1';
 
 function restaurarRascunho(){
   let salvo;
@@ -513,7 +380,7 @@ function restaurarRascunho(){
     const pacote = categoria.base.find(item => item.id === escolha?.base);
     if(!pacote) continue;
 
-    const aplicacoes = pacote.inclui && Array.isArray(escolha.itens) ? escolha.itens : [];
+    const aplicacoes = pacote.inclui && Array.isArray(escolha.itens) ? escolha.itens.map(nome=>({"Convite":"Invitation","Save the date digital":"Digital save-the-date","Tag \"Para as lágrimas de alegria\"":"“Tears of joy” tissue tag","Cardápio":"Menu","Placa de boas-vindas":"Welcome sign","Tag de lembrancinha":"Favor tag","Manual dos padrinhos":"Wedding party guide","Cartão de agradecimento":"Thank-you card","Estampa personalizada":"Custom pattern","Selo / lacre do envelope":"Envelope seal","Etiqueta de bebidas":"Drink label","Cartão de visita":"Business card","Capas de destaque":"Instagram highlight covers","Assinatura de e-mail":"Email signature","Papel timbrado":"Letterhead","Etiqueta / tag de produto":"Product tag or label","Embalagem ou sacola":"Packaging or shopping bag","Uniforme":"Uniform","Fachada e identificação interna":"Storefront and interior signage","Cardápio ou tabela de preços":"Menu or price list","Apresentação comercial":"Sales presentation","Menu das mesas":"Menu"})[nome]||nome) : [];
     const extras = Array.isArray(escolha.extras) ? escolha.extras : [];
     st[categoria.id] = {
       base: pacote.id,
@@ -526,24 +393,26 @@ function restaurarRascunho(){
 }
 
 let atual = 'casamento';
-const formatBrl = new Intl.NumberFormat('en-US', {style:'currency', currency:'BRL', currencyDisplay:'code'});
-const price = value => window.StudioFx?.format(value) ?? formatBrl.format(value);
+const formatBrl=new Intl.NumberFormat('en-US',{style:'currency',currency:'BRL',currencyDisplay:'code'});
+const brl=value=>window.StudioFx?.format(value)??formatBrl.format(value);
 const emCentavos = valor => Math.round((valor + Number.EPSILON) * 100) / 100;
-const pix = () => emCentavos(CATS.reduce((a,c)=>a+custo(c).total*(c.id==='monograma'?1:0.95),0));
+const categoriaAtual = () => CATS.find(c=>c.id===atual);
+const pix = total => emCentavos(total*(atual==='monograma'?1:0.95));
 
 function custo(c){
   const s=st[c.id]; if(!s.base) return {linhas:[], total:0};
-  const b=c.base.find(x=>x.id===s.base); const L=[[b.n,b.p,'',b.aPartir]]; let t=b.p;
+  const b=c.base.find(x=>x.id===s.base);
+  const L=[[b.n,b.p,'',b.aPartir]]; let t=b.p;
   if(c.itens && b.inclui){
-    s.itens.forEach((it,i)=>{ const pago = i>=b.inclui; const [, title] = c.itens.find(([key]) => key === it); L.push([title, pago? c.extraP : 0, pago? '' : (i+1)+' of '+b.inclui]); if(pago) t+=c.extraP; });
+    s.itens.forEach((it,i)=>{ const pago = i>=b.inclui; L.push([it, pago? c.extraP : 0, pago? '' : (i+1)+' de '+b.inclui]); if(pago) t+=c.extraP; });
     const restantes = b.inclui - s.itens.length;
     if(restantes > 0){
-      L.push([restantes + (restantes === 1 ? ' piece still to choose' : ' pieces still to choose'), 0, 'Included in the package']);
+      L.push([restantes + (restantes === 1 ? ' digital design still to choose' : ' digital designs still to choose'), 0, 'Included in the package']);
     }
   }
   s.extras.forEach(id=>{const e=c.extras.find(x=>x.id===id); L.push([e.n,e.p]); t+=e.p;});
-  if(c.urgencia && s.urg){ const u=emCentavos(t*0.3); L.push(['Rush fee for weddings less than 45 days away (+30%)',u]); t+=u; }
-  if(c.plano && b.mes){ if(s.pg==='ano'){ L.push(['First year of hosting and maintenance',b.ano]); t+=b.ano; } else L.push(['Monthly hosting and maintenance (separate from upfront total)',0,'',false,b.mes]); } return {linhas:L,total:t};
+  if(c.urgencia && s.urg){ const u=emCentavos(t*0.3); L.push([b.id==='mono'?'24-hour delivery (+30%)':'Wedding rush fee (+30%)',u]); t+=u; }
+  if(c.plano && b.mes){ if(s.pg==='ano'){ L.push(['Hosting and maintenance · first year',b.ano]); t+=b.ano; } else L.push(['Monthly hosting and maintenance',0,brl(b.mes)+' per month, billed separately']); } return {linhas:L,total:t};
 }
 
 function renderTabs(){
@@ -560,7 +429,7 @@ function renderTabs(){
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', 'painel');
     button.setAttribute('aria-selected', String(selecionado));
-    button.innerHTML = '<span class="dot" aria-hidden="true"></span>' + category.nome;
+    button.innerHTML = '<span class="dot" aria-hidden="true"></span>' + category.nome.charAt(0)+category.nome.slice(1).toLowerCase();
     button.onclick = () => selecionarCategoria(category.id);
     button.onkeydown = event => {
       const indices = {
@@ -589,7 +458,6 @@ function opt(type,name,checked,disabled,n,d,p,tag,on){
   const i=document.createElement('input'); i.type=type; i.name=name; i.checked=checked; i.disabled=disabled; i.onchange=on;
   i.dataset.quoteFocus = name + ':' + n;
   l.appendChild(i);
-  if(tag){const t=document.createElement('span'); t.className='tag'; t.textContent=tag; l.appendChild(t);}
   const a=document.createElement('span'); a.className='n'; a.textContent=n; l.appendChild(a);
   if(d){const b=document.createElement('span'); b.className='d'; b.textContent=d; l.appendChild(b);}
   const c=document.createElement('span'); c.className='p';
@@ -600,149 +468,138 @@ function opt(type,name,checked,disabled,n,d,p,tag,on){
 function step(titulo,sub){const s=document.createElement('section'); s.className='step'; const h=document.createElement('div'); h.className='step-h'; h.innerHTML='<h2></h2><small></small>'; h.querySelector('h2').textContent=titulo; h.querySelector('small').textContent=sub||''; s.appendChild(h); return s;}
 
 function renderPainel(){
-  const c=CATS.find(x=>x.id===atual), s=st[c.id], P=document.getElementById('painel'); P.innerHTML='';
-  P.setAttribute('aria-labelledby', 'quote-tab-' + c.id);
-  const F=c.id==='empresa'?null:FOTOS[c.id];
-  // título do serviço
-  const ht=document.createElement('h2'); ht.className='tab-title'; ht.textContent=c.titulo; P.appendChild(ht);
-  // compra primeiro, imagens abaixo
-  renderSteps(c,s,P);
-  if(F){
-    const ex=document.createElement('p'); ex.className='eyebrow ex-start'; ex.style.marginTop='56px'; ex.textContent='EXAMPLES'; P.appendChild(ex);
-    let alvo=P;
-    if(F.slides) F.slides.forEach(S=>P.appendChild(slideSec(S)));
-    if(F.capa && !F.slides){
-    const fig=document.createElement('figure'); fig.className='capa';
-    const im=document.createElement('img'); im.src=F.capa; im.alt=F.alt; if(c.id==='site') im.style.objectPosition='80% 30%'; if(F.pos) im.style.objectPosition=F.pos;
-    const cap=document.createElement('figcaption'); cap.textContent=F.leg; fig.append(im,cap);
-    if(F.vert){const w=document.createElement('div'); w.className='capa-v'; P.appendChild(w); alvo=w;}
-    alvo.appendChild(fig);
-    }
-    if(F.ex&&F.ex.length&&!F.slides){const g=document.createElement('div'); g.className='exs'; alvo.appendChild(g); F.ex.forEach(([src,alt,pos])=>{const i=document.createElement('img'); i.src=src; i.alt=alt; if(pos) i.style.objectPosition=pos; i.loading='lazy'; g.appendChild(i);});}
-    if(F.video){
-      const V=F.video, a=document.createElement('a'); a.className='video'; a.href=V.link; a.target='_blank'; a.rel='noopener';
-      const i=document.createElement('img'); i.src=V.img; i.alt=V.alt; i.loading='lazy';
-      const tx=document.createElement('div'); tx.className='dest-tx';
-      const e=document.createElement('p'); e.className='eyebrow'; e.textContent=V.cat;
-      const h=document.createElement('h3'); h.textContent=V.t;
-      const p=document.createElement('p'); p.className='pd'; p.textContent=V.d;
-      const b=document.createElement('span'); b.className='btn ghost'; b.textContent='WATCH ON INSTAGRAM';
-      tx.append(e,h,p,b); a.append(i,tx); P.appendChild(a);
-    }
-    if(F.show){
-      const S=F.show, sec=document.createElement('section'); sec.className='show';
-      const st=document.createElement('div'); st.className='show-stage'; st.setAttribute('role','img'); st.setAttribute('aria-label','Animated preview: '+S.t);
-      S.sl.forEach(([src,alt],k)=>{const i=document.createElement('img'); i.src=src; i.alt=alt; if(k===0) i.className='on'; st.appendChild(i);});
-      const dots=document.createElement('div'); dots.className='show-dots'; S.sl.forEach((_,k)=>{const d=document.createElement('span'); if(k===0) d.className='on'; dots.appendChild(d);}); st.appendChild(dots);
-      const tx=document.createElement('div'); tx.className='dest-tx';
-      const e=document.createElement('p'); e.className='eyebrow'; e.textContent=S.cat;
-      const h=document.createElement('h3'); h.textContent=S.t;
-      const p=document.createElement('p'); p.className='pd'; p.textContent=S.d;
-      const a=document.createElement('a'); a.className='btn ghost'; a.href=S.link; a.target='_blank'; a.rel='noopener'; a.textContent='VIEW INSTAGRAM HIGHLIGHTS';
-      tx.append(e,h,p,a); sec.append(st,tx); P.appendChild(sec);
-      clearInterval(window.__showT);
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ let n=0; window.__showT=setInterval(()=>{ const ims=st.querySelectorAll('img'), ds=st.querySelectorAll('.show-dots span'); if(!st.isConnected){clearInterval(window.__showT);return;} ims[n].className=''; ds[n].className=''; n=(n+1)%ims.length; ims[n].className='on'; ds[n].className='on'; }, 2600); }
-    }
-    if(F.sites){ const g=document.createElement('div'); g.className='sites-ex'; const ro=new ResizeObserver(es=>es.forEach(e=>{e.target.firstChild.style.transform='scale('+(e.contentRect.width/390)+')';})); F.sites.forEach(S=>{ const a=document.createElement('a'); a.className='site-ex'; a.href=S.url; a.target='_blank'; a.rel='noopener'; const fr=document.createElement('div'); fr.className='site-fr'; const f=document.createElement('iframe'); f.src=S.url; f.loading='lazy'; f.title='Website preview: '+S.t; f.tabIndex=-1; f.setAttribute('aria-hidden','true'); f.setAttribute('scrolling','no'); fr.appendChild(f); const c=document.createElement('p'); c.className='eyebrow'; c.textContent=S.cat; const h=document.createElement('h3'); h.textContent=S.t; const l=document.createElement('span'); l.className='site-lk'; l.textContent=S.dom; a.append(fr,c,h,l); g.appendChild(a); ro.observe(fr); }); P.appendChild(g); } if(F.dests){const hd=document.createElement('p'); hd.className='eyebrow'; hd.style.marginTop=F.capa?'40px':'28px'; hd.textContent='FEATURED PROJECTS'; P.appendChild(hd);}
-    (F.dests||[]).forEach(D=>{
-      const sec=document.createElement('section'); sec.className='dest';
-      const g=document.createElement('div'); g.className='dest-img';
-      D.img.forEach(([src,alt,pos])=>{const i=document.createElement('img'); i.src=src; i.alt=alt; i.loading='lazy'; if(pos) i.style.objectPosition=pos; g.appendChild(i);});
-      const tx=document.createElement('div'); tx.className='dest-tx';
-      const e=document.createElement('p'); e.className='eyebrow'; e.textContent=D.cat;
-      const h=document.createElement('h3'); h.textContent=D.t;
-      const p=document.createElement('p'); p.className='pd'; p.textContent=D.d;
-      const a=document.createElement('a'); a.className='btn ghost'; a.href=D.link; a.target='_blank'; a.rel='noopener'; a.textContent='VIEW PROJECT ON BEHANCE';
-      tx.append(e,h,p,a); sec.append(g,tx); P.appendChild(sec);
-    });
-    if(!F.slides) (F.gal||[]).filter(gr=>!gr.fim).forEach(gr=>P.appendChild(galSec(gr)));
+  const categoria=CATS.find(item=>item.id===atual);
+  const painel=document.getElementById('painel');
+  painel.replaceChildren();
+  painel.setAttribute('aria-labelledby','quote-tab-'+categoria.id);
+  const titulo=document.createElement('h2');
+  titulo.className='tab-title';
+  titulo.textContent=categoria.titulo;
+  titulo.classList.add('sr-only');
+  painel.appendChild(titulo);
+  if(categoria.id==='monograma'){
+    const intro=document.createElement('p');
+    intro.className='quote-monogram-intro';
+    intro.textContent='How many monograms would you like?';
+    painel.appendChild(intro);
+    const entrega=document.createElement('p');
+    entrega.className='quote-monogram-delivery';
+    entrega.textContent='You receive a ready-to-use digital file. For a name and a date, choose two monograms, one design for each.';
+    painel.appendChild(entrega);
   }
-  if(F) (F.gal||[]).filter(gr=>gr.fim).forEach(gr=>P.appendChild(galSec(gr))); { const ex0=P.querySelector('.ex-start'); if(ex0){ const w=document.createElement('div'); w.className='ex-wrap'; let nd=ex0; while(nd){ const nx=nd.nextSibling; w.appendChild(nd); nd=nx; } P.appendChild(w); } }
+  renderSteps(categoria,st[categoria.id],painel);
 }
-function slideSec(S){
-  const sec=document.createElement('section'); sec.className='pfm'+(S.mono?' mono':'');
-  const h=document.createElement('p'); h.className='eyebrow'; h.textContent=S.t; sec.appendChild(h);
-  const tr=document.createElement('div'); tr.className='pfm-track'; sec.appendChild(tr);
-  S.it.forEach(([src,alt,pos])=>{const fg=document.createElement('figure'); const i=document.createElement('img'); i.src=src; i.alt=S.mono?('Monogram designed for '+alt):alt; i.loading='lazy'; if(pos) i.style.objectPosition=pos; fg.appendChild(i); if(S.mono){const c=document.createElement('figcaption'); c.textContent=alt; fg.appendChild(c);} tr.appendChild(fg);});
-  let down=false,x0=0,s0=0;
-  tr.addEventListener('mousedown',e=>{down=true;x0=e.pageX;s0=tr.scrollLeft;tr.style.scrollSnapType='none';});
-  addEventListener('mouseup',()=>{if(!down)return;down=false;tr.style.scrollSnapType='';});
-  tr.addEventListener('mousemove',e=>{if(!down)return;tr.scrollLeft=s0-(e.pageX-x0);});
-  return sec;
+
+function prazoDaEntrega(categoria,pacote){
+  if(categoria==='casamento' && pacote==='mono' && st.casamento.urg) return 'Rush delivery: 24 hours.';
+  if(categoria==='casamento' && !pacote) return 'Couple’s monogram: 5 business days. Wedding identity: 10 business days.';
+  const dias=categoria==='site'?15:(categoria==='monograma'||pacote==='mono')?5:10;
+  return 'Delivery time: '+dias+' business days.';
 }
-function galSec(gr){
-      const sec=document.createElement('section'); sec.className='galeria';
-      const h=document.createElement('p'); h.className='eyebrow'; h.textContent=gr.t;
-      if(gr.cor){
-        const m=document.createElement('div'); m.className='marquee'; const tr=document.createElement('div'); tr.className='track';
-        [...gr.it,...gr.it].forEach(([src],k)=>{const i=document.createElement('img'); i.src=src; i.alt=k<gr.it.length?'Gold-embossed wedding monogram on an envelope':''; if(k>=gr.it.length) i.setAttribute('aria-hidden','true'); i.loading='lazy'; tr.appendChild(i);});
-        m.appendChild(tr); sec.append(h,m); return sec;
-      }
-      const g=document.createElement('div'); g.className=(gr.big?'gal big':'gal')+(gr.cor?' cor':'');
-      gr.it.forEach(([src,nome])=>{const fg=document.createElement('figure'); const i=document.createElement('img'); i.src=src; i.alt=nome?'Monogram designed for '+nome:'Gold-embossed wedding monogram on an envelope'; i.loading='lazy'; fg.appendChild(i); if(nome){const c=document.createElement('figcaption'); c.textContent=nome; fg.appendChild(c);} g.appendChild(fg);});
-      sec.append(h,g); return sec;
+
+function descricaoDaEntrega(categoria,pacote){
+  const c=CATS.find(item=>item.id===categoria);
+  return c.base.find(item=>item.id===pacote)?.d || c.base.map(item=>item.n).join(" · ");
 }
+
 function renderSteps(c,s,P){
-  let n=1;
-  const s1=step(n+++'. Choose a '+(c.id==='site'?'website type':'package'), c.base.length>1?'Choose one option':'');
+  const s1=step('','');
+  s1.querySelector('.step-h').remove();
+  s1.classList.add('quote-start');
   const g1=document.createElement('div'); g1.className='opts';
-  c.base.forEach(b=>g1.appendChild(opt('radio','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'FROM ':'')+price(b.p)+(b.mes?' + monthly or annual hosting':''),b.tag,()=>{s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
-  if(s.base){const lim=document.createElement('button'); lim.type='button'; lim.className='btn ghost lim'; lim.textContent='CLEAR SELECTION'; lim.dataset.quoteFocus='clear-choice'; lim.onclick=()=>{st[c.id]={base:null,itens:[],extras:[],urg:false}; render('clear-choice');}; s1.appendChild(g1); s1.appendChild(lim);} else s1.appendChild(g1);
+  c.base.forEach(b=>g1.appendChild(opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?'From ':'')+brl(b.p),b.tag,event=>{if(!event.target.checked){st[c.id]={base:null,itens:[],extras:[],urg:false}; render(event.target.dataset.quoteFocus); return;} if(s.base!==b.id && c.id==='casamento'){s.itens=[]; s.extras=[]; s.urg=false;} s.base=b.id; if(!b.inclui) s.itens=[]; render();})));
+  s1.appendChild(g1);
   P.appendChild(s1);
 
   const b=c.base.find(x=>x.id===s.base);
-  if(c.plano){ const sp=step(n+++'. Hosting and maintenance', b?'Choose monthly or annual billing':'Choose a website type first'); const gp=document.createElement('div'); gp.className='opts'; gp.appendChild(opt('radio','pg-'+c.id,!!b&&s.pg!=='ano',!b,'Design + monthly hosting','Pay for the website design upfront, then pay monthly for hosting and maintenance.',b?(b.aPartir?'From ':'')+price(b.p)+' + '+price(b.mes)+'/month':'',null,()=>{s.pg='mes'; render();})); gp.appendChild(opt('radio','pg-'+c.id,!!b&&s.pg==='ano',!b,'Design + annual hosting','Pay for the website design and the first year of hosting and maintenance upfront.'+(b&&b.mes*12>b.ano?' You save with the annual plan: '+price(b.mes*12-b.ano)+'.':''),b?(b.aPartir?'From ':'')+price(b.p)+' + '+price(b.ano)+'/year':'',null,()=>{s.pg='ano'; render();})); sp.appendChild(gp); P.appendChild(sp); } if(c.itens && b && b.inclui){
+  if(c.plano && b){
+    const hospedagem=step('Choose your hosting plan','Both plans include your domain, hosting and updates via WhatsApp.');
+    const opcoes=document.createElement('div');
+    opcoes.className='opts';
+    opcoes.appendChild(opt('radio','pg-'+c.id,s.pg!=='ano',false,'Monthly plan',
+      'Monthly fees are billed separately from website design.',brl(b.mes)+' per month',null,
+      ()=>{s.pg='mes'; render();}));
+    opcoes.appendChild(opt('radio','pg-'+c.id,s.pg==='ano',false,'Annual plan',
+      'The first year of hosting is included in the upfront total.',brl(b.ano)+' per year',null,
+      ()=>{s.pg='ano'; render();}));
+    hospedagem.appendChild(opcoes);
+    P.appendChild(hospedagem);
+  } if(c.itens && b && b.inclui){
     const ativo = b && b.inclui;
     const usados=s.itens.length;
-    const sub = !ativo ? 'Available with the visual identity package' : (usados<b.inclui ? usados+' of '+b.inclui+' included pieces selected · choose the rest later' : 'Additional pieces: '+price(c.extraP)+' each');
-    const s2=step(n+++'. Choose your pieces', sub);
-    const g2=document.createElement('div'); g2.className='opts';
-    c.itens.forEach(([it,title,desc])=>{
+    const sub=Math.min(usados,b.inclui)+' of '+b.inclui+' designs selected. The first '+b.inclui+' are covered. Each extra design costs '+brl(c.extraP)+'.';
+    const s2=step('Choose your digital designs', sub);
+    const g2=document.createElement('ul'); g2.className='quote-art-list';
+    c.itens.forEach(([it,desc])=>{
       const idx=s.itens.indexOf(it); const marcado=idx>-1;
-      const appPromo='+ '+price(c.extraP);
-      const preco = !ativo ? '' : marcado ? (idx<b.inclui? 'INCLUDED '+(idx+1)+' OF '+b.inclui : appPromo) : (usados<b.inclui? 'INCLUDED' : appPromo);
-      g2.appendChild(opt('checkbox','it-'+c.id,marcado,!ativo,title,desc,preco,null,e=>{ if(e.target.checked) s.itens.push(it); else s.itens.splice(s.itens.indexOf(it),1); render();}));
+      const appPromo='Extra design · + '+brl(c.extraP);
+      const preco = (marcado ? idx>=b.inclui : usados>=b.inclui) ? appPromo : '';
+      const linha=document.createElement('li');
+      linha.appendChild(opt('checkbox','it-'+c.id,marcado,!ativo,it,desc,preco,null,e=>{
+        if(e.target.checked) s.itens.push(it);
+        else s.itens.splice(s.itens.indexOf(it),1);
+        render();
+      }));
+      g2.appendChild(linha);
     });
     s2.appendChild(g2); P.appendChild(s2);
   }
-  if(c.extras.length){
-    const s3=step(n+++'. Extras', 'Optional');
+  if(c.extras.length && b){
+    const s3=step('Extras', 'Optional');
     const g3=document.createElement('div'); g3.className='opts';
-    c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'','+ '+price(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
+    c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'A video showing how your monogram is designed.','+ '+brl(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
     s3.appendChild(g3);
-    if(c.urgencia){const t=document.createElement('label'); t.className='toggle'; t.innerHTML='<input type="checkbox"> My wedding is less than 45 days away · +30% rush fee'; const i=t.querySelector('input'); i.checked=s.urg; i.disabled=!s.base; i.dataset.quoteFocus='urgencia'; i.onchange=()=>{s.urg=i.checked; render();}; s3.appendChild(t);}
+    if(c.urgencia){const t=document.createElement('label'); t.className='toggle'; t.innerHTML='<input type="checkbox"> '+(b.id==='mono'?'I’d like my monogram in 24 hours · +30%':'My wedding is in less than 45 days · +30%'); const i=t.querySelector('input'); i.checked=s.urg; i.disabled=!s.base; i.dataset.quoteFocus='urgencia'; i.onchange=()=>{s.urg=i.checked; render();}; s3.appendChild(t);}
     P.appendChild(s3);
   }
-  if(c.plano){ const box=document.createElement('section'); box.className='plano'; const df=document.createElement('p'); df.className='plano-d'; df.textContent=c.plano.dif; const h=document.createElement('p'); h.className='plano-t'; h.textContent=c.plano.t; const sb=document.createElement('p'); sb.className='plano-s'; sb.textContent=c.plano.sub; const ul=document.createElement('ul'); c.plano.it.forEach(([t,d])=>{const li=document.createElement('li'); const b=document.createElement('b'); b.textContent=t; const sp=document.createElement('span'); sp.textContent=d; li.append(b,sp); ul.appendChild(li);}); const pr=document.createElement('p'); pr.className='plano-p'; pr.style.margin='0'; pr.style.fontSize='17px'; pr.textContent=c.base.slice(0,2).map(site => site.n+': '+price(site.mes)+'/month or '+price(site.ano)+'/year').join(' · '); box.append(df,h,pr,sb,ul); P.appendChild(box); } if(c.obs){const p=document.createElement('p'); p.className='note'; p.textContent=c.obs; P.appendChild(p);}
+ if(c.obs){const p=document.createElement('p'); p.className='note'; p.textContent=c.obs; P.appendChild(p);}
 }
 
-const temPrecoInicial = () => CATS.some(c => c.base.some(b => b.id === st[c.id].base && b.aPartir));
+const temPrecoInicial = () => categoriaAtual().base.some(b => b.id===st[atual].base && b.aPartir);
+
+const temPedido = () => custo(categoriaAtual()).linhas.length>0;
 
 function resumoTexto(){
-  let txt='Hello, Alanne! I put together this project on your website:\n'; let T=0;
-  CATS.forEach(c=>{const r=custo(c); if(!r.total) return; txt+='\n'+c.titulo.toUpperCase()+'\n'; r.linhas.forEach(([n,v,lab,aPartir,monthly])=>txt+='• '+n+(v?' — '+(aPartir?'from ':'')+price(v):monthly?' — '+price(monthly)+'/month':(lab?' ('+lab+')':''))+'\n'); T+=r.total;});
-  const P=pix(); txt+='\nEstimated upfront total: '+(temPrecoInicial()?'from ':'')+price(T)+(P<T?' (Pix: '+(temPrecoInicial()?'from ':'')+price(P)+')':'');
-  if (window.StudioFx?.note) txt += '\n' + window.StudioFx.note();
-  return {txt,T};
+  const categoria=categoriaAtual();
+  const {linhas,total:T}=custo(categoria);
+  let txt='Hi Alanne! I’d like to request a quote.\n';
+  if(linhas.length) txt+='\n'+categoria.titulo+'\n';
+  linhas.forEach(([n,v,lab,aPartir])=>{
+    txt+='• '+n+(v?' — '+(aPartir?'from ':'')+brl(v):(lab?' ('+lab+')':''))+'\n';
+  });
+  if(T) txt+='\n'+(atual==='site'?'Estimated upfront total: ':'Estimated total: ')+(temPrecoInicial()?'from ':'')+brl(T);
+  if(T && window.StudioFx?.note) txt+='\n'+window.StudioFx.note();
+  return {txt};
 }
 
 function renderResumo(){
-  const L=document.getElementById('linhas'); L.innerHTML=''; let T=0;
-  CATS.forEach(c=>{const r=custo(c); if(!r.total) return; const g=document.createElement('li'); g.className='grp'; g.textContent=c.titulo.toUpperCase(); L.appendChild(g);
-    r.linhas.forEach(([n,v,lab,aPartir,monthly])=>{const li=document.createElement('li'); const a=document.createElement('span'); a.textContent=n; const b=document.createElement('span'); b.textContent=v?(aPartir?'From ':'')+price(v):monthly?price(monthly)+'/month':(lab||''); li.append(a,b); L.appendChild(li);}); T+=r.total;
+  const L=document.getElementById('linhas');
+  L.replaceChildren();
+  const {linhas,total:T}=custo(categoriaAtual());
+  const umaLinhaPaga=linhas.filter(([,valor])=>valor>0).length===1;
+  linhas.forEach(([nome,valor,legenda,aPartir])=>{
+    const linha=document.createElement('li');
+    const item=document.createElement('span');
+    item.textContent=nome;
+    const preco=document.createElement('span');
+    preco.textContent=valor?(umaLinhaPaga?'':(aPartir?'From ':'')+brl(valor)):(legenda==='Included in the package'?'':(legenda||''));
+    linha.appendChild(item);
+    if(preco.textContent) linha.appendChild(preco);
+    L.appendChild(linha);
   });
-  if(!T){const e=document.createElement('li'); e.className='empty'; e.textContent='Choose a package to see an estimate.'; L.appendChild(e);}
+  if(!temPedido()){const e=document.createElement('li'); e.className='empty'; e.textContent='Choose a service to start your quote.'; L.appendChild(e);}
   const prefixo = temPrecoInicial() ? 'From ' : '';
-  document.getElementById('total').textContent=prefixo+price(T);
-  const fxNote = document.getElementById('fx-note');
-  if(window.StudioFx?.note) fxNote.textContent = window.StudioFx.note();
-  const P=pix();
-  document.getElementById('pix').textContent=!T?'':(P<T?'or '+prefixo.toLowerCase()+price(P)+' with Pix (5% off'+(st.monograma.base?', excluding monograms':'')+') · up to 3 card installments':'Pix or up to 3 card installments');
+  document.getElementById('total-label').textContent=atual==='site'?'Estimated upfront total':'Estimated total';
+  document.getElementById('total').textContent=prefixo+brl(T);
+  const P=pix(T);
+  document.getElementById('pix').textContent=T?(window.StudioFx?.note?.()||'I’ll confirm the final price before payment.'):'';
   const z=document.getElementById('zap'), cp=document.getElementById('copiar'), av=document.getElementById('aviso');
-  cp.disabled=!T; cp.style.opacity=cp.disabled?'.4':'';
-  av.textContent='I’ll confirm your quote before any payment.';
+  const pronto = temPedido();
+  document.getElementById('resumo-orcamento').classList.toggle('quote-empty', !pronto);
+  cp.disabled=!pronto; cp.style.opacity=cp.disabled?'.4':'';
+  av.textContent='I’ll confirm the price before payment.';
   const email = document.getElementById('enviar-email');
-  if (T) {
+  if (temPedido()) {
     const {txt} = resumoTexto();
     z.href = 'https://wa.me/5583998361156?text=' + encodeURIComponent(txt);
     const subject = encodeURIComponent('Quote request | Studio Alanne Dias');
@@ -753,47 +610,58 @@ function renderResumo(){
     email.removeAttribute('href');
   }
   for (const channel of [z, email]) {
-    channel.setAttribute('aria-disabled', String(!T));
-    channel.tabIndex = T ? 0 : -1;
+    channel.setAttribute('aria-disabled', String(!temPedido()));
+    channel.tabIndex = temPedido() ? 0 : -1;
   }
 }
 
-function renderFaq(){
-  const c=CATS.find(x=>x.id===atual);
-  document.querySelectorAll('.faq [data-g]').forEach(d=>{ d.hidden = !(d.dataset.g==='todos' || d.dataset.g.split(' ').includes(atual)); });
-  const h=document.getElementById('t-faq'); if(h) h.textContent=({monograma:'Questions about monograms',casamento:'Questions about weddings',empresa:'Questions about business identities',site:'Questions about websites'})[atual];
+const titulosDoProcesso={
+  monograma:'How to order a monogram',
+  casamento:'How wedding design works',
+  empresa:'How business brand design works',
+  site:'How website design works'
+};
+function renderInformacoes(){
+  const titulo=document.getElementById('quote-process-title');
+  if(titulo) titulo.textContent=titulosDoProcesso[atual];
+  const pacote=st[atual].base;
+  const prazo=prazoDaEntrega(atual,pacote);
+  document.querySelectorAll('.quote-faq [data-g]').forEach(grupo=>{
+    grupo.hidden=grupo.dataset.g!==atual;
+    if(!grupo.hidden) grupo.querySelector('[data-quote-faq-delivery]').textContent=prazo;
+  });
+  document.querySelectorAll('.quote-process [data-process]').forEach(grupo=>{
+    grupo.hidden=grupo.dataset.process!==atual;
+    if(!grupo.hidden){
+      const formatos=atual==='site'?'':' You receive PNG and PDF files. If you need another format, just ask.';
+      grupo.querySelector('[data-quote-delivery-copy]').textContent=descricaoDaEntrega(atual,pacote)+formatos;
+      grupo.querySelector('[data-quote-delivery-time]').textContent=prazo;
+    }
+  });
 }
 function render(focusKey = document.activeElement?.dataset.quoteFocus){
   renderTabs();
   renderPainel();
   renderResumo();
-  renderFaq();
+  renderInformacoes();
   try { sessionStorage.setItem(chaveRascunho, JSON.stringify(st)); }
   catch {}
   if(!focusKey) return;
   const control = Array.from(document.querySelectorAll('[data-quote-focus]'))
     .find(item => item.dataset.quoteFocus === focusKey);
   if(control) control.focus({preventScroll:true});
-  else if(focusKey === 'clear-choice') document.querySelector('#painel .opt input')?.focus({preventScroll:true});
 }
 
 document.getElementById('copiar').onclick=async()=>{
-  const {txt,T}=resumoTexto(); const av=document.getElementById('aviso');
-  if(!T){av.textContent='Choose a package first.'; return;}
-  try{await navigator.clipboard.writeText(txt); av.textContent='Summary copied. Paste it into an email or WhatsApp message.';}
+  const {txt}=resumoTexto(); const av=document.getElementById('aviso');
+  if(!temPedido()){av.textContent='Choose a service first.'; return;}
+  try{await navigator.clipboard.writeText(txt); av.textContent='Quote copied. Paste it into an email or WhatsApp.';}
   catch(e){av.textContent=txt;}
 };
-document.getElementById('ir-para-resumo').addEventListener('click', event => {
-  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const resumo = document.getElementById('resumo-orcamento');
-  resumo.scrollIntoView();
-  resumo.focus({preventScroll:true});
-});
 
 function lerHash(){const h=(location.hash||'').replace('#',''); if(CATS.some(c=>c.id===h)) atual=h;}
-window.addEventListener('studio:fx-ready', () => render());
 window.addEventListener('hashchange',()=>{lerHash(); render();});
+window.addEventListener('studio:fx-ready',()=>render());
 restaurarRascunho();
 lerHash();
 render();
@@ -1291,5 +1159,246 @@ html[data-theme="light"] header.top .eyebrow { color: #303030 !important; }
 document.addEventListener('change',function(e){var i=e.target;if(!i||i.tagName!=='INPUT'||!i.checked)return;var l=i.closest('label');var item=l?(l.textContent||'').replace(/\s+/g,' ').trim().slice(0,60):i.name;var k=svc()+'|'+item;if(seen[k])return;seen[k]=1;g('quote_select',{service:svc(),item:item,page_path:location.pathname});},true);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#copiar');if(b)g('quote_copy',{service:svc(),page_path:location.pathname});},true);
 var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script><link rel="stylesheet" href="/assets/studio-editorial.css">
-</body>
+<style>
+body[data-studio-page="quote"] header.top{gap:10px;margin-top:42px;padding-bottom:24px}
+body[data-studio-page="quote"] header.top h1{font-size:clamp(34px,5vw,62px)!important;font-weight:400;letter-spacing:-.045em;text-transform:none;line-height:1.05}
+body[data-studio-page="quote"] header.top .lead{margin:0;line-height:1.55;max-width:55ch}
+#tabs{gap:6px;margin-top:12px}
+#tabs .tab{min-height:44px;letter-spacing:.045em!important}
+#painel .tab-title{font-size:clamp(26px,3vw,42px)!important;font-weight:400;text-transform:none;letter-spacing:-.03em;line-height:1.12}
+#painel .step-h{flex-wrap:wrap;gap:5px 12px}
+#painel .step-h h2{font-size:clamp(20px,2.3vw,27px)!important;line-height:1.25;letter-spacing:-.02em;text-transform:none}
+#painel .step-h small{font-size:13px!important;letter-spacing:0;text-transform:none}
+#painel .quote-art-list li+li{border-top:0}
+#painel .quote-art-list label{padding-inline:8px;border-radius:6px}
+#painel .quote-art-list input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#painel .step .opts{grid-template-columns:minmax(0,1fr);gap:0}
+#painel .step .opt{position:relative;display:grid!important;grid-template-columns:17px minmax(0,1fr);align-items:start;gap:4px 12px;min-height:44px;padding:9px 8px!important;border:0!important}
+#painel .step:last-child{margin-bottom:0!important;padding-bottom:0!important}
+#painel .step .opt > span{grid-column:2;min-width:0;overflow-wrap:anywhere}
+#painel .step .opt .n{grid-row:1;line-height:1.35;font-weight:600;letter-spacing:0!important}
+#painel .step .opt .d{line-height:1.45;max-width:62ch}
+#painel .step .opt::after{display:none!important}
+#painel .step :is(.quote-art-list,.opt,.toggle) input:is([type="checkbox"],[type="radio"]){appearance:none;width:17px;height:17px;flex:none;margin:0;border:1px solid currentColor;border-radius:50%;background:transparent;opacity:1;pointer-events:auto}
+#painel .step .opt input{position:static;grid-column:1;grid-row:1;align-self:start;margin-top:calc((1.35 * var(--fs-h4, 19px) - 17px) / 2)!important}
+#painel .step :is(.quote-art-list,.opt,.toggle) input:checked{background:radial-gradient(circle,currentColor 0 4px,transparent 4.5px)}
+#painel .step .opt .p{grid-column:2;grid-row:auto;margin:0;text-align:left;font-size:14px!important;font-weight:600;letter-spacing:0!important}
+#painel .step .opt .p:empty{display:none}
+#painel .step .toggle{min-height:44px;padding-inline-start:8px}
+#resumo-orcamento{gap:12px;min-width:0}
+#resumo-orcamento h2{margin:0;line-height:1.15;font-weight:400;text-transform:none;letter-spacing:-.02em}
+#resumo-orcamento h2{font-size:23px!important;letter-spacing:-.015em!important;text-transform:none!important}
+#resumo-orcamento .lines{gap:6px}
+#resumo-orcamento .lines li:first-child:not(.grp){font-weight:600}
+#resumo-orcamento .lines li:nth-child(n+2):not(.grp){font-size:14px}
+#resumo-orcamento .total{margin-top:2px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)!important}
+#resumo-orcamento .total .small{font-size:12px!important;letter-spacing:0!important}
+#resumo-orcamento .total .big{font-size:29px!important;font-weight:600;letter-spacing:-.02em!important}
+#resumo-orcamento .total .pix{font-size:13px!important;letter-spacing:0!important}
+#resumo-orcamento .quote-secondary-actions{display:flex;align-items:center;flex-wrap:wrap;column-gap:16px;margin-top:-6px}
+#resumo-orcamento p.small{margin:0;letter-spacing:0!important}
+#resumo-orcamento .btn{min-height:44px;letter-spacing:.035em!important;text-transform:none!important}
+#resumo-orcamento #zap{align-self:flex-start;width:auto!important;min-width:0!important;padding:10px 16px!important}
+#resumo-orcamento #enviar-email,#resumo-orcamento #copiar{display:inline-flex;align-self:flex-start;align-items:center;justify-content:flex-start;min-width:0!important;width:auto!important;min-height:44px;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:14px!important;letter-spacing:0!important;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#resumo-orcamento #enviar-email:focus-visible,#resumo-orcamento #copiar:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#resumo-orcamento.quote-empty :is(.total,#zap,#enviar-email,#copiar,p.small){display:none!important}
+body[data-studio-page="quote"] header.top h1{font-size:clamp(32px,4.6vw,52px)!important;text-transform:none!important}
+#resumo-orcamento.quote-empty{display:none!important}
+.grid:has(#resumo-orcamento.quote-empty){grid-template-columns:minmax(0,1fr)}
+#painel .quote-start{padding-top:0!important;margin-top:0!important}
+#painel .quote-start .opts{grid-template-columns:minmax(0,1fr);max-width:760px;gap:0}
+#painel .quote-monogram-intro{margin:0 0 16px;max-width:58ch;line-height:1.5}
+#painel .quote-monogram-intro:has(+ .quote-monogram-delivery){margin-bottom:4px}
+#painel .quote-monogram-delivery{margin:0 0 16px;max-width:62ch;line-height:1.5}
+#painel .quote-wedding-pieces{margin:8px 0 12px!important;padding:14px 12px 14px 16px!important;min-width:0;border-inline-start:2px solid color-mix(in srgb,currentColor 23%,transparent)}
+body[data-studio-page="quote"] .wrap{padding-bottom:16px!important}
+body[data-studio-page="quote"] .studio-footer{padding-top:16px!important}
+body[data-studio-page="quote"] .wrap .quote-process{display:block;margin:0!important;padding:0!important}
+body[data-studio-page="quote"] .wrap .grid + .quote-process{margin-top:16px!important}
+.quote-process > summary{display:list-item;box-sizing:border-box;min-height:44px;padding-block:10px;cursor:pointer;font-size:16px;line-height:1.5}
+.quote-process[open]{padding-bottom:16px!important}
+body[data-studio-page="quote"] .wrap .quote-faq{margin:16px 0 0!important;padding:0!important}
+#t-faq{margin:0 0 6px;font-size:23px!important;font-weight:600;letter-spacing:0!important;text-transform:none!important}
+.quote-faq .faq details{padding:0!important}
+.quote-faq .faq summary{box-sizing:border-box;min-height:44px;padding-block:10px;font-size:16px!important;letter-spacing:0!important}
+.quote-faq .faq details p{margin:0 0 12px;max-width:65ch}
+.quote-process .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0}
+.quote-process .passos li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px!important;border:1px solid color-mix(in srgb,currentColor 19%,transparent)!important;border-radius:10px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.quote-process .passos b{letter-spacing:0!important;opacity:.75}
+.quote-process .passos .pt{font-size:16px!important;font-weight:600;letter-spacing:0!important;line-height:1.3}
+.quote-process .passos .pd{line-height:1.5}
+@media(max-width:760px){.quote-process .passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.quote-process .passos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  body[data-studio-page="quote"] header.top{margin-top:30px;padding-bottom:14px}
+  #painel{display:block}
+  #resumo-orcamento{padding:20px;margin-top:24px}
+}
+@media(max-width:480px){
+  #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tabs .tab{width:100%;padding-inline:8px}
+}
+</style><style id="quote-type-system">
+body[data-studio-page="quote"] .wrap{
+  --quote-font:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --quote-space:8px;
+  --quote-card-bg:#1b1a19;
+  font-family:var(--quote-font);
+}
+html[data-theme="light"] body[data-studio-page="quote"] .wrap{--quote-card-bg:#f7f7f7}
+body[data-studio-page="quote"] .wrap :is(#resumo-orcamento,.quote-faq .faq details){
+  background:var(--quote-card-bg)!important;
+}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details > :is(summary,p){background:transparent!important}
+body[data-studio-page="quote"] .wrap :is(h1,h2,h3,summary,button,input,textarea,.n,.d,.p,.small,.pix,.big,.pt,.pd,.grp){
+  font-family:var(--quote-font)!important;
+  letter-spacing:normal!important;
+  text-transform:none!important;
+}
+body[data-studio-page="quote"] .wrap header.top h1{font-size:clamp(32px,4.7vw,52px)!important;letter-spacing:-.04em!important;font-weight:600}
+body[data-studio-page="quote"] #tabs .tab{font-size:17px!important;font-weight:500!important;letter-spacing:0!important;text-indent:0}
+body[data-studio-page="quote"] .wrap :is(.step-h h2,#resumo-orcamento h2,#t-faq){
+  font-size:22px!important;font-weight:600;line-height:1.25;letter-spacing:-.02em!important;
+}
+body[data-studio-page="quote"] #painel .step-h{display:grid;justify-content:start;gap:4px;margin:0 0 calc(2 * var(--quote-space))}
+body[data-studio-page="quote"] #painel .step-h small:empty{display:none}
+body[data-studio-page="quote"] #painel .step:not(.quote-start){margin-block-start:calc(3 * var(--quote-space))!important;padding-block-start:0!important}
+body[data-studio-page="quote"] #painel .step .opt .n{font-size:17px!important;line-height:1.45;font-weight:600}
+body[data-studio-page="quote"] #painel .step .opt input{margin-top:calc((1.45 * 17px - 17px) / 2)!important}
+body[data-studio-page="quote"] #painel .step .opt :is(.d,.p){font-size:14px!important;line-height:1.5}
+body[data-studio-page="quote"] #resumo-orcamento .grp{font-size:13px!important;font-weight:600;margin-top:var(--quote-space)}
+body[data-studio-page="quote"] .quote-faq .faq summary,
+body[data-studio-page="quote"] .quote-process > summary{font-size:16px!important;line-height:1.5;font-weight:500}
+body[data-studio-page="quote"] .quote-faq .faq{max-width:720px;margin:0}
+body[data-studio-page="quote"] .wrap .quote-faq #t-faq{font-size:16px!important;font-weight:600}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details{
+  margin:0 0 8px;padding:0!important;border:1px solid color-mix(in srgb,currentColor 18%,transparent)!important;
+  border-radius:18px!important;
+}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details > summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:48px;padding:11px 16px;list-style:none;border-radius:inherit;font-size:14px!important;
+}
+body[data-studio-page="quote"] .wrap .quote-faq summary::-webkit-details-marker{display:none}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details > summary::after{
+  content:"";position:static;flex:none;width:7px;height:7px;margin:0 3px 3px 0;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details[open] > summary::after{transform:rotate(225deg);margin-bottom:-3px}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details[open] > summary{border-radius:18px 18px 0 0}
+body[data-studio-page="quote"] .wrap .quote-faq .faq details > p{
+  box-sizing:border-box;max-width:none;margin:0;padding:12px 16px 16px;font-size:14px!important;line-height:1.55;
+  border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);
+}
+
+
+body[data-studio-page="quote"] .wrap .grid + .quote-process{margin-top:32px!important}
+body[data-studio-page="quote"] .wrap #quote-process-title{
+  margin:0 0 16px;font-size:16px!important;line-height:1.35;
+  font-weight:600;letter-spacing:-.02em!important;
+}
+body[data-studio-page="quote"] .wrap .quote-process > .passos{margin:0;padding:0}
+body[data-studio-page="quote"] .wrap .quote-process .passos li{
+  background:var(--quote-card-bg);border:0!important;border-radius:8px;padding:14px 16px!important;
+}
+body[data-studio-page="quote"] .wrap .quote-process + .quote-faq{margin-top:32px!important}
+</style><style>.quote-process [hidden],.quote-faq [hidden]{display:none!important}</style><style>
+@layer quote-approved {
+#painel .opts{gap:0!important}
+#painel .step .opt{display:grid!important;border:0!important;border-radius:0!important;background:transparent!important;padding:9px 8px!important}
+#painel .step .opt .n{font-weight:600!important;letter-spacing:0!important;font-size:17px!important}
+#painel .step .opt .p{letter-spacing:0!important;font-size:14px!important}
+#tabs .tab{font-size:17px!important;letter-spacing:0!important}
+#quote-process-title{font-size:16px!important;letter-spacing:0!important}
+#resumo-orcamento{border-radius:12px!important}
+.quote-faq .faq details{border-radius:18px!important}
+#resumo-orcamento #zap{width:auto!important;min-width:0!important;padding:10px 16px!important}
+#resumo-orcamento #enviar-email,#resumo-orcamento #copiar{background:transparent!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;width:auto!important;min-width:0!important;padding:0!important}
+}
+</style><style id="quote-stage-responsive">
+@media(min-width:761px){
+  body[data-studio-page="quote"] .wrap .quote-process > .passos{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+  .quote-process .quote-stage summary .pt{min-width:0;overflow-wrap:anywhere}
+}
+body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!important;min-height:0}
+.quote-process .quote-stage{width:100%}
+.quote-process .quote-stage summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;padding:10px 12px;box-sizing:border-box;list-style:none;cursor:pointer}
+.quote-process .quote-stage summary::-webkit-details-marker{display:none}
+.quote-process .quote-stage summary::after{content:"+";line-height:1;font-size:17px}
+.quote-process .quote-stage[open] summary::after{content:"−"}
+.quote-stage-number{font-size:11px;opacity:.75}
+.quote-stage-copy{display:grid;gap:6px;padding:0 12px 12px}
+@media(max-width:760px){
+  body[data-studio-page="quote"] .wrap .quote-process > .passos{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:760px) and (min-height:480px) and (prefers-reduced-motion:no-preference){
+  body[data-studio-page="quote"] .wrap .quote-process .passos li{
+    position:sticky;top:calc(72px + (var(--etapa) - 1)*7px);z-index:var(--etapa);
+    background:var(--quote-card-bg)!important;box-shadow:0 -1px 0 color-mix(in srgb,currentColor 13%,transparent)
+  }
+}
+</style>
+<script>
+{
+  const tela=window.matchMedia('(max-width: 760px)');
+  const ajustar=()=>document.querySelectorAll('.quote-process [data-process]').forEach(lista=>{
+    const cards=[...lista.querySelectorAll('.quote-stage')];
+    cards.forEach(card=>card.name='etapas-'+lista.dataset.process);
+    if(tela.matches && !cards.some(card=>card.open) && cards.length) cards[0].open=true;
+  });
+  ajustar();
+  tela.addEventListener('change',ajustar);
+}
+</script><style id="quote-editorial-stages">
+@media(min-width:761px){
+  body[data-studio-page="quote"] .wrap .quote-process > .passos:not([hidden]){
+    display:flex;gap:8px;align-items:stretch;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .passos li{
+    flex:1 1 0;min-width:0;position:relative;border-radius:3px!important;
+    background:color-mix(in srgb,var(--quote-card-bg) 84%,currentColor 16%)!important;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .passos li:has(.quote-stage[open]){
+    flex-grow:1.7;background:var(--quote-card-bg)!important;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage{height:100%}
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage summary{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+    align-items:start;gap:14px;min-height:220px;padding:16px 14px;box-sizing:border-box;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage summary .pt{
+    align-self:start;font-size:clamp(14px,1.45vw,19px)!important;line-height:1.25;
+    overflow-wrap:normal;hyphens:auto;
+  }
+  .quote-process .quote-stage summary::after{
+    display:grid;place-items:center;width:25px;height:25px;border:1px solid currentColor;
+    border-radius:50%;font-size:16px;
+  }
+  body[data-studio-page="quote"] .wrap .quote-process .quote-stage[open] summary{
+    min-height:0;grid-template-rows:auto auto auto;
+  }
+  .quote-process .quote-stage-copy{padding:0 14px 16px}
+}
+</style><style>
+/* Caixa alta nos menus e nos títulos das etapas de contratação. */
+@layer studio-navigation-case {
+  body :is(nav,.studio-nav) :is(a,button,[role="menuitem"]),
+  body :is(#tabs .tab,.portfolio-tabs .portfolio-tab,.studio-language-tab),
+  body[data-studio-page="quote"] .quote-process .passos .pt {
+    text-transform:uppercase!important;
+  }
+}
+</style><style>
+/* FAQ alinhado à largura útil do orçamento, com margens responsivas. */
+body[data-studio-page="quote"] .wrap .quote-faq,
+body[data-studio-page="quote"] .wrap .quote-faq .faq {
+  width:100%;max-width:none;box-sizing:border-box;
+}
+</style><style id="quote-one-stage">
+.quote-process .quote-stage summary::after{content:"+";width:auto;height:auto;border:0;border-radius:0;font-size:17px}
+.quote-process .quote-stage[open] summary::after{content:"+";visibility:hidden}
+@media(min-width:761px){
+  .quote-process .quote-stage summary::after{position:absolute;inset:auto auto 16px 14px}
+}
+</style></body>
 </html>
