@@ -1460,5 +1460,19 @@ body[data-studio-page="quote"] .wrap .quote-process .passos li{padding:0!importa
     }
   }
 }
+</style><style id="quote-stage-active-color">
+@layer quote-stage-state {
+  @media(max-width:760px){
+    body[data-studio-page="quote"] .quote-process .passos li{
+      position:static!important;top:auto!important;z-index:auto!important;box-shadow:none!important;
+    }
+  }
+  body[data-studio-page="quote"] .quote-process .passos li:has(.quote-stage[open]){
+    background:#85ced1!important;color:#0a0a0a!important;
+  }
+  body[data-studio-page="quote"] .quote-process .quote-stage[open] :is(summary,.pt,.pd,.quote-stage-number){
+    color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;
+  }
+}
 </style></body>
 </html>
