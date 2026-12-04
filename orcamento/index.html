@@ -400,7 +400,7 @@ const CATS = [
      {id:'mono', n:'Monograma do casal', d:'Você informa os nomes ou as iniciais do casal e recebe o monograma pronto em arquivo digital. A entrega é somente digital.', p:99, inclui:0},
      {id:'idv', n:'Identidade visual para casamento', d:'Criação do monograma, das cores e das fontes, apresentação em mockups e 4 artes digitais incluídas. Você escolhe quais receber.', p:700, inclui:4}],
    itens:ITENS_CASAMENTO, extraP:75,
-   extras:[{id:'video', n:'Vídeo do monograma sendo desenhado', p:50}],
+   extras:[],
    urgencia:true},
   {id:'empresa', nome:'EMPRESA', titulo:'Identidade visual para empresas',
    base:[{id:'idv', n:'Identidade visual para empresas', d:'Símbolo e logo, paleta de cores e fontes + quatro artes digitais à sua escolha.', p:980, inclui:4}],
@@ -639,8 +639,27 @@ function renderSteps(c,s,P){
     const g3=document.createElement('div'); g3.className='opts';
     c.extras.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'Registro em vídeo do processo de desenho do monograma.','+ '+brl(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
     s3.appendChild(g3);
-    if(c.urgencia){const t=document.createElement('label'); t.className='toggle'; t.innerHTML='<input type="checkbox"> '+(b.id==='mono'?'Quero receber o monograma em 24 horas · +30%':'Meu casamento é em menos de 45 dias · +30%'); const i=t.querySelector('input'); i.checked=s.urg; i.disabled=!s.base; i.dataset.quoteFocus='urgencia'; i.onchange=()=>{s.urg=i.checked; render();}; s3.appendChild(t);}
     P.appendChild(s3);
+  }
+  if(c.urgencia && b){
+    const rushSection=step("Prazo de entrega","Escolha o prazo de acordo com a sua necessidade.");
+    rushSection.classList.add('quote-rush-step');
+    const cards=document.createElement('div');cards.className='quote-hosting-cards quote-piece-groups';
+    const standardDescription=b.id==='mono'?"Entrega em 5 dias úteis.":"Para casamentos com 45 dias ou mais de antecedência.";
+    const rushDescription=b.id==='mono'?"Receba o monograma em 24 horas.":"Para casamentos que acontecerão em menos de 45 dias.";
+    const rushAmount=emCentavos((b.p+Math.max(0,s.itens.length-b.inclui)*c.extraP)*0.3);
+    const options=[
+      [false,"Prazo normal",standardDescription,"Sem acréscimo"],
+      [true,"Urgência",rushDescription,'+30% · '+brl(rushAmount)]
+    ];
+    options.forEach(([rush,name,desc,price])=>{
+      const label=opt('radio','rush-'+c.id,s.urg===rush,false,name,desc,price,null,()=>{s.urg=rush;render();});
+      const art=document.createElement('span');art.className='quote-piece-art';art.setAttribute('aria-hidden','true');
+      const drawing=rush?'<path d="M50 12l-18 32h17l-3 26 23-35H52z"/>':'<circle cx="50" cy="41" r="25"/><path d="M50 25v16l12 7"/>';
+      art.innerHTML='<svg viewBox="0 0 100 82" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
+      label.prepend(art);cards.appendChild(label);
+    });
+    rushSection.appendChild(cards);P.appendChild(rushSection);
   }
  if(c.obs){const p=document.createElement('p'); p.className='note'; p.textContent=c.obs; P.appendChild(p);}
 }
@@ -1566,5 +1585,7 @@ body[data-studio-page="quote"] #painel .quote-hosting-cards .opt .p{grid-column:
 body[data-studio-page="quote"] #painel .quote-hosting-cards .opt input{grid-column:2!important;grid-row:2!important;border-radius:50%!important;margin:3px 0 0!important}
 }
 @media(max-width:380px){#painel .quote-hosting-cards{gap:8px!important}}
+</style><style id="quote-rush-visual">
+html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-step .step-h small{letter-spacing:normal!important;font-size:14px!important;line-height:1.5}
 </style></body>
 </html>
