@@ -1539,5 +1539,14 @@ body[data-studio-page="quote"] #painel .quote-hosting-cards .opt input{grid-colu
 @media(max-width:380px){#painel .quote-hosting-cards{gap:8px!important}}
 </style><style id="quote-rush-visual">
 html:not(#_):not(#__):not(#___) body[data-studio-page="quote"] #painel .quote-rush-step .step-h small{letter-spacing:normal!important;font-size:14px!important;line-height:1.5}
+</style><style id="quote-readable-tracking">
+body[data-studio-page="quote"] .wrap{--ls-label:0em;--ls-text:0em;--ls-title:0em}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] .wrap :is(.step-h small,.opt .n,.opt .d,.opt .p,.quote-piece-count,.quote-piece-note,.quote-included-name,.quote-included p,.quote-stage-copy,.quote-stage-copy .pd,.faq p,#resumo-orcamento .small,#resumo-orcamento .pix,#resumo-orcamento .lines,#resumo-orcamento .quote-secondary-actions a,#resumo-orcamento .quote-secondary-actions button){letter-spacing:normal!important;word-spacing:normal!important}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #painel .step-h small{font-size:14px!important;line-height:1.5!important;text-transform:none!important}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #resumo-orcamento :is(#enviar-email,#copiar){font-size:13px!important;line-height:1.4!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important}
+html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #resumo-orcamento #aviso{font-size:13px!important;line-height:1.5!important;letter-spacing:normal!important}
+@layer quote-approved{
+  body[data-studio-page="quote"] .wrap :is(.step-h small,.opt .d,.opt .p,#enviar-email,#copiar){letter-spacing:normal!important;word-spacing:normal!important}
+}
 </style></body>
 </html>
