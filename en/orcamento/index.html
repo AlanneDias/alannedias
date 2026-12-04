@@ -539,10 +539,10 @@ function renderSteps(c,s,P){
     s2.appendChild(count);
     const bar=document.createElement('div');bar.className='quote-piece-progress';bar.setAttribute('aria-hidden','true');
     const fill=document.createElement('span');fill.style.width=(Math.min(usados,b.inclui)/b.inclui*100)+'%';bar.appendChild(fill);s2.appendChild(bar);
-    const groups=c.id==='empresa' ? [["Business stationery",[0,3,2,9]],["Digital presence",[1]],["Packaging and physical spaces",[4,5,6,7,8]]] : [["Before the wedding",[0,1,6,9]],["Ceremony and reception",[2,3,4,10]],["Favors and details",[5,7,8]]];
+    const groups=[[null,c.itens.map((_,i)=>i)]];
     const g2=document.createElement('div');g2.className='quote-piece-groups';
     groups.forEach(([title,indices])=>{
-      const heading=document.createElement('h3');heading.textContent=title;g2.appendChild(heading);
+      if(title){const heading=document.createElement('h3');heading.textContent=title;g2.appendChild(heading);}
       const list=document.createElement('ul');list.className='quote-art-list';
       indices.forEach(i=>{
         const [it,desc]=c.itens[i];const idx=s.itens.indexOf(it);const marcado=idx>-1;
