@@ -332,6 +332,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
     <main id="painel" role="tabpanel"></main><div class="quote-mobile-bar"><div><span>Estimated total</span><strong id="quote-mobile-total"></strong></div><a href="#resumo-orcamento" class="studio-cta">View quote</a></div>
     <aside aria-label="Quote summary" id="resumo-orcamento" tabindex="-1" style="scroll-margin-top:72px">
       <h2>Your quote</h2>
+      <div style="margin:8px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><label for="studio-quote-currency" class="small">Currency</label><select id="studio-quote-currency" data-studio-currency-select style="font:inherit;color:inherit;background:transparent;border:0;padding:6px 4px" aria-label="Display currency"><option value="BRL">BRL · R$</option><option value="EUR">EUR · €</option><option value="USD">USD · US$</option></select></div>
       <ul class="lines" id="linhas"></ul>
       <div id="quote-summary-delivery" hidden>
         <label for="quote-summary-rush">Delivery time</label>
@@ -352,6 +353,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       </div>
       <p class="small"><span id="aviso" role="status">I’ll confirm the price before payment.</span></p>
       <p class="small" id="studio-payment-methods">Payment methods: PayPal and Mercado Pago. The currency and payment terms are confirmed before payment.</p>
+      <p class="small" id="studio-portugal-offer" hidden>Wedding monogram advertised in Portugal: €47. Contact the studio to confirm the applicable offer.</p>
     </aside>
   </div>
 
@@ -613,6 +615,7 @@ function renderResumo(){
   const L=document.getElementById('linhas');
   L.replaceChildren();
   const {linhas,total:T}=custo(categoriaAtual());
+  const offer=document.getElementById('studio-portugal-offer'); if(offer) offer.hidden=!(window.StudioFx?.currency==='EUR' && atual==='casamento' && st[atual].base==='mono');
   const umaLinhaPaga=linhas.filter(([,valor])=>valor>0).length===1;
   linhas.forEach(([nome,valor,legenda,aPartir])=>{
     const linha=document.createElement('li');
