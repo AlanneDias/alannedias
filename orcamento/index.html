@@ -336,7 +336,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       <fieldset id="quote-summary-delivery" hidden>
         <legend>Prazo de entrega</legend>
         <label><input type="radio" name="quote-delivery" id="quote-summary-rush" data-quote-focus="quote-summary-rush"> Urgência (+20%)</label>
-        <label><input type="radio" name="quote-delivery" id="quote-summary-normal" data-quote-focus="quote-summary-normal" checked> Prazo normal</label>
+        <label><input type="radio" name="quote-delivery" id="quote-summary-normal" data-quote-focus="quote-summary-normal" checked> <span id="quote-summary-normal-label">Prazo normal</span></label>
       </fieldset>
       <div class="total">
         <span class="small" id="total-label">Total estimado</span>
@@ -534,10 +534,16 @@ function renderPainel(){
   renderSteps(categoria,st[categoria.id],painel);
 }
 
+function diasUteisPrazoNormal(categoria, pacote){
+  if(categoria==='site') return 15;
+  if(categoria==='monograma' || pacote==='mono') return 5;
+  return 10;
+}
+
 function prazoDaEntrega(categoria,pacote){
   if(categoria==='casamento' && pacote==='mono' && st.casamento.urg) return 'Prazo de entrega com urgência: 24 horas.';
   if(categoria==='casamento' && !pacote) return 'Monograma do casal: 5 dias úteis. Identidade visual para casamento: 10 dias úteis.';
-  const dias=categoria==='site'?15:(categoria==='monograma'||pacote==='mono')?5:10;
+  const dias=diasUteisPrazoNormal(categoria, pacote);
   return 'Prazo de entrega: '+dias+' dias úteis.';
 }
 
@@ -699,6 +705,10 @@ function renderResumo(){
   delivery.disabled=!pronto;
   rush.checked=st[atual].urg;
   normal.checked=!rush.checked;
+  const prazoNormal=document.getElementById('quote-summary-normal-label');
+  prazoNormal.textContent=pronto
+    ? 'Prazo normal · '+diasUteisPrazoNormal(atual, st[atual].base)+' dias úteis'
+    : 'Prazo normal';
   delivery.onchange=event=>{
     st[atual].urg=event.target===rush;
     render(event.target.dataset.quoteFocus);
