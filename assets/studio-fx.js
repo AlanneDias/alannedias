@@ -1,78 +1,43 @@
 (() => {
-  // Series 1 is Banco Central do Brasil's daily USD selling rate in BRL.
-  const endpoint = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json';
-  const internationalMultiplier = 1.40;
-  const cacheKey = 'alanne-usd-bcb-v1';
-  const day = 24 * 60 * 60 * 1000;
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', currencyDisplay: 'code' });
-  const brl = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'BRL', currencyDisplay: 'code' });
-  const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
-  let rate = null;
-
-  function validRate(quote) {
-    const now = Date.now();
-    return quote &&
-      Number.isFinite(quote.value) && quote.value > 0 &&
-      Number.isFinite(quote.date) && quote.date <= now &&
-      now - quote.date <= 7 * day;
-  }
-
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(cacheKey));
-    if (validRate(cached)) rate = cached;
-  } catch {}
-
-  window.StudioFx = {
-    format(amountInBrl) {
-      return rate ? usd.format(amountInBrl * internationalMultiplier / rate.value) : brl.format(amountInBrl);
-    },
-    note() {
-      return rate
-        ? `USD estimates use Banco Central do Brasil’s rate from ${dateFormat.format(rate.date)}. The final quote is confirmed when you contact the studio.`
-        : 'USD conversion is unavailable. Original prices are shown in BRL; request a USD quote from the studio.';
-    },
+  // Reference values supplied by the studio, not a live exchange-rate feed.
+  const prices = {
+    USD: {50:8.79,60:10.55,75:13.18,97:17.05,99:17.40,160:28.12,240:42.18,700:123.03,800:140.61,900:158.18,970:170.48,980:172.24,1400:246.06,2250:395.45},
+    EUR: {50:8.12,60:9.75,75:12.18,97:15.76,99:16.08,160:25.99,240:38.99,700:113.72,800:129.97,900:146.21,970:157.59,980:159.21,1400:227.44,2250:365.53}
   };
-
-  async function refreshRate() {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6500);
-    try {
-      const response = await fetch(endpoint, { signal: controller.signal, credentials: 'omit' });
-      if (!response.ok) return;
-      const [latest] = await response.json();
-      const parts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(latest?.data);
-      if (!parts) return;
-
-      const [, dd, mm, yyyy] = parts;
-      const quote = { value: Number(latest.valor), date: Date.parse(`${yyyy}-${mm}-${dd}T00:00:00Z`), fetchedAt: Date.now() };
-      if (!validRate(quote) || (rate && quote.date < rate.date)) return;
-      rate = quote;
-      try { sessionStorage.setItem(cacheKey, JSON.stringify(quote)); } catch {}
-      window.dispatchEvent(new Event('studio:fx-ready'));
-    } catch {
-      // Keep the recent cached quote or display the original currency.
-    } finally {
-      clearTimeout(timeout);
-    }
+  const ratios = { USD:395.45/2250, EUR:365.53/2250 };
+  const lang = document.documentElement.lang || 'pt-BR';
+  const en = lang.startsWith('en'), es = lang.startsWith('es');
+  const initial = en ? 'USD' : (lang.toLowerCase()==='pt-pt' || es) ? 'EUR' : 'BRL';
+  const key = 'studio-display-currency-v2';
+  const supported = ['BRL','USD','EUR'];
+  let currency = initial;
+  try { const saved=localStorage.getItem(key); if(supported.includes(saved)) currency=saved; } catch {}
+  const format = (amount, options={}) => {
+    const value=Number(amount);
+    if(!Number.isFinite(value)) return '';
+    const converted=currency==='BRL' ? value : (prices[currency][value] ?? value*ratios[currency]);
+    return new Intl.NumberFormat(lang,{style:'currency',currency,currencyDisplay:'symbol',...options}).format(converted);
+  };
+  const note = () => currency==='BRL' ? '' : en
+    ? 'Reference prices converted from BRL; the final price and payment currency are confirmed by the studio.'
+    : es ? 'Precios de referencia convertidos desde BRL; el importe final y la moneda de pago se confirman antes del pago.'
+    : 'Valores de referência convertidos de reais. O valor final e a moeda de pagamento são confirmados antes do pagamento.';
+  function update() {
+    document.querySelectorAll('[data-studio-brl]').forEach(el => { const n=Number(el.dataset.studioBrl); if(Number.isFinite(n)) el.textContent=format(n); });
+    document.querySelectorAll('[data-studio-fx-note]').forEach(el => { el.textContent=note(); el.hidden=!note(); });
+    document.querySelectorAll('[data-studio-currency-select]').forEach(el=>{el.value=currency;});
   }
-
-  function updateMarkedPrices() {
-    document.querySelectorAll('[data-studio-brl]').forEach(element => {
-      const amount = Number(element.dataset.studioBrl);
-      if (Number.isFinite(amount)) element.textContent = window.StudioFx.format(amount);
-    });
-    document.querySelectorAll('[data-studio-fx-note]').forEach(element => {
-      element.textContent = window.StudioFx.note();
-    });
+  function setCurrency(next) {
+    if(!supported.includes(next)) return;
+    currency=next;
+    try { localStorage.setItem(key,next); } catch {}
+    update();
+    window.dispatchEvent(new Event('studio:fx-ready'));
   }
-
-  window.addEventListener('studio:fx-ready', updateMarkedPrices);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateMarkedPrices, { once: true });
-  } else {
-    updateMarkedPrices();
+  window.StudioFx={format,note,setCurrency,get currency(){return currency;}};
+  function init() {
+    document.querySelectorAll('[data-studio-currency-select]').forEach(el=>el.addEventListener('change',()=>setCurrency(el.value)));
+    update();
   }
-
-  const cacheIsFresh = rate && Date.now() - rate.fetchedAt < 4 * 60 * 60 * 1000;
-  if (!cacheIsFresh) refreshRate();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
