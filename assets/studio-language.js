@@ -9,6 +9,21 @@
   ];
   const current = languages.find(x=>x.lang.toLowerCase()===document.documentElement.lang.toLowerCase()) || languages[0];
   const languageLabel = current.lang==='en'?'Language':'Idioma';
+  // Commercial pages and journal indexes keep navigation in the selected locale.
+  const localizedRoutes=new Set(['/','/sobre/','/orcamento/','/blog/','/monogramas/','/monogramas-para-tatuagem/','/identidade-visual/','/criacao-de-sites/','/catalogos-interativos/','/casamentos/']);
+  document.querySelectorAll('a[href^="/"]').forEach(anchor=>{
+    if(anchor.matches('[data-studio-language]'))return;
+    const url=new URL(anchor.getAttribute('href'),location.origin);
+    const base=url.pathname.replace(/^\/(?:pt-pt|en|es)(?=\/|$)/,'')||'/';
+    if(!localizedRoutes.has(base))return;
+    anchor.href=current.prefix+base+url.search+url.hash;
+    if(base==='/blog/' && /^(?:BLOG)(?: \(PT(?:-BR)?\))?$/i.test(anchor.textContent.trim()))anchor.textContent='BLOG';
+  });
+  const dock=document.querySelector('.studio-dock,nav.dock');
+  if(dock && !Array.from(dock.querySelectorAll('a')).some(a=>new URL(a.href,location.origin).pathname===current.prefix+'/blog/')){
+    const link=document.createElement('a');link.href=current.prefix+'/blog/';link.textContent='BLOG';dock.append(link);
+  }
+
   const btn=document.createElement('button');
   btn.type='button';btn.className=old.className;btn.dataset.studioLanguage='';
   btn.setAttribute('aria-label',languageLabel);btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','studio-language-menu');
@@ -28,6 +43,7 @@
     const alternate=document.querySelector('link[rel="alternate"][hreflang="'+item.lang+'"]');
     if(alternate)return new URL(alternate.href).pathname+location.hash;
     if(item.lang===current.lang)return location.pathname+location.hash;
+    if(path.startsWith('/post/'))return item.prefix+'/blog/';
     return item.prefix+'/';
   }
   const links=languages.map(item=>{
