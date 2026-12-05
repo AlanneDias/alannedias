@@ -11,8 +11,8 @@
   const key = 'studio-display-currency-v3:' + lang.toLowerCase();
   const supported = ['BRL','USD','EUR'];
   const defaultCurrencyFor = locale => /^en/i.test(locale) ? 'USD' : /^(pt-pt|es)/i.test(locale) ? 'EUR' : 'BRL';
-  let currency = initial;
-  try { const saved=localStorage.getItem(key); if(supported.includes(saved)) currency=saved; } catch {}
+  const currency = initial;
+  try { localStorage.removeItem(key); } catch {}
   const format = (amount, options={}) => {
     const value=Number(amount);
     if(!Number.isFinite(value)) return '';
@@ -20,9 +20,9 @@
     return new Intl.NumberFormat(lang,{style:'currency',currency,currencyDisplay:'symbol',...options}).format(converted);
   };
   const note = () => currency==='BRL' ? '' : en
-    ? 'Reference prices converted from BRL; the final price and payment currency are confirmed by the studio.'
-    : es ? 'Precios de referencia convertidos desde BRL; el importe final y la moneda de pago se confirman antes del pago.'
-    : 'Valores de referência convertidos de reais. O valor final e a moeda de pagamento são confirmados antes do pagamento.';
+    ? 'Payment in USD. The studio confirms the final amount before payment.'
+    : es ? 'Pago en EUR. El estudio confirma el importe final antes del pago.'
+    : 'Pagamento em EUR. O estúdio confirma o valor final antes do pagamento.';
   // Convert only explicit visible BRL prices, never scripts, metadata or the live calculator.
   function markStaticPrices() {
     const root=document.body;
@@ -54,14 +54,13 @@
   function update() {
     document.querySelectorAll('[data-studio-brl]').forEach(el => { const n=Number(el.dataset.studioBrl); if(Number.isFinite(n)) el.textContent=format(n); });
     document.querySelectorAll('[data-studio-fx-note]').forEach(el => { el.textContent=note(); el.hidden=!note(); });
-    document.querySelectorAll('[data-studio-currency-select]').forEach(el=>{el.value=currency;});
+    document.querySelectorAll('[data-studio-currency-select]').forEach(el=>{el.value=currency;el.hidden=true;el.disabled=true;});
+    const payment = document.getElementById('studio-payment-methods');
+    if(payment && currency!=='BRL') payment.textContent = en ? 'Payment currency: USD (US dollars). Payment details will be confirmed by the studio.' : es ? 'Moneda de pago: EUR (euros). El estudio confirmará los datos de pago.' : 'Moeda de pagamento: EUR (euros). O estúdio confirmará os dados de pagamento.';
   }
   function setCurrency(next) {
-    if(!supported.includes(next)) return;
-    currency=next;
-    try { localStorage.setItem(key,next); } catch {}
-    update();
-    window.dispatchEvent(new Event('studio:fx-ready'));
+    // Currency is determined exclusively by the page locale.
+    return currency;
   }
   function resetForLanguage(locale){
     try{localStorage.removeItem('studio-display-currency-v3:'+locale.toLowerCase());}catch{}
