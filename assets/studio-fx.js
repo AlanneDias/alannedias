@@ -8,8 +8,9 @@
   const lang = document.documentElement.lang || 'pt-BR';
   const en = lang.startsWith('en'), es = lang.startsWith('es');
   const initial = en ? 'USD' : (lang.toLowerCase()==='pt-pt' || es) ? 'EUR' : 'BRL';
-  const key = 'studio-display-currency-v2';
+  const key = 'studio-display-currency-v3:' + lang.toLowerCase();
   const supported = ['BRL','USD','EUR'];
+  const defaultCurrencyFor = locale => /^en/i.test(locale) ? 'USD' : /^(pt-pt|es)/i.test(locale) ? 'EUR' : 'BRL';
   let currency = initial;
   try { const saved=localStorage.getItem(key); if(supported.includes(saved)) currency=saved; } catch {}
   const format = (amount, options={}) => {
@@ -22,6 +23,34 @@
     ? 'Reference prices converted from BRL; the final price and payment currency are confirmed by the studio.'
     : es ? 'Precios de referencia convertidos desde BRL; el importe final y la moneda de pago se confirman antes del pago.'
     : 'Valores de referência convertidos de reais. O valor final e a moeda de pagamento são confirmados antes do pagamento.';
+  // Convert only explicit visible BRL prices, never scripts, metadata or the live calculator.
+  function markStaticPrices() {
+    const root=document.body;
+    if(!root)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    const money=/(?:R\$|BRL)\s*\d+(?:[.,]\d{3})*(?:[.,]\d{2})?/g;
+    while(walker.nextNode()){
+      const n=walker.currentNode,p=n.parentElement;
+      if(!p||p.closest('script,style,textarea,select,option,svg,code,pre,[data-studio-brl],[data-studio-fx-note],#painel,#linhas,#total,#quote-mobile-total,#pix,#aviso,#studio-payment-methods,#studio-portugal-offer,#studio-language-menu'))continue;
+      money.lastIndex=0;
+      if(money.test(n.nodeValue))nodes.push(n);
+    }
+    for(const n of nodes){
+      const t=n.nodeValue,fragment=document.createDocumentFragment();
+      let pos=0;money.lastIndex=0;
+      for(const m of t.matchAll(money)){
+        const raw=m[0].replace(/^(?:R\$|BRL)\s*/,'');
+        const decimal=raw.match(/[.,](\d{2})$/);
+        const amount=decimal ? Number(raw.slice(0,-3).replace(/[.,]/g,'')+'.'+decimal[1]) : Number(raw.replace(/[.,]/g,''));
+        if(!Number.isFinite(amount))continue;
+        fragment.append(document.createTextNode(t.slice(pos,m.index)));
+        const el=document.createElement('span');el.dataset.studioBrl=String(amount);el.textContent=m[0];
+        fragment.append(el);pos=m.index+m[0].length;
+      }
+      if(pos){fragment.append(document.createTextNode(t.slice(pos)));n.replaceWith(fragment);}
+    }
+  }
   function update() {
     document.querySelectorAll('[data-studio-brl]').forEach(el => { const n=Number(el.dataset.studioBrl); if(Number.isFinite(n)) el.textContent=format(n); });
     document.querySelectorAll('[data-studio-fx-note]').forEach(el => { el.textContent=note(); el.hidden=!note(); });
@@ -34,10 +63,16 @@
     update();
     window.dispatchEvent(new Event('studio:fx-ready'));
   }
-  window.StudioFx={format,note,setCurrency,get currency(){return currency;}};
+  function resetForLanguage(locale){
+    try{localStorage.removeItem('studio-display-currency-v3:'+locale.toLowerCase());}catch{}
+    return defaultCurrencyFor(locale);
+  }
+  window.StudioFx={format,note,setCurrency,resetForLanguage,defaultCurrencyFor,get currency(){return currency;}};
   function init() {
-    document.querySelectorAll('[data-studio-currency-select]').forEach(el=>el.addEventListener('change',()=>setCurrency(el.value)));
+    markStaticPrices();
+    document.addEventListener('change',e=>{if(e.target.matches?.('[data-studio-currency-select]'))setCurrency(e.target.value);});
     update();
+    window.dispatchEvent(new Event('studio:fx-ready'));
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();

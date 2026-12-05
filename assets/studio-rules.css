@@ -227,3 +227,7 @@ body[data-studio-page="quote"] .wrap .quote-faq,
 body[data-studio-page="quote"] .wrap .quote-faq .faq {
   width:100%;max-width:none;box-sizing:border-box;
 }
+
+/* Valores no resumo: manter moeda e centavos na mesma linha. */
+html:not(#_):not(#__):not(#___):not(#____) body #resumo-orcamento .lines li{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start;gap:12px!important}
+html:not(#_):not(#__):not(#___):not(#____) body #resumo-orcamento .lines li>span:last-child:not(:first-child){white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;text-align:right;min-width:max-content!important}
