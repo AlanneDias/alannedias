@@ -332,6 +332,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
     <main id="painel" role="tabpanel"></main><div class="quote-mobile-bar"><div><span>Total estimado</span><strong id="quote-mobile-total"></strong></div><a href="#resumo-orcamento" class="studio-cta">Ver orçamento</a></div>
     <aside aria-label="Resumo do orçamento" id="resumo-orcamento" tabindex="-1" style="scroll-margin-top:72px">
       <h2>Meu orçamento</h2>
+      <div style="margin:8px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><label for="studio-quote-currency" class="small">Moeda</label><select id="studio-quote-currency" data-studio-currency-select style="font:inherit;color:inherit;background:transparent;border:0;padding:6px 4px" aria-label="Moeda de exibição"><option value="BRL">BRL · R$</option><option value="EUR">EUR · €</option><option value="USD">USD · US$</option></select></div>
       <ul class="lines" id="linhas"></ul>
       <fieldset id="quote-summary-delivery" hidden>
         <legend>Prazo de entrega</legend>
@@ -350,6 +351,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       </div>
       <p class="small"><span id="aviso" role="status">Eu confirmo o valor antes do pagamento.</span></p>
       <p class="small" id="studio-payment-methods">Formas de pagamento: PayPal e Mercado Pago. A moeda e as condições são confirmadas antes do pagamento.</p>
+      <p class="small" id="studio-portugal-offer" hidden>Monograma de casamento anunciado em Portugal: € 47. Confirme a oferta aplicável com o Studio.</p>
     </aside>
   </div>
 
@@ -367,7 +369,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
   </div>
 </footer>
 
-<script>
+<script src="/assets/studio-fx.js"></script><script>
 const ITENS_CASAMENTO = [
   ['Convite','Arte para a gráfica e versão digital para enviar no WhatsApp.'],
   ['Save the date digital','Aviso da data para WhatsApp e stories, antes do convite.'],
@@ -449,7 +451,7 @@ function restaurarRascunho(){
 }
 
 let atual = 'casamento';
-const brl = v => 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl = v => window.StudioFx?.format(v) ?? ('R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}));
 const emCentavos = valor => Math.round((valor + Number.EPSILON) * 100) / 100;
 const categoriaAtual = () => CATS.find(c=>c.id===atual);
 const pix = total => emCentavos(total*(atual==='monograma'?1:0.95));
@@ -672,7 +674,8 @@ function resumoTexto(){
   linhas.forEach(([n,v,lab,aPartir])=>{
     txt+='• '+n+(v?' — '+(aPartir?'a partir de ':'')+brl(v):(lab?' ('+lab+')':''))+'\n';
   });
-  const P=pix(T); if(T) txt+='\n'+(atual==='site'?'Total inicial estimado: ':'Total estimado da contratação: ')+(temPrecoInicial()?'a partir de ':'')+brl(T)+(P<T?' (Pix: '+(temPrecoInicial()?'a partir de ':'')+brl(P)+')':'');
+  const P=window.StudioFx?.currency==='BRL'?pix(T):T; if(T) txt+='\n'+(atual==='site'?'Total inicial estimado: ':'Total estimado da contratação: ')+(temPrecoInicial()?'a partir de ':'')+brl(T)+(P<T?' (Pix: '+(temPrecoInicial()?'a partir de ':'')+brl(P)+')':'');
+  if(T && window.StudioFx?.note()) txt+='\n'+window.StudioFx.note();
   return {txt};
 }
 
@@ -680,6 +683,7 @@ function renderResumo(){
   const L=document.getElementById('linhas');
   L.replaceChildren();
   const {linhas,total:T}=custo(categoriaAtual());
+  const offer=document.getElementById('studio-portugal-offer'); if(offer) offer.hidden=!(window.StudioFx?.currency==='EUR' && atual==='casamento' && st[atual].base==='mono');
   const umaLinhaPaga=linhas.filter(([,valor])=>valor>0).length===1;
   linhas.forEach(([nome,valor,legenda,aPartir])=>{
     const linha=document.createElement('li');
@@ -696,7 +700,7 @@ function renderResumo(){
   document.getElementById('total-label').textContent=atual==='site'?'Total inicial estimado':'Total estimado';
   document.getElementById('total').textContent=prefixo+brl(T);
   const P=pix(T);
-  document.getElementById('pix').textContent=!T?'':(P<T?'ou '+prefixo.toLowerCase()+brl(P)+' no Pix · cartão em até 3x':'Pix ou cartão em até 3x');
+  document.getElementById('pix').textContent=!T?'':window.StudioFx?.currency!=='BRL'?(window.StudioFx?.note()||''):(P<T?'ou '+prefixo.toLowerCase()+brl(P)+' no Pix · cartão em até 3x':'Pix ou cartão em até 3x');
   const z=document.getElementById('zap'), cp=document.getElementById('copiar'), av=document.getElementById('aviso');
   const pronto = temPedido();
   const delivery=document.getElementById('quote-summary-delivery');
@@ -784,6 +788,7 @@ document.getElementById('copiar').onclick=async()=>{
 
 function lerHash(){const h=(location.hash||'').replace('#',''); if(CATS.some(c=>c.id===h)) atual=h;}
 window.addEventListener('hashchange',()=>{lerHash(); render();});
+window.addEventListener('studio:fx-ready',()=>render());
 restaurarRascunho();
 lerHash();
 render();
