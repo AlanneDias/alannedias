@@ -335,7 +335,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       <ul class="lines" id="linhas"></ul>
       <fieldset id="quote-summary-delivery" hidden>
         <legend>Prazo de entrega</legend>
-        <label><input type="radio" name="quote-delivery" id="quote-summary-rush" data-quote-focus="quote-summary-rush"> Urgência · até 48 horas (+20%)</label>
+        <label><input type="radio" name="quote-delivery" id="quote-summary-rush" data-quote-focus="quote-summary-rush"> Urgência (+20%) · 48 horas</label>
         <label><input type="radio" name="quote-delivery" id="quote-summary-normal" data-quote-focus="quote-summary-normal" checked> <span id="quote-summary-normal-label">Prazo normal</span></label>
       </fieldset>
       <div class="total">
@@ -465,7 +465,7 @@ function custo(c){
     }
   }
   s.extras.forEach(id=>{const e=c.extras.find(x=>x.id===id); L.push([e.n,e.p]); t+=e.p;});
-  if(s.urg){ const u=emCentavos(t*0.2); L.push(['Urgência · até 48 horas (+20%)',u]); t+=u; }
+  if(s.urg){ const u=emCentavos(t*0.2); L.push(['Urgência (+20%) · 48 horas',u]); t+=u; }
   if(c.plano && b.mes){ if(s.pg==='ano'){ L.push(['Hospedagem e manutenção · 1º ano',b.ano]); t+=b.ano; } else L.push(['Hospedagem e manutenção mensal',0,brl(b.mes)+' por mês, à parte']); } return {linhas:L,total:t};
 }
 
