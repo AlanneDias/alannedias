@@ -2,14 +2,13 @@
   const old = document.querySelector('[data-studio-language]');
   if (!old) return;
   const languages = [
-    {lang:'pt-BR',code:'BR',label:'Português (Brasil)',prefix:''},
-    {lang:'pt-PT',code:'PT',label:'Português (Portugal)',prefix:'/pt-pt'},
-    {lang:'en',code:'EN',label:'English',prefix:'/en'},
-    {lang:'es',code:'ES',label:'Español',prefix:'/es'}
+    {lang:'pt-BR',code:'BR',label:'Português (Brasil)',currency:'R$',prefix:''},
+    {lang:'pt-PT',code:'PT',label:'Português (Portugal)',currency:'€',prefix:'/pt-pt'},
+    {lang:'en',code:'EN',label:'English',currency:'US$',prefix:'/en'},
+    {lang:'es',code:'ES',label:'Español',currency:'€',prefix:'/es'}
   ];
   const current = languages.find(x=>x.lang.toLowerCase()===document.documentElement.lang.toLowerCase()) || languages[0];
   const languageLabel = current.lang==='en'?'Language':'Idioma';
-  const currencyLabel = current.lang==='en'?'Currency':current.lang==='es'?'Moneda':'Moeda';
   const btn=document.createElement('button');
   btn.type='button';btn.className=old.className;btn.dataset.studioLanguage='';
   btn.setAttribute('aria-label',languageLabel);btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','studio-language-menu');
@@ -32,20 +31,13 @@
     return item.prefix+'/';
   }
   const links=languages.map(item=>{
-    const link=document.createElement('a');link.lang=item.lang;link.hreflang=item.lang;link.textContent=item.label;link.href=urlFor(item);
+    const link=document.createElement('a');link.lang=item.lang;link.hreflang=item.lang;const name=document.createElement('span');name.textContent=item.label;const currency=document.createElement('span');currency.textContent=item.currency;currency.className='studio-language-currency';link.append(name,currency);link.href=urlFor(item);
     if(item.lang===current.lang)link.setAttribute('aria-current','page');
     link.addEventListener('click',()=>{if(item.lang!==current.lang){try{localStorage.removeItem('studio-display-currency-v3:'+item.lang.toLowerCase());}catch{}}});
     menu.append(link);return {link,item};
   });
-  const label=document.createElement('label');label.className='studio-global-currency';label.htmlFor='studio-global-currency';label.append(document.createTextNode(currencyLabel));
-  const select=document.createElement('select');select.id='studio-global-currency';select.dataset.studioCurrencySelect='';select.setAttribute('aria-label',currencyLabel);
-  for(const [value,name] of [['BRL','BRL · R$'],['EUR','EUR · €'],['USD','USD · US$']]){
-    const option=document.createElement('option');option.value=value;option.textContent=name;select.append(option);
-  }
-  label.append(select);menu.append(label);
   function activateCurrency(){
     if(!window.StudioFx)return;
-    select.value=window.StudioFx.currency;
     for(const id of ['studio-home-currency','studio-quote-currency','studio-home-language']){
       const node=document.getElementById(id);if(!node)continue;
       const parent=node.parentElement;document.querySelector('label[for="'+id+'"]')?.remove();node.remove();
@@ -80,13 +72,11 @@
     'html body .studio-nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0}',
     'html body button[data-studio-language] .studio-language-chevron{width:5px!important;height:5px!important;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)!important;margin-top:-3px;flex:none}',
     '#studio-language-menu[hidden]{display:none!important}',
-    '#studio-language-menu{position:fixed;z-index:100000;display:flex;flex-direction:column;width:200px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:5px;background:#fff;color:#171717;box-shadow:0 5px 24px #0002;border-radius:6px;font-family:Jost,Arial,sans-serif;box-sizing:border-box}',
+    '#studio-language-menu{position:fixed;z-index:100000;display:flex;flex-direction:column;width:250px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:5px;background:#fff;color:#171717;box-shadow:0 5px 24px #0002;border-radius:6px;font-family:Jost,Arial,sans-serif;box-sizing:border-box}',
     'html[data-theme="dark"] #studio-language-menu{background:#191919;color:#f4f4f4}',
-    '#studio-language-menu a{display:block;padding:9px 12px;font-size:13px;line-height:1.3;color:inherit;text-decoration:none!important;text-align:left;white-space:nowrap;text-transform:none!important;letter-spacing:normal!important}',
+    '#studio-language-menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 12px;font-size:13px;line-height:1.3;color:inherit;text-decoration:none!important;text-align:left;white-space:nowrap;text-transform:none!important;letter-spacing:normal!important}',
     '#studio-language-menu a:hover,#studio-language-menu a:focus-visible{background:#80808015}',
     '#studio-language-menu a[aria-current="page"]{font-weight:600}',
-    '#studio-language-menu .studio-global-currency{display:flex;flex-direction:column;gap:6px;padding:9px 12px 7px;border-top:1px solid #8883;font-size:12px;color:inherit}',
-    '#studio-language-menu select{font:inherit;font-size:13px;background:transparent;color:inherit;border:0;padding:4px 0;width:100%;cursor:pointer}',
     '@media(max-width:760px){html:not(#_):not(#__):not(#___):not(#____):not(#_____) body :is(.studio-nav .studio-quote,nav.nav .pill.cta,button[data-studio-language]){height:40px!important;min-height:40px!important;max-height:40px!important;font-size:11px!important}html:not(#_):not(#__):not(#___):not(#____):not(#_____) body button[data-studio-language]{min-width:52px!important;padding:0 8px!important}html:not(#_):not(#__):not(#___):not(#____):not(#_____) body :is(.studio-nav .studio-quote,nav.nav .pill.cta){padding:0 11px!important}html body .studio-nav-actions{gap:6px!important}}',
     '@media(max-width:360px){html body :is(.studio-logo,nav.nav .logo){font-size:12px!important;letter-spacing:.05em!important}}'
   ].join('\n');
