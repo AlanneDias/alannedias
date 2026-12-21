@@ -353,7 +353,7 @@ h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);letter-spacing:.04em;line-h
       </div>
       <p class="small"><span id="aviso" role="status">I’ll confirm the price before payment.</span></p>
       <p class="small" id="studio-payment-methods">Payment methods: PayPal, Mercado Pago and Pix. The currency and payment terms are confirmed before payment.</p>
-      <p class="small" id="studio-portugal-offer" hidden>Wedding monogram advertised in Portugal: €47. Contact the studio to confirm the applicable offer.</p>
+      
     </aside>
   </div>
 
@@ -619,7 +619,7 @@ function renderResumo(){
   const L=document.getElementById('linhas');
   L.replaceChildren();
   const {linhas,total:T}=custo(categoriaAtual());
-  const offer=document.getElementById('studio-portugal-offer'); if(offer) offer.hidden=!(window.StudioFx?.currency==='EUR' && atual==='casamento' && st[atual].base==='mono');
+
   const umaLinhaPaga=linhas.filter(([,valor])=>valor>0).length===1;
   linhas.forEach(([nome,valor,legenda,aPartir])=>{
     const linha=document.createElement('li');
