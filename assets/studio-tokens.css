@@ -15,7 +15,8 @@
    Secundário  cinza cheio. Alternativas e caminhos de leitura (orçar um serviço, ler artigo).
    Terciário   sem fundo, texto sublinhado. Apoio (copiar, enviar por e-mail, WhatsApp direto).
    Para marcar de forma explícita: data-btn="primary|secondary|tertiary".
-   A página inicial (data-studio-page="home") fica de fora: seus botões seguem o studio-home.css. */
+   Nos botões, a página inicial (data-studio-page="home") fica de fora e segue o studio-home.css;
+   o cabeçalho vale em todas as páginas, inclusive nela. */
 :root {
   --color-text: #0A0A0A;
   --color-text-muted: #303030;
@@ -33,6 +34,24 @@
   --btn-secondary-bg: var(--color-neutral);
   --btn-secondary-bg-hover: var(--color-neutral-hover);
   --btn-ink: var(--color-text);
+}
+
+/* Cabeçalho: uma ação principal só. O Orçamento é o único botão cheio (turquesa);
+   o seletor de idioma é terciário: sem fundo, texto e seta em tinta. */
+@layer studio-header, studio-buttons;
+
+@layer studio-header {
+  html body :is(.studio-nav, nav.nav) .studio-language-tab {
+    background: transparent !important;
+    color: var(--color-text) !important;
+    -webkit-text-fill-color: var(--color-text) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body :is(.studio-nav, nav.nav) .studio-language-tab:is(:hover, [aria-expanded="true"]) {
+    background: var(--color-neutral) !important;
+  }
 }
 
 @layer studio-buttons {
