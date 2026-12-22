@@ -1,0 +1,141 @@
+/* Lista do blog em cartões: moldura do cartão, área rebaixada com a imagem e a categoria,
+   título e autoria. Só cores já existentes (tokens). Raio de fora = raio de dentro + espaço. */
+@layer blog-cards {
+  html body .journal-main .blog-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  html body .journal-main .blog-card {
+    --gap: 12px;
+    --r-inner: 16px;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: var(--gap) !important;
+    background: var(--color-surface) !important;
+    border-radius: calc(var(--r-inner) + var(--gap)) !important;
+    min-width: 0 !important;
+  }
+
+  html body .journal-main .blog-card .blog-media {
+    position: relative !important;
+    aspect-ratio: 16 / 10 !important;
+    overflow: hidden !important;
+    background: var(--color-surface-recessed) !important;
+    border-radius: var(--r-inner) !important;
+  }
+
+  html body .journal-main .blog-card .blog-media img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 0 !important;
+    transition: transform .45s ease !important;
+  }
+
+  html body .journal-main .blog-card:hover .blog-media img { transform: scale(1.03) !important; }
+
+  /* capa larga com texto: mostra o começo da frase */
+  html body .journal-main .blog-card .blog-media img[src*="og-prompts"] { object-position: left center !important; }
+
+  html body .journal-main .blog-card .blog-tag {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    margin: 0 !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: var(--color-surface) !important;
+    color: var(--color-text) !important;
+    font: 400 12px/1.3 Jost, Arial, sans-serif !important;
+    letter-spacing: .04em !important;
+    text-transform: none !important;
+  }
+
+  html body .journal-main .blog-card .blog-body {
+    display: flex !important;
+    flex: 1 !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 22px !important;
+    padding: 20px 8px 8px !important;
+  }
+
+  html body .journal-main .blog-card h2 {
+    margin: 0 !important;
+    font-size: clamp(18px, 1.7vw, 22px) !important;
+    line-height: 1.3 !important;
+    letter-spacing: .02em !important;
+    max-width: none !important;
+  }
+
+  html body .journal-main .blog-card h2 a {
+    color: var(--color-text) !important;
+    text-decoration: none !important;
+  }
+
+  /* o cartão inteiro é o link do artigo */
+  html body .journal-main .blog-card h2 a::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+  }
+
+  html body .journal-main .blog-card h2 a:focus-visible { outline: none !important; }
+  html body .journal-main .blog-card:has(h2 a:focus-visible) {
+    outline: 3px solid var(--color-text) !important;
+    outline-offset: 3px !important;
+  }
+
+  html body .journal-main .blog-card .blog-meta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+
+  html body .journal-main .blog-card .blog-meta img {
+    width: 36px !important;
+    height: 36px !important;
+    flex: none !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+  }
+
+  html body .journal-main .blog-card .blog-meta p {
+    margin: 0 !important;
+    font: 300 14px/1.35 Jost, Arial, sans-serif !important;
+    letter-spacing: .02em !important;
+    text-transform: none !important;
+    color: var(--color-text-muted) !important;
+  }
+
+  html body .journal-main .blog-card .blog-meta strong {
+    display: block !important;
+    font-weight: 400 !important;
+    color: var(--color-text) !important;
+  }
+
+  @media (max-width: 1000px) {
+    html body .journal-main .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+
+  @media (max-width: 640px) {
+    html body .journal-main .blog-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+    html body .journal-main .blog-card h2 { font-size: 20px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html body .journal-main .blog-card .blog-media img { transition: none !important; }
+    html body .journal-main .blog-card:hover .blog-media img { transform: none !important; }
+  }
+}
