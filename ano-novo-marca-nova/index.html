@@ -27,8 +27,7 @@
 .slides:focus-visible{outline:3px solid #367b80;outline-offset:-3px}
 .slide{position:relative;flex:0 0 100%;scroll-snap-align:center}
 .slide figure{margin:0}
-.slide img{aspect-ratio:2/1;object-fit:cover}
-.slide img.top{object-position:50% 12%}
+.slide img{aspect-ratio:8/5;object-fit:cover}
 .slide figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:.3rem .85rem;border-radius:999px;background:var(--card);color:var(--ink);font-size:.7rem;line-height:1.4}
 .car-btn{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line)}
 .car-btn.prev{left:12px}.car-btn.next{right:12px}
@@ -75,13 +74,20 @@
 <div class="carousel" id="projetos" role="group" aria-roledescription="carousel" aria-label="Projetos anteriores do Studio">
 <div class="stage">
 <ul class="slides" tabindex="0" aria-label="Deslize para ver os projetos">
-<li class="slide" aria-label="1 de 3"><figure><img src="/img/ac6ba0c8f407715e5066224c04dccc32.jpg" width="730" height="574" alt="Cartão de visita, papel timbrado e envelope da identidade visual de Thaís Rossetti, corretora de imóveis" fetchpriority="high"><figcaption>Thaís Rossetti · Mercado imobiliário</figcaption></figure></li>
-<li class="slide" aria-label="2 de 3"><figure><img class="top" loading="lazy" src="/img/portfolio/raimundo-vitor.webp" width="610" height="1089" alt="Monograma, paleta e papelaria do escritório Raimundo Vitor Barros Dias"><figcaption>Raimundo Vitor · Advocacia</figcaption></figure></li>
-<li class="slide" aria-label="3 de 3"><figure><img loading="lazy" src="/img/poli-papelaria.jpg" width="360" height="426" alt="Cartão e papelaria da Policlínica Nossa Senhora das Graças"><figcaption>Policlínica Nossa Senhora das Graças · Saúde</figcaption></figure></li>
+<li class="slide" aria-label="1 de 10"><figure><img fetchpriority="high" src="/img/portfolio/ano-novo-jeova-correia.webp" width="913" height="651" alt="Papelaria da identidade visual do Dr. Jeová Correia: timbrado, envelope, cartão e cartão digital com monograma em dourado sobre verde"><figcaption>Dr. Jeová Correia · Medicina</figcaption></figure></li>
+<li class="slide" aria-label="2 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-marcelo-carazza.webp" width="894" height="515" alt="Papelaria da identidade visual de Marcelo Carazza: timbrado, envelope, cartão e cartão digital em cinza com monograma prateado"><figcaption>Marcelo Carazza · Advocacia</figcaption></figure></li>
+<li class="slide" aria-label="3 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-jose-pierre.webp" width="931" height="682" alt="Papelaria da identidade visual de José Pierre: timbrado, envelope, cartões e cartão digital com monograma JP em bege sobre grafite"><figcaption>José Pierre · Advocacia</figcaption></figure></li>
+<li class="slide" aria-label="4 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-elevare-pasta.webp" width="1234" height="759" alt="Pasta com timbrado da identidade visual da Elevare Engenharia, em azul-marinho com aplicação prateada"><figcaption>Elevare · Engenharia</figcaption></figure></li>
+<li class="slide" aria-label="5 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-elevare-cartoes.webp" width="1230" height="752" alt="Cartões de visita da Elevare Engenharia, em azul-marinho com símbolo prateado"><figcaption>Elevare · Engenharia</figcaption></figure></li>
+<li class="slide" aria-label="6 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-tarcyane-mendes.webp" width="1043" height="741" alt="Cartão digital e assinatura de e-mail da Dra. Tarcyane Mendes, em preto e dourado, com paleta de cores"><figcaption>Dra. Tarcyane Mendes · Advocacia</figcaption></figure></li>
+<li class="slide" aria-label="7 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-natalhia-montenegro.webp" width="1244" height="776" alt="Cartões de visita e caderno da Dra. Natalhia Montenegro, em branco com monograma dourado"><figcaption>Dra. Natalhia Montenegro · Estética</figcaption></figure></li>
+<li class="slide" aria-label="8 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-raimundo-vitor-papelaria.webp" width="1244" height="770" alt="Papelaria do escritório Raimundo Vitor Barros Dias: timbrado, cartão, caderno, envelope e pasta em preto e cinza"><figcaption>Raimundo Vitor · Advocacia</figcaption></figure></li>
+<li class="slide" aria-label="9 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-juliana-vilar.webp" width="1239" height="768" alt="Identidade visual de Juliana Vilar Photography: paleta em verde e dourado, cartão, timbrado, caderno e envelope"><figcaption>Juliana Vilar · Fotografia</figcaption></figure></li>
+<li class="slide" aria-label="10 de 10"><figure><img loading="lazy" src="/img/portfolio/ano-novo-aucelio-filho.webp" width="1237" height="746" alt="Papelaria da identidade visual do arquiteto Aucelio Filho, em marrom: pasta, cartão, prancheta e timbrado"><figcaption>Aucelio Filho · Arquitetura</figcaption></figure></li>
 </ul>
 <button class="car-btn prev" type="button" aria-label="Projeto anterior" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="car-btn next" type="button" aria-label="Próximo projeto" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dots" hidden><button type="button" aria-label="Ver projeto 1"></button><button type="button" aria-label="Ver projeto 2"></button><button type="button" aria-label="Ver projeto 3"></button></div>
+<div class="dots" hidden><button type="button" aria-label="Ver projeto 1"></button><button type="button" aria-label="Ver projeto 2"></button><button type="button" aria-label="Ver projeto 3"></button><button type="button" aria-label="Ver projeto 4"></button><button type="button" aria-label="Ver projeto 5"></button><button type="button" aria-label="Ver projeto 6"></button><button type="button" aria-label="Ver projeto 7"></button><button type="button" aria-label="Ver projeto 8"></button><button type="button" aria-label="Ver projeto 9"></button><button type="button" aria-label="Ver projeto 10"></button></div>
 </div>
 </div>
 <footer class="offer-foot">
