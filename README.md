@@ -15,3 +15,12 @@ O projeto é estático e não possui login, tokens de acesso nem backend de aute
 A primeira seção da Início (capa cinza com retrato) mantém o CSS original dentro de cada `index.html`. Todo o resto da Início — Serviços, clientes pelo mundo, fechamento "Me conta." e rodapé — é estilizado por `assets/studio-home.css`, carregado em `/`, `/en/`, `/es/` e `/pt-pt/`.
 
 O arquivo usa `@layer` com `!important` de propósito: os estilos antigos acumulam muitas regras `!important`, e declarações importantes dentro de uma camada vencem as de fora dela sem disputa de especificidade. Ele não introduz cores: usa só as variáveis do tema (`--fg`, `--soft`, `--muted`, `--line`, `--pink`) e valores que já existem na paleta. Para mudar o layout abaixo da capa, edite esse arquivo em vez dos blocos `<style>` antigos.
+
+## Portfólio de monogramas
+
+A página `/monogramas/portfolio/` ("Entre curvas e retas") existe só em português do Brasil. Ela usa `data-studio-page="portfolio"`, o estilo `assets/studio-portfolio.css` (também em `@layer` com `!important`, escopado a esse valor) e as fotos de `img/monogramas-portfolio/`: `mNN-720.webp` / `mNN-1000.webp` para a página, `mNN.webp` para a ampliação e `d1`–`d4.webp` para os recortes de detalhe.
+
+- **Nova imagem na galeria:** copie o par de arquivos para a pasta, acrescente um `<a data-lightbox style="--ar:…">` em uma `.pf-row` (`--ar` é largura ÷ altura: `.5625` para retrato 9:16, `1` para quadrado). Cada linha mantém a mesma altura sozinha. Preencha o `alt` descrevendo o desenho.
+- **Legendas:** o site esconde todo `main figure > figcaption` (`studio-layout.css`), por isso as legendas da seção "O traço de perto" são parágrafos `.pf-detail__cap`.
+- **Botão:** segue o padrão cinza do site (`studio-rules.css`); o cinza `#A3A3A3` do fechamento é o da primeira seção da home.
+- **Ampliação:** `<dialog>` nativo, com setas ← → e Esc. Sem JavaScript, cada imagem abre o arquivo grande normalmente.
