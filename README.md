@@ -27,6 +27,15 @@ O site tem só o tema claro. Não há botão para alternar, e o sistema escuro d
 - Botões lado a lado têm a mesma largura: no resumo do orçamento, "Enviar por e-mail" e "Copiar resumo" dividem a linha em duas colunas iguais.
 - Raios concêntricos: onde um cartão guarda outro elemento arredondado, o raio de fora é o de dentro mais o espaço entre eles (`--r-inner` + `--gap`). Vale hoje para o cartão de oferta do Ano Novo, Marca Nova.
 
+## Botão flutuante do WhatsApp
+
+`assets/studio-whatsapp.js` cria, em todas as páginas, um botão redondo no canto inferior direito que abre a conversa com a Alanne. É o único uso do verde oficial do WhatsApp (`#25D366`) no site; o resto segue a paleta da marca.
+
+- O rótulo e a mensagem inicial seguem o idioma da página (pt-BR, pt-PT, en, es).
+- Cada clique envia o evento `whatsapp_click` com `placement: "floating"` ao GA4.
+- Para tirar de uma página, remova a linha `<script src="/assets/studio-whatsapp.js…">` dela.
+- No Ano Novo, Marca Nova, o botão sobe quando a barra "Reservar pelo WhatsApp" aparece no celular, para não cobrir a barra.
+
 ## Segurança e publicação
 
 O projeto é estático e não possui login, tokens de acesso nem backend de autenticação. O orçamento é calculado no navegador e enviado como mensagem pré-preenchida ao WhatsApp, portanto os valores devem ser confirmados antes de qualquer cobrança. Não adicione senhas, credenciais, tokens de API ou informações privadas aos arquivos publicados. Proteja a conta GitHub com autenticação em dois fatores e mantenha HTTPS ativado na hospedagem.
