@@ -32,7 +32,7 @@ O site tem só o tema claro. Não há botão para alternar, e o sistema escuro d
 `assets/studio-whatsapp.js` cria, em todas as páginas, um botão redondo no canto inferior direito que abre a conversa com a Alanne. É o único uso do verde oficial do WhatsApp (`#25D366`) no site; o resto segue a paleta da marca.
 
 - O rótulo e a mensagem inicial seguem o idioma da página (pt-BR, pt-PT, en, es).
-- Cada clique envia o evento `whatsapp_click` com `placement: "floating"` ao GA4.
+- Cada clique conta como `whatsapp_click` no GA4: pelo `studio-analytics.js` nas páginas que o carregam e, nas demais, pelo próprio botão (com `placement: "floating"`). Nunca os dois.
 - Para tirar de uma página, remova a linha `<script src="/assets/studio-whatsapp.js…">` dela.
 - No Ano Novo, Marca Nova, o botão sobe quando a barra "Reservar pelo WhatsApp" aparece no celular, para não cobrir a barra.
 
