@@ -575,7 +575,7 @@ function renderSteps(c,s,P){
   const s1=step('','');
   s1.querySelector('.step-h').remove();
   s1.classList.add('quote-start');
-  const hint=document.createElement('p'); hint.className='quote-start-hint'; hint.id='quote-start-hint'; hint.textContent='Escolha uma opção para continuar.'; s1.appendChild(hint);
+  const hint=document.createElement('p'); hint.className='quote-start-hint'; hint.id='quote-start-hint'; hint.textContent='Escolha uma opção para montar seu orçamento.'; s1.appendChild(hint);
   const g1=document.createElement('div'); g1.className='opts'; g1.setAttribute('role','group'); g1.setAttribute('aria-labelledby','quote-start-hint');
   c.base.forEach(b=>{
     const service=opt('checkbox','base-'+c.id,s.base===b.id,false,b.n,b.d,(b.aPartir?"A partir de ":'')+brl(b.p),b.tag,event=>{
@@ -764,7 +764,7 @@ function renderInformacoes(){
   document.querySelectorAll('.quote-process [data-process]').forEach(grupo=>{
     grupo.hidden=grupo.dataset.process!==atual;
     if(!grupo.hidden){
-      const formatos=atual==='site'?'':' Os arquivos das artes vêm em PNG e PDF. Se preferir outro formato, é só me pedir.';
+      const formatos=(atual==='site'||atual==='monograma'||(atual==='casamento'&&pacote==='mono'))?'':' Os arquivos das artes vêm em PNG e PDF. Se preferir outro formato, é só me pedir.';
       grupo.querySelector('[data-quote-delivery-copy]').textContent=descricaoDaEntrega(atual,pacote)+formatos;
       grupo.querySelector('[data-quote-delivery-time]').textContent=prazo;
     }

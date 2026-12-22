@@ -30,5 +30,5 @@ A página `/monogramas/portfolio/` ("Entre curvas e retas") existe só em portug
 `assets/studio-quote.css` (carregado nas quatro páginas `orcamento/`) transforma cada escolha do primeiro passo e dos extras em um cartão clicável: fundo, borda, cursor de mão, destaque ao passar o mouse e ✓ quando marcado. Usa só `--quote-card-bg`, o teal `#85CED1` e o preto `#0A0A0A`, os mesmos dos cartões de hospedagem e de peças.
 
 - O arquivo declara `@layer studio-quote, quote-approved, quote-stage-state;` na primeira linha. A ordem importa: com `!important`, a camada declarada primeiro vence, e é isso que faz estas regras ganharem das antigas, que ficam inline em cada página.
-- A linha "Escolha uma opção para continuar." vem de `renderSteps()` em cada `orcamento/index.html`; ao traduzir ou mudar o texto, altere nas quatro páginas.
+- A linha "Escolha uma opção para montar seu orçamento." vem de `renderSteps()` em cada `orcamento/index.html` (en: "Choose an option to build your quote.", es: "Elige una opción para preparar tu presupuesto.", pt-PT: "Escolha uma opção para preparar o seu orçamento."). Ao mudar o texto, altere nas quatro páginas.
 - Os cartões de hospedagem e de peças (`.quote-hosting-cards`, `.quote-piece-groups`) não usam `.opts`, por isso não são afetados.
