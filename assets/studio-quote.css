@@ -1,0 +1,152 @@
+/* Orçamento: as escolhas viram cartões que se vê que dá para clicar.
+
+   Antes, cada opção era só texto com um anel fino de 17px na frente: nada
+   indicava que a linha toda era um botão. Agora cada opção é um cartão com
+   fundo, borda, cursor de mão, destaque ao passar o mouse e um ✓ quando
+   marcada. É a mesma linguagem dos cartões de hospedagem e de peças, mais
+   abaixo no mesmo fluxo (fundo claro, teal quando escolhido).
+
+   Só entram cores que a página já usa: --quote-card-bg (#f7f7f7 / #1b1a19),
+   o teal #85CED1 e o preto #0A0A0A.
+
+   @layer + !important: o orçamento tem dezenas de regras antigas com
+   !important fora de camadas. Dentro de uma camada, !important vence !important
+   de fora, e a camada declarada primeiro vence as seguintes. Por isso a ordem
+   abaixo põe esta antes de quote-approved e quote-stage-state, que ficam
+   inline em cada página. Vale para as quatro línguas. */
+
+@layer studio-quote, quote-approved, quote-stage-state;
+
+@layer studio-quote {
+
+  /* Linha de instrução acima das opções */
+  body[data-studio-page="quote"] #painel .quote-start-hint {
+    margin: 0 0 14px !important;
+    max-width: 760px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* A lista */
+  body[data-studio-page="quote"] #painel .opts {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    max-width: 760px !important;
+  }
+
+  /* O cartão */
+  body[data-studio-page="quote"] #painel .opts > .opt {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 4px 16px !important;
+    min-height: 64px !important;
+    padding: 18px 20px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: var(--quote-card-bg, #f7f7f7) !important;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 45%, transparent) !important;
+    cursor: pointer !important;
+    transition: box-shadow .18s ease, background-color .18s ease;
+  }
+
+  @media (hover: hover) {
+    body[data-studio-page="quote"] #painel .opts > .opt:hover {
+      box-shadow: inset 0 0 0 2px currentColor !important;
+    }
+  }
+
+  body[data-studio-page="quote"] #painel .opts > .opt:has(input:focus-visible) {
+    outline: 3px solid currentColor !important;
+    outline-offset: 3px !important;
+  }
+
+  /* Marcado: teal + contorno preto, igual aos cartões de hospedagem */
+  body[data-studio-page="quote"] #painel .opts > .opt:has(input:checked) {
+    background: #85CED1 !important;
+    color: #0A0A0A !important;
+    box-shadow: inset 0 0 0 2px #0A0A0A !important;
+  }
+
+  body[data-studio-page="quote"] #painel .opts > .opt:has(input:checked) :is(.n, .d, .p) {
+    color: #0A0A0A !important;
+    -webkit-text-fill-color: #0A0A0A !important;
+  }
+
+  /* Textos */
+  body[data-studio-page="quote"] #painel .opts > .opt .n {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+  }
+
+  body[data-studio-page="quote"] #painel .opts > .opt .d {
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    max-width: 60ch !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  body[data-studio-page="quote"] #painel .opts > .opt .p {
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    margin: 6px 0 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+  }
+
+  /* A bolinha: maior, e com ✓ quando marcada */
+  body[data-studio-page="quote"] #painel .opts > .opt input {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    border: 2px solid currentColor !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+  }
+
+  body[data-studio-page="quote"] #painel .opts > .opt input:checked {
+    border-color: #0A0A0A !important;
+    background:
+      #0A0A0A
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 16px no-repeat !important;
+  }
+
+  /* Extras podem ser vários ao mesmo tempo: quadradinho em vez de bolinha */
+  body[data-studio-page="quote"] #painel .step:not(.quote-start) .opts > .opt input {
+    border-radius: 7px !important;
+  }
+
+  @media (max-width: 600px) {
+    body[data-studio-page="quote"] #painel .opts > .opt {
+      grid-template-columns: 26px minmax(0, 1fr) !important;
+      gap: 4px 14px !important;
+      padding: 16px !important;
+    }
+
+    body[data-studio-page="quote"] #painel .opts > .opt .n {
+      font-size: 17px !important;
+    }
+
+    body[data-studio-page="quote"] #painel .opts > .opt input {
+      width: 22px !important;
+      height: 22px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body[data-studio-page="quote"] #painel .opts > .opt {
+      transition: none !important;
+    }
+  }
+}
