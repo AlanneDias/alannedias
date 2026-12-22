@@ -101,6 +101,7 @@
     font-size: .75rem !important;
     line-height: 1.4 !important;
     letter-spacing: .1em !important;
+    text-wrap: balance !important;
     color: var(--color-text-muted, #303030) !important;
   }
   body[data-studio-page="home"] #studio-home-content .svc .price .pv {
