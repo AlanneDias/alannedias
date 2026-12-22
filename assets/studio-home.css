@@ -218,6 +218,52 @@
     body[data-studio-page="home"] #studio-home-content .svc a.lk   { grid-column: 1 !important; grid-row: auto !important; margin-top: .35rem !important; }
   }
 
+  /* ───────── Serviços em cartões ─────────
+     Cada serviço é um cartão de fundo claro, sem contorno, sobre o papel.
+     Título, texto, preço e botão empilhados; o botão fica sempre no pé do cartão.
+     Raio 24px = a folga interna (a pílula do botão fica de fora da regra). */
+  body[data-studio-page="home"] #studio-home-content .svcs {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: clamp(.875rem, 2vw, 1.5rem) !important;
+    border: 0 !important;
+  }
+  @media (min-width: 900px) {
+    body[data-studio-page="home"] #studio-home-content .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  body[data-studio-page="home"] #studio-home-content .svc {
+    --card-pad: clamp(1.5rem, 2.6vw, 2.25rem);
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.1rem !important;
+    padding: var(--card-pad) !important;
+    background: var(--color-surface, #FAFAFA) !important;
+    border: 0 !important;
+    border-radius: 24px !important;
+    box-shadow: none !important;
+  }
+  body[data-studio-page="home"] #studio-home-content .svc .h {
+    margin: 0 !important;
+    font-size: clamp(1.375rem, 2.2vw, 2rem) !important;
+  }
+  body[data-studio-page="home"] #studio-home-content .svc p {
+    flex: 1 1 auto !important;
+    max-width: 52ch !important;
+  }
+  body[data-studio-page="home"] #studio-home-content .svc .price {
+    align-self: flex-start !important;
+    justify-self: auto !important;
+    text-align: left !important;
+    max-width: none !important;
+  }
+  body[data-studio-page="home"] #studio-home-content .svc a.lk {
+    margin: .25rem 0 0 !important;
+    align-self: flex-start !important;
+  }
+  /* dentro do cartão o título não desliza no hover: ele ficaria fora do alinhamento do texto */
+  body[data-studio-page="home"] #studio-home-content .svc:hover .h { transform: none !important; }
+
   /* ───────── Clientes pelo mundo ───────── */
   body[data-studio-page="home"] #studio-home-content #mapa-alanne {
     padding: var(--sh-section) 0 0 !important;
