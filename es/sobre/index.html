@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head><script>try{localStorage.setItem("alanne-theme","light")}catch(e){}document.documentElement.setAttribute("data-theme","light")</script>
 <!-- Google Analytics 4 · Studio Alanne Dias -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZVHZR5FZ"></script>
@@ -16,7 +16,7 @@
 <link rel="preload" href="/assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Sobre Alanne Dias | Diseñadora de marcas y webs</title>
 
-<link rel="icon" href="/favicon.svg?v=bolinha" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aqua-round"><meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.svg?v=bolinha" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aqua-round"><meta name="theme-color" content="#ECECEC">
 <style id="studio-fonts">@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:200 600;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:200 600;font-display:swap;src:url(/assets/fonts/josefin-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/assets/fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/assets/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--page:#0A0A0A;--frame:#0A0A0A;--card:#1B1A19;--line:#2C2B29;--fg:#F2F0EC;--soft:#C9C6C0;--muted:#8F8C87;--gold:#85CED1;--pink:#85CED1}
@@ -163,7 +163,6 @@ a{color:inherit;text-decoration:none}
 <style>.foot,.sec-h,.cta-card{border:0!important} .dock{top:122px!important;bottom:auto!important;left:38px!important;transform:none!important} @media (max-width:760px){.dock{top:100px!important;left:18px!important}}</style><script>
 (function(){
   var theme='light';
-  try { if(localStorage.getItem('alanne-theme')==='dark') theme='dark'; } catch(e){}
   document.documentElement.setAttribute('data-theme',theme);
 })();
 </script>
@@ -255,31 +254,6 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
 }</style><link rel="stylesheet" href="/assets/studio-nav.css"><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"><link rel="stylesheet" href="/assets/studio-rules.css"><link rel="alternate" hreflang="pt-BR" href="https://alannedias.com/sobre/"><link rel="alternate" hreflang="pt-PT" href="https://alannedias.com/pt-pt/sobre/"><link rel="alternate" hreflang="en" href="https://alannedias.com/en/sobre/"><link rel="alternate" hreflang="es" href="https://alannedias.com/es/sobre/"><link rel="alternate" hreflang="x-default" href="https://alannedias.com/sobre/"></head>
 <body data-studio-page="about">
 <a class="studio-language-tab" data-studio-language href="/sobre/" lang="pt-BR" hreflang="pt-BR"><span class="studio-language-tab__code">BR</span></a>
-
-<button id="studio-theme-toggle" type="button" aria-label="Activar tema claro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">CLARO</span></button>
-<script>
-(function(){
-  var button=document.getElementById('studio-theme-toggle');
-  var root=document.documentElement;
-  function sync(){
-    var light=root.getAttribute('data-theme')==='light';
-    button.setAttribute('aria-pressed',String(light));
-    button.setAttribute('aria-label',light?'Activar tema oscuro':'Activar tema claro');
-    button.querySelector('.theme-icon').textContent='';
-    button.querySelector('.theme-label').textContent=light?'OSCURO':'CLARO';
-    var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.setAttribute('content',light?'#ECECEC':'#0A0A0A');
-    root.style.backgroundColor=light?'#ECECEC':'#0A0A0A';
-  }
-  button.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('alanne-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-</script>
 
 <header class="studio-nav" aria-label="Menú principal"><a class="studio-logo" href="/es/">ALANNE DIAS</a><a class="studio-quote" href="/es/orcamento/">PRESUPUESTO</a></header><nav class="studio-dock" aria-label="Secciones"><a href="/es/">INICIO</a><a href="#topo" class="on" aria-current="page">SOBRE MÍ</a></nav>
 <div class="page">
@@ -774,14 +748,6 @@ a.lk:focus:not(:focus-visible){
 }
 
 </style>
-<script id="studio-unified-theme-mount">
-(function(){
-var button=document.getElementById('studio-theme-toggle');if(!button)return;
-function mount(){if(button.parentElement!==document.body)document.body.appendChild(button)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-window.addEventListener('resize',mount);
-})();
-</script>
 <style>
 html[data-theme="light"] .studio-footer-links a:hover,
 html[data-theme="light"] .studio-footer-links a:focus-visible { color: #303030; }

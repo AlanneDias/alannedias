@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-theme="light">
 <head><script>try{localStorage.setItem("alanne-theme","light")}catch(e){}document.documentElement.setAttribute("data-theme","light")</script>
 <!-- Google Analytics 4 · Studio Alanne Dias -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZVHZR5FZ"></script>
@@ -14,13 +14,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/favicon.svg?v=bolinha" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aqua-round"><meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.svg?v=bolinha" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aqua-round"><meta name="theme-color" content="#ECECEC">
 <style>html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="description" content="Prepare o seu orçamento de monogramas, identidade visual para empresas e casamentos ou criação de websites. Consulte os valores e solicite-o por WhatsApp."><link rel="canonical" href="https://alannedias.com/pt-pt/orcamento/"><meta property="og:type" content="website"><meta property="og:site_name" content="Alanne Dias"><meta property="og:title" content="Orçamento de monogramas, identidade visual e websites | Alanne Dias"><meta property="og:description" content="Prepare o seu orçamento de monogramas, identidade visual para empresas e casamentos ou criação de websites. Consulte os valores e solicite-o por WhatsApp."><meta property="og:url" content="https://alannedias.com/pt-pt/orcamento/"><meta property="og:image" content="https://alannedias.com/img/tl15-hoje.jpg"><meta property="og:image:alt" content="Alanne Dias, designer"><meta name="twitter:image" content="https://alannedias.com/img/tl15-hoje.jpg"><meta property="og:locale" content="pt_PT"><meta name="twitter:card" content="summary"><meta name="robots" content="index,follow,max-image-preview:large">
 <style>.dest,.video,.show{border:0!important} .tab .dot{display:none!important} .dock{top:84px!important;bottom:auto!important;left:38px!important;transform:none!important} @media (max-width:760px){.dock{left:18px!important}} header.top{margin-top:52px}</style><script>
 (function(){
   var theme='light';
-  try { if(localStorage.getItem('alanne-theme')==='dark') theme='dark'; } catch(e){}
   document.documentElement.setAttribute('data-theme',theme);
 })();
 </script>
@@ -125,31 +124,6 @@ html body > #studio-theme-toggle,html body #journal-theme.floating-tab{right:12p
   <span class="studio-language-tab__code" aria-hidden="true">EN</span>
   <span class="studio-language-tab__currency" aria-hidden="true">USD</span>
 </a>
-
-<button id="studio-theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">CLARO</span></button>
-<script>
-(function(){
-  var button=document.getElementById('studio-theme-toggle');
-  var root=document.documentElement;
-  function sync(){
-    var light=root.getAttribute('data-theme')==='light';
-    button.setAttribute('aria-pressed',String(light));
-    button.setAttribute('aria-label',light?'Ativar tema escuro':'Ativar tema claro');
-    button.querySelector('.theme-icon').textContent='';
-    button.querySelector('.theme-label').textContent=light?'ESCURO':'CLARO';
-    var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.setAttribute('content',light?'#ECECEC':'#0A0A0A');
-    root.style.backgroundColor=light?'#ECECEC':'#0A0A0A';
-  }
-  button.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('alanne-theme',next);}catch(e){}
-    sync();
-  });
-  sync();
-})();
-</script>
 
 <title>Orçamento de monogramas, identidade visual e websites | Alanne Dias</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1272,14 +1246,6 @@ a.lk:focus:not(:focus-visible){
 }
 
 </style>
-<script id="studio-unified-theme-mount">
-(function(){
-var button=document.getElementById('studio-theme-toggle');if(!button)return;
-function mount(){if(button.parentElement!==document.body)document.body.appendChild(button)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-window.addEventListener('resize',mount);
-})();
-</script>
 <style>
 html[data-theme="light"] .studio-footer-links a:hover,
 html[data-theme="light"] .studio-footer-links a:focus-visible { color: #303030; }
