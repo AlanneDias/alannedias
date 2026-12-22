@@ -2,7 +2,7 @@
 
    Antes, cada opção era só texto com um anel fino de 17px na frente: nada
    indicava que a linha toda era um botão. Agora cada opção é um cartão com
-   fundo, borda, cursor de mão, destaque ao passar o mouse e um ✓ quando
+   fundo, cursor de mão, destaque ao passar o mouse e um ✓ quando
    marcada. É a mesma linguagem dos cartões de hospedagem e de peças, mais
    abaixo no mesmo fluxo (fundo claro, teal quando escolhido).
 
@@ -48,14 +48,17 @@
     border: 0 !important;
     border-radius: 12px !important;
     background: var(--quote-card-bg, #f7f7f7) !important;
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 45%, transparent) !important;
+    box-shadow: none !important;
     cursor: pointer !important;
-    transition: box-shadow .18s ease, background-color .18s ease;
+    transition: background-color .18s ease;
   }
 
   @media (hover: hover) {
     body[data-studio-page="quote"] #painel .opts > .opt:hover {
-      box-shadow: inset 0 0 0 2px currentColor !important;
+      background: var(--color-surface, #FAFAFA) !important;
+    }
+    body[data-studio-page="quote"] #painel .opts > .opt:has(input:checked):hover {
+      background: #85CED1 !important;
     }
   }
 
@@ -64,11 +67,11 @@
     outline-offset: 3px !important;
   }
 
-  /* Marcado: teal + contorno preto, igual aos cartões de hospedagem */
+  /* Marcado: só o fundo teal, sem contorno */
   body[data-studio-page="quote"] #painel .opts > .opt:has(input:checked) {
     background: #85CED1 !important;
     color: #0A0A0A !important;
-    box-shadow: inset 0 0 0 2px #0A0A0A !important;
+    box-shadow: none !important;
   }
 
   body[data-studio-page="quote"] #painel .opts > .opt:has(input:checked) :is(.n, .d, .p) {
