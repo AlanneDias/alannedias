@@ -24,3 +24,11 @@ A página `/monogramas/portfolio/` ("Entre curvas e retas") existe só em portug
 - **Legendas:** o site esconde todo `main figure > figcaption` (`studio-layout.css`), por isso as legendas da seção "O traço de perto" são parágrafos `.pf-detail__cap`.
 - **Botão:** segue o padrão cinza do site (`studio-rules.css`); o cinza `#A3A3A3` do fechamento é o da primeira seção da home.
 - **Ampliação:** `<dialog>` nativo, com setas ← → e Esc. Sem JavaScript, cada imagem abre o arquivo grande normalmente.
+
+## Escolhas do orçamento
+
+`assets/studio-quote.css` (carregado nas quatro páginas `orcamento/`) transforma cada escolha do primeiro passo e dos extras em um cartão clicável: fundo, borda, cursor de mão, destaque ao passar o mouse e ✓ quando marcado. Usa só `--quote-card-bg`, o teal `#85CED1` e o preto `#0A0A0A`, os mesmos dos cartões de hospedagem e de peças.
+
+- O arquivo declara `@layer studio-quote, quote-approved, quote-stage-state;` na primeira linha. A ordem importa: com `!important`, a camada declarada primeiro vence, e é isso que faz estas regras ganharem das antigas, que ficam inline em cada página.
+- A linha "Escolha uma opção para continuar." vem de `renderSteps()` em cada `orcamento/index.html`; ao traduzir ou mudar o texto, altere nas quatro páginas.
+- Os cartões de hospedagem e de peças (`.quote-hosting-cards`, `.quote-piece-groups`) não usam `.opts`, por isso não são afetados.
