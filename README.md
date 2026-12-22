@@ -2,9 +2,14 @@
 
 Site de alannedias.com: Início, Sobre mim e Orçamento.
 
-## Tema claro e escuro
+## Tema
 
-O site abre no tema escuro original e oferece um botão fixo para alternar para a versão clara. O tema claro usa o cinza `#A3A3A3` da primeira seção da página inicial, com textos e cartões ajustados para contraste. A preferência é guardada no `localStorage` com a chave `alanne-theme` e compartilhada entre Início, Sobre e Orçamento. Caso o armazenamento esteja bloqueado, o botão continua funcionando durante a visita.
+O site tem só o tema claro. Não há botão para alternar, e o sistema escuro do aparelho do visitante não muda nada.
+
+- Toda página traz `<html data-theme="light">` e a meta `theme-color` clara (`#ECECEC`), então funciona também sem JavaScript.
+- Os scripts do `<head>` gravam `alanne-theme=light` e ignoram qualquer `dark` que já esteja guardado no navegador.
+- Antes, as páginas de casamentos, catálogos e criação de sites (nos 4 idiomas), os posts do blog e as páginas de identidade visual, monogramas e tatuagem só ficavam claras dentro de `@media (prefers-color-scheme: light)`. Quem usava o aparelho no escuro via essas páginas pretas. Essa condição saiu e as cores claras valem sempre. A página 404 também ficou clara.
+- Sobram nas páginas regras CSS do tema escuro (`html[data-theme="dark"] …`). Nada as ativa. Dá para apagá-las com calma, página por página.
 
 ## Segurança e publicação
 
@@ -35,4 +40,4 @@ A página `/monogramas/portfolio/` ("Entre curvas e retas") existe só em portug
 - Página mais simples: uma fonte só (Jost, pesos 300 e 400, sem negrito), sem subtítulos visíveis e sem caixa-alta fora das abas. A fonte vem de `--quote-font`, redefinida em `studio-quote.css`.
 - "Como funciona" virou uma lista numerada sempre aberta (antes eram quadrados fechados atrás de um "+"). O 1º passo (escolher) fica escondido, e o passo "O que você recebe" só aparece quando há uma escolha. O título do passo usa a classe `quote-stage-title`, não `pt`: a regra `studio-navigation-case` (em `studio-rules.css`) põe `.pt` em caixa-alta e vem antes desta folha na ordem das camadas, então não dá para vencê-la daqui.
 - As perguntas frequentes ficam num único item fechado (`details.quote-faq-all`). O script antigo que fazia o acordeão dos passos foi removido.
-- `#resumo-orcamento` volta a usar `--quote-card-bg`: no modo escuro uma regra antiga de `aside` o deixava cinza-claro, com texto claro.
+- `#resumo-orcamento` usa `--quote-card-bg` (`#f7f7f7`), em vez do fundo cinza-claro que uma regra antiga de `aside` impunha.
