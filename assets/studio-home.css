@@ -94,6 +94,8 @@
   }
   /* preços compostos: cada par "rótulo + valor" fica inteiro em sua própria linha */
   body[data-studio-page="home"] #studio-home-content .svc .price .pp { display: block !important; }
+  /* segundo parágrafo do serviço (prazo e rodadas): bloco próprio, sem criar outra linha na grade */
+  body[data-studio-page="home"] #studio-home-content .svc p .svc-extra { display: block !important; margin-top: .9em !important; }
   /* cada preço: rótulo pequeno em cima, valor embaixo, sempre nessa ordem e no mesmo tamanho */
   body[data-studio-page="home"] #studio-home-content .svc .price .pp + .pp { margin-top: 14px !important; }
   body[data-studio-page="home"] #studio-home-content .svc .price .pl {
