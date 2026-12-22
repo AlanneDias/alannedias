@@ -6,7 +6,7 @@
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ECECEC;color:#0A0A0A;font-family:Jost,system-ui,sans-serif;text-align:center;padding:24px}
 h1{font-weight:300;font-size:32px;margin:0 0 12px}p{color:#303030;margin:0 0 24px}
 nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-a{color:#0A0A0A;background:#85CED1;text-decoration:none;padding:12px 20px;border-radius:999px}
+a{color:#0A0A0A;background:#85CED1;text-decoration:none;padding:12px 20px;border-radius:999px;min-width:10.5rem;text-align:center}
 a.s{background:transparent;color:#0A0A0A;border:1px solid #6b6b6b}</style>
 <script>
 (function(){
@@ -25,8 +25,8 @@ a.s{background:transparent;color:#0A0A0A;border:1px solid #6b6b6b}</style>
   else if(/^\/(?:collections|products|produto)(?:\/|$)/.test(clean))t=lang+"/orcamento/";
   if(t)location.replace(t);
 })();
-</script><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"><link rel="stylesheet" href="/assets/studio-rules.css"></head><body><main>
+</script><link rel="stylesheet" href="/assets/studio-type.css"><link rel="stylesheet" href="/assets/studio-layout.css"><link rel="stylesheet" href="/assets/studio-rules.css"><link rel="stylesheet" href="/assets/studio-tokens.css?v=2"></head><body><main>
 <h1>Essa página mudou de lugar</h1>
 <p>Escolha para onde quer ir:</p>
-<nav><a href="/orcamento/#monograma">Monograma</a><a href="/orcamento/">Orçamento</a><a class="s" href="https://www.behance.net/alannedias" target="_blank" rel="noopener">Portfólio</a><a class="s" href="https://wa.me/5583998361156?text=Oi!%20Vim%20pelo%20Pinterest">WhatsApp</a></nav>
+<nav><a data-btn="secondary" href="/orcamento/#monograma">Monograma</a><a data-btn="primary" href="/orcamento/">Orçamento</a><a class="s" data-btn="tertiary" href="https://www.behance.net/alannedias" target="_blank" rel="noopener">Portfólio</a><a class="s" data-btn="tertiary" href="https://wa.me/5583998361156?text=Oi!%20Vim%20pelo%20Pinterest">WhatsApp</a></nav>
 </main></body></html>

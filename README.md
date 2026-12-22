@@ -11,6 +11,22 @@ O site tem só o tema claro. Não há botão para alternar, e o sistema escuro d
 - Antes, as páginas de casamentos, catálogos e criação de sites (nos 4 idiomas), os posts do blog e as páginas de identidade visual, monogramas e tatuagem só ficavam claras dentro de `@media (prefers-color-scheme: light)`. Quem usava o aparelho no escuro via essas páginas pretas. Essa condição saiu e as cores claras valem sempre. A página 404 também ficou clara.
 - Sobram nas páginas regras CSS do tema escuro (`html[data-theme="dark"] …`). Nada as ativa. Dá para apagá-las com calma, página por página.
 
+## Cores por função e hierarquia dos botões
+
+`assets/studio-tokens.css` dá nome de função às cores que o site já usa (nenhuma cor nova) e define os três níveis de botão. Está ligado em todas as páginas, menos na página inicial, que segue o `studio-home.css`.
+
+| Nível | Aparência | Quando usar |
+|---|---|---|
+| Primário | turquesa cheio (`--color-accent`) | A ação principal da tela: pedir, reservar, enviar. Uma por tela. |
+| Secundário | cinza cheio | Alternativas e caminhos de leitura: orçar um serviço, ler artigo, conhecer o serviço. |
+| Terciário | sem fundo, texto sublinhado | Apoio: copiar resumo, enviar por e-mail, WhatsApp direto. |
+
+- Hoje `.cta`, `.studio-cta` e `#zap` são primários; `.lk`, `.journal-read` e `.portfolio-behance-all` são secundários; `.btn.ghost`, `.btn.line` e `.studio-cta-secondary` são terciários.
+- Para marcar à mão, use `data-btn="primary|secondary|tertiary"` (exemplo: "Conhecer o serviço" nos posts do blog, e os quatro botões da 404).
+- As regras ficam em `@layer studio-buttons` com `!important`, para vencer as regras antigas sem disputa de especificidade.
+- Botões lado a lado têm a mesma largura: no resumo do orçamento, "Enviar por e-mail" e "Copiar resumo" dividem a linha em duas colunas iguais.
+- Raios concêntricos: onde um cartão guarda outro elemento arredondado, o raio de fora é o de dentro mais o espaço entre eles (`--r-inner` + `--gap`). Vale hoje para o cartão de oferta do Ano Novo, Marca Nova.
+
 ## Segurança e publicação
 
 O projeto é estático e não possui login, tokens de acesso nem backend de autenticação. O orçamento é calculado no navegador e enviado como mensagem pré-preenchida ao WhatsApp, portanto os valores devem ser confirmados antes de qualquer cobrança. Não adicione senhas, credenciais, tokens de API ou informações privadas aos arquivos publicados. Proteja a conta GitHub com autenticação em dois fatores e mantenha HTTPS ativado na hospedagem.
