@@ -1183,7 +1183,7 @@ html[data-theme="light"] header.top .eyebrow { color: #303030 !important; }
 <script id="quote-funnel-events">(function(){var seen={};function g(n,p){if(typeof gtag==='function')gtag('event',n,p)}function svc(){return (location.hash||'').replace('#','')||'geral'}
 document.addEventListener('change',function(e){var i=e.target;if(!i||i.tagName!=='INPUT'||!i.checked)return;var l=i.closest('label');var item=l?(l.textContent||'').replace(/\s+/g,' ').trim().slice(0,60):i.name;var k=svc()+'|'+item;if(seen[k])return;seen[k]=1;g('quote_select',{service:svc(),item:item,page_path:location.pathname});},true);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#copiar');if(b)g('quote_copy',{service:svc(),page_path:location.pathname});},true);
-var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script><link rel="stylesheet" href="/assets/studio-editorial.css"><link rel="stylesheet" href="/assets/studio-quote.css?v=5">
+var started=false;document.addEventListener('change',function(){if(started)return;started=true;g('quote_start',{service:svc(),page_path:location.pathname});},true);})();</script><link rel="stylesheet" href="/assets/studio-editorial.css"><link rel="stylesheet" href="/assets/studio-quote.css?v=6">
 <style>
 body[data-studio-page="quote"] header.top{gap:10px;margin-top:42px;padding-bottom:24px}
 body[data-studio-page="quote"] header.top h1{font-size:clamp(34px,5vw,62px)!important;font-weight:400;letter-spacing:-.045em;text-transform:none;line-height:1.05}
