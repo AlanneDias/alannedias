@@ -61,7 +61,7 @@
       '<p class="cf-small">Você vai para o Mercado Pago. Pix ou cartão; no parcelado, o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
     var btn = el.querySelector('.cf-btn'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
-    function pintar() { var a = atual(); btn.textContent = 'Pague agora'; if (price) price.textContent = brl(a.valor); }
+    function pintar() { var a = atual(); btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (price) price.textContent = brl(a.valor); }
     if (vid) vid.addEventListener('change', pintar);
     el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();

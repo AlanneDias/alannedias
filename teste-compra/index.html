@@ -93,11 +93,13 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .usos{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-bottom:2.5rem}.usos-txt h3{font:300 clamp(1.4rem,3.5vw,1.9rem)/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .75rem}.usos-txt p{margin:0 0 1rem;color:var(--sub)}.usos-txt ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.usos-txt li{padding:.7rem 0;border-bottom:1px solid var(--line)}
 @media(max-width:760px){.usos{grid-template-columns:1fr}.usos .apl{margin:0 auto}}
 .apl{margin:0;width:min(100%,340px);aspect-ratio:9/16;max-height:80vh;border-radius:12px;overflow:hidden;background:#111}.apl video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.seguro{margin:.9rem 0 0;text-align:center;font-size:.9rem;color:var(--sub)}.seguro::before{content:"";display:inline-block;width:.7em;height:.8em;margin-right:.45em;vertical-align:-.05em;border:1.5px solid currentColor;border-radius:2px;box-shadow:inset 0 0 0 0}
+.seguro{margin:.9rem 0 0;text-align:center;font-size:.9rem;color:var(--sub)}
 .quando{margin:.6rem 0 0;font-size:.95rem;color:var(--sub);background:#fff;border-left:3px solid #A3171C;padding:.7rem .9rem;border-radius:0 8px 8px 0}
 .fim-cta{text-align:center;padding:1.5rem 0 .5rem}.fim-cta p{margin:0 0 1rem;font-size:1.05rem}.btn-fim{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 2.2rem;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}.btn-fim:hover{background:#000}.btn-fim:focus-visible{outline:3px solid var(--ribbon);outline-offset:3px}
 .lead-natal{max-width:30rem;margin:.9rem auto 0;font-size:1.1rem;color:var(--sub)}.lead-natal b{color:var(--ink);font-weight:500}
 .prova{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:1.25rem 0 .4rem}.prova img{aspect-ratio:4/5;height:auto;border-radius:6px;filter:grayscale(1)}.prova-txt{margin:0 0 1rem;font-size:.9rem;color:var(--sub)}
+.afeto{margin:.8rem 0 .4rem;font-size:1.15rem;line-height:1.45;color:var(--ink)}.sub3{margin:1.4rem 0 .5rem;font:400 .95rem/1.2 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}.prazo{margin:0}.obs-video{margin:.4rem 0 0;font-size:.9rem;color:var(--sub)}.pergunta{margin:1.2rem 0 .6rem;font:300 1.35rem/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.reveal .inc{list-style:disc;padding-left:1.2rem;margin:0;border:0}.reveal .inc li{border:0!important;padding:.25rem 0!important}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
@@ -158,18 +160,21 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
     <p class="tag">Seu presente</p>
     <h2>Monograma para tatuagem</h2>
     <p class="price"><strong>R$ 1,00</strong></p>
-    <p class="terms">No Pix ou no cartão. Pagamentos até 26 de dezembro.</p>
-    <p class="quando">A arte chega por e-mail em 3 a 5 dias úteis após a confirmação do pagamento.</p>
+    <p class="afeto">Um presente de Natal para eternizar na pele aquilo que você carrega no coração.</p>
+    <p class="terms">Condição especial válida para pagamentos via Pix ou cartão até 26 de dezembro.</p>
+    <h3 class="sub3">O que você recebe</h3>
     <ul class="inc">
-      <li>Criação exclusiva com o nome, as iniciais ou a data que você quer tatuar</li>
-      <li>1 opção apresentada, com o PDF para levar ao tatuador</li>
-      <li>Alteração da arte conforme a sua orientação</li>
-      <li>Arquivos em PNG, JPG e PDF (o vídeo do processo não entra no presente)</li>
-      <li>Apresentação em 3 a 5 dias úteis após a confirmação do pagamento</li>
+      <li>Um símbolo exclusivo criado a partir de um nome, iniciais ou uma data especial.</li>
+      <li>Uma proposta personalizada, com possibilidade de ajustes.</li>
+      <li>Arquivos digitais em PNG, JPG e PDF, prontos para levar ao tatuador.</li>
     </ul>
+    <h3 class="sub3">Prazo de entrega</h3>
+    <p class="prazo">Você receberá sua arte por e-mail em até 5 dias úteis após a confirmação do pagamento.</p>
+    <p class="obs-video">O vídeo do processo criativo não está incluso nesta edição especial.</p>
     <div class="prova" aria-hidden="true"><img src="/img/pele-costela-estencil.jpg" alt=""><img src="/img/pele-casal-bracos.jpg" alt=""><img src="/img/pele-pulso-sorriso.jpg" alt=""><img src="/img/pele-braco-mao.jpg" alt=""></div>
-    <p class="prova-txt">Mais de 900 símbolos criados desde 2019. Estes são alguns, já na pele.</p>
-    <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="1|1fGET8v"></div>
+    <p class="prova-txt">Mais de 900 símbolos criados desde 2019.<br>Cada um conta uma história. Algumas delas já estão eternizadas na pele.</p>
+    <p class="pergunta">O que você deseja eternizar?</p>
+    <div data-compra-form data-btn="Quero meu monograma" data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="1|1fGET8v"></div>
     <p class="seguro">Pagamento seguro pelo Mercado Pago · Pix ou cartão</p>
     <p class="help">Dúvidas antes de comprar: <a href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vi%20o%20presente%20de%20Natal%20de%20R%24%2077%20do%20monograma%20para%20tatuagem%20e%20tenho%20uma%20d%C3%BAvida." id="zap">WhatsApp</a></p>
   </div>
@@ -246,7 +251,7 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
       <figure><img src="/img/pele-m-braco.jpg" alt="Letra M em traço fino tatuada no braço" loading="lazy"></figure>
     </div>
   </div>
-  <div class="wrap fim-cta"><p>Gostou? O seu símbolo sai por R$ 57,00 até 26/12.</p><a class="btn-fim" href="#oferta" id="fim">Quero o meu símbolo</a></div>
+  <div class="wrap fim-cta"><p>Gostou? O seu símbolo sai por R$ 57,00 até 26/12.</p><a class="btn-fim" href="#oferta" id="fim">Quero meu monograma</a></div>
 </section>
 
 <section class="more">
@@ -298,7 +303,7 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
 })();
 </script>
 <noscript><style>.reveal[hidden]{display:block!important}.stage,.hint{display:none}</style></noscript>
-<script src="/assets/compra-direta.js?v=10" defer></script>
+<script src="/assets/compra-direta.js?v=11" defer></script>
 <script>document.querySelectorAll('.sl-head').forEach(function(h){var sl=h.nextElementSibling;h.querySelectorAll('.sl-b').forEach(function(b){b.addEventListener('click',function(){var f=sl.querySelector('figure');sl.scrollBy({left:(+b.dataset.dir)*(f.offsetWidth+12)*(innerWidth>760?2:1),behavior:'smooth'});});});});</script>
 </body>
 </html>
