@@ -123,11 +123,7 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
       <li>Arquivos em PNG, JPG e PDF, sem vídeo</li>
       <li>Apresentação em 3 a 5 dias úteis após a confirmação do pagamento</li>
     </ul>
-    <a class="pay" id="pagar" href="https://www.mercadopago.com.br/link/21EnYfR" target="_blank" rel="noopener">Pagar R$ 77,00</a>
-    <div class="next" id="depois" aria-live="polite">
-      <p><strong>Depois de pagar:</strong> preencha o briefing com o que vai no seu monograma.</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScOuXeyXS5u62zom5FykQW4k0alA58auBgvIWlh5J8EY8sQFA/viewform" target="_blank" rel="noopener" id="briefing">Preencher o briefing</a>
-    </div>
+    <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="77|21EnYfR"></div>
     <p class="help">Prefere conversar antes? <a href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vi%20o%20presente%20de%20Natal%20de%20R%24%2077%20do%20monograma%20para%20tatuagem%20e%20tenho%20uma%20d%C3%BAvida." id="zap">Tirar dúvidas no WhatsApp</a></p>
   </div>
 </section>
@@ -148,8 +144,8 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
   <div class="wrap">
     <h2>Como funciona</h2>
     <ol class="steps">
-      <li><b>Pague pelo Mercado Pago</b><span>Pix ou cartão, no botão acima. No parcelado, há acréscimo do cartão.</span></li>
-      <li><b>Preencha o briefing</b><span>Nome, iniciais ou data e a história por trás da tatuagem.</span></li>
+      <li><b>Escreva o que vai no monograma</b><span>Nome, iniciais ou data, seu nome e seu e-mail, no quadro acima.</span></li>
+      <li><b>Pague pelo Mercado Pago</b><span>Pix ou cartão. No parcelado, há acréscimo do cartão.</span></li>
       <li><b>Receba as opções</b><span>Em 3 a 5 dias úteis, na sua pasta digital, com o link enviado por e-mail.</span></li>
     </ol>
   </div>
@@ -169,11 +165,10 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
   }
   bow.addEventListener('click',abrir);
   if(location.hash==='#abrir')abrir();
-  document.getElementById('pagar').addEventListener('click',function(){document.getElementById('depois').style.background='#D3EDEE';ev('begin_checkout',{value:77,currency:'BRL',items:[{item_name:'Monograma Natal 77'}]})});
-  document.getElementById('briefing').addEventListener('click',function(){ev('natal_briefing')});
   document.getElementById('zap').addEventListener('click',function(){ev('natal_whatsapp')});
 })();
 </script>
 <noscript><style>.reveal[hidden]{display:block!important}.stage,.hint{display:none}</style></noscript>
+<script src="/assets/compra-direta.js?v=3" defer></script>
 </body>
 </html>

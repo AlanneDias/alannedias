@@ -1,0 +1,109 @@
+/* Compra direta do monograma.
+   Antes de ir para o Mercado Pago, a cliente informa o que vai no monograma, o nome e o e-mail.
+   Os dados entram no formulário do briefing, então a linha aparece na Conferência de pagamentos.
+
+   1) Formulário na página:
+      <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem"
+           data-base="97|2tE2pg9" data-video="147|2Y3dhhw"></div>   (data-video é opcional)
+   2) Botão que abre o mesmo formulário numa janela (página de orçamento):
+      <a data-compra="tatuagem" data-produto="..." data-valor="97" href="https://www.mercadopago.com.br/link/...">Pagar</a> */
+(function () {
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScOuXeyXS5u62zom5FykQW4k0alA58auBgvIWlh5J8EY8sQFA/formResponse';
+  var MP = 'https://www.mercadopago.com.br/link/';
+  var E = { texto: 'entry.1982881833', uso: 'entry.43402800', nome: 'entry.1154114086', cidade: 'entry.201494431',
+            email: 'entry.1082326739', zap: 'entry.819600908', obs: 'entry.2114357985', origem: 'entry.110161015' };
+  var USO = { tatuagem: 'Tatuagem', casamento: 'Casamento' };
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.cf{display:grid;gap:12px;max-width:520px}' +
+    '.cf .cf-price{font:400 34px/1.1 "Josefin Sans",Jost,sans-serif;margin:0 0 4px}' +
+    '.cf .cf-note{margin:0;color:#303030;font-size:15px}' +
+    '.cf input[type=text],.cf input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #B2B2B2;border-radius:6px;background:#fff;font:400 16px Jost,Arial,sans-serif;color:#000}' +
+    '.cf input:focus{outline:2px solid #85CED1;outline-offset:1px;border-color:#85CED1}' +
+    '.cf .cf-check{display:flex;text-align:left;gap:10px;align-items:center;font-size:15px;cursor:pointer;min-height:40px}' +
+    '.cf .cf-check input{width:20px;height:20px;accent-color:#171717;margin:0}' +
+    '.cf .cf-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:6px;background:#171717;color:#fff;font:500 13px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
+    '.cf .cf-btn:hover{background:#000}.cf .cf-btn[disabled]{opacity:.6;cursor:wait}' +
+    '.cf .cf-btn:focus-visible{outline:3px solid #85CED1;outline-offset:2px}' +
+    '.cf .cf-err{color:#b42318;font-size:14px;margin:0;min-height:1.2em}' +
+    '.cf .cf-small{font-size:13px;color:#555;margin:0}' +
+    '.cd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999}' +
+    '@media(min-width:640px){.cd-bg{align-items:center;padding:24px}}' +
+    '.cd{background:#FAFAFA;color:#000;width:100%;max-width:460px;max-height:100dvh;overflow:auto;border-radius:14px 14px 0 0;padding:22px 20px 26px;font:300 16px/1.55 Jost,Arial,sans-serif}' +
+    '@media(min-width:640px){.cd{border-radius:14px}}' +
+    '.cd h2{font:300 22px/1.2 "Josefin Sans",Jost,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0 0 14px}' +
+    '.cd .cd-x{float:right;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#303030;padding:0 0 0 12px}';
+  document.head.appendChild(css);
+
+  function g(n, p) { if (typeof gtag === 'function') gtag('event', n, p || {}); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  function salvo() { try { return JSON.parse(localStorage.getItem('cd_dados') || '{}'); } catch (e) { return {}; } }
+  function op(s) { if (!s) return null; var p = s.split('|'); return { valor: +p[0], link: MP + p[1] }; }
+
+  /* monta o formulário dentro de "el" e chama "fim" ao enviar */
+  function montar(el, cfg) {
+    var s = salvo();
+    el.classList.add('cf');
+    el.innerHTML =
+      (cfg.mostrarPreco ? '<p class="cf-price" aria-live="polite" style="font-size:34px!important;line-height:1.1!important;margin:0 0 4px!important"></p>' : '') +
+      '<input type="text" name="texto" aria-label="O que vai no monograma" placeholder="' + (cfg.uso === 'casamento' ? 'Iniciais do casal. Ex.: A &amp; G' : 'Nome, iniciais ou data. Ex.: Helena') + '" autocomplete="off" required>' +
+      (cfg.video ? '<label class="cf-check"><input type="checkbox" name="video"><span>Adicionar o vídeo do monograma sendo desenhado (+&nbsp;' + brl(cfg.video.valor - cfg.base.valor).replace(' ', '&nbsp;') + ')</span></label>' : '') +
+      '<input type="text" name="nome" aria-label="Seu nome" placeholder="Seu nome" autocomplete="name" required value="' + esc(s.nome || '') + '">' +
+      '<input type="email" name="email" aria-label="E-mail para receber os arquivos" placeholder="E-mail para receber os arquivos" autocomplete="email" required value="' + esc(s.email || '') + '">' +
+      '<p class="cf-err" role="alert"></p>' +
+      '<button class="cf-btn" type="button"></button>' +
+      '<p class="cf-small">Pix ou cartão. No parcelado, o acréscimo do cartão fica com quem compra. Depois da confirmação do pagamento, você recebe a previsão e o link da pasta no seu e-mail.</p>';
+    var btn = el.querySelector('.cf-btn'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
+    function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
+    function pintar() { var a = atual(); btn.textContent = 'Pagar\u00a0' + brl(a.valor).replace(' ', '\u00a0'); if (price) price.textContent = brl(a.valor); }
+    if (vid) vid.addEventListener('change', pintar);
+    pintar();
+    btn.addEventListener('click', function () {
+      var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim() };
+      if (!d.texto) { err.textContent = 'Escreva o que vai no monograma.'; el.querySelector('[name=texto]').focus(); return; }
+      if (!d.nome) { err.textContent = 'Escreva seu nome.'; el.querySelector('[name=nome]').focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Confira o e-mail.'; el.querySelector('[name=email]').focus(); return; }
+      err.textContent = '';
+      var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
+      btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
+      try { localStorage.setItem('cd_dados', JSON.stringify({ nome: d.nome, email: d.email })); } catch (x) {}
+      var body = new URLSearchParams();
+      body.append(E.texto, d.texto);
+      body.append(E.uso, USO[cfg.uso] || 'Tatuagem');
+      body.append(E.nome, d.nome);
+      body.append(E.cidade, 'Não informada (compra pelo site)');
+      body.append(E.email, d.email);
+      body.append(E.zap, 'Não informado (compra pelo site)');
+      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + brl(a.valor) + '). Pagamento pelo link do Mercado Pago.');
+      body.append(E.origem, 'Google / site');
+      g('begin_checkout', { value: a.valor, currency: 'BRL', items: [{ item_name: produto }] });
+      var foi = false;
+      function ir() { if (foi) return; foi = true; location.href = a.link; }
+      fetch(FORM, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).then(ir, ir);
+      setTimeout(ir, 2500);
+    });
+  }
+
+  document.querySelectorAll('[data-compra-form]').forEach(function (el) {
+    montar(el, { uso: el.getAttribute('data-uso') || 'tatuagem', produto: el.getAttribute('data-produto') || 'Monograma',
+                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), mostrarPreco: el.hasAttribute('data-preco') });
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-compra]');
+    if (!a || !a.href || a.hidden) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var bg = document.createElement('div'); bg.className = 'cd-bg';
+    bg.innerHTML = '<div class="cd" role="dialog" aria-modal="true" aria-label="Dados do monograma"><button class="cd-x" type="button" aria-label="Fechar">×</button><h2>' + esc(a.getAttribute('data-produto') || 'Monograma') + '</h2><div></div></div>';
+    document.body.appendChild(bg);
+    function fechar() { bg.remove(); a.focus(); }
+    bg.addEventListener('click', function (ev) { if (ev.target === bg) fechar(); });
+    bg.querySelector('.cd-x').addEventListener('click', fechar);
+    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Escape') { fechar(); document.removeEventListener('keydown', k); } });
+    var v = +(a.getAttribute('data-valor') || 0);
+    montar(bg.querySelector('.cd > div'), { uso: a.getAttribute('data-compra'), produto: a.getAttribute('data-produto') || 'Monograma', base: { valor: v, link: a.href }, video: null });
+    bg.querySelector('[name=texto]').focus();
+  }, true);
+})();
