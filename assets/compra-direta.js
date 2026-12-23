@@ -5,6 +5,7 @@
    1) Formulário na página:
       <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem"
            data-base="97|2tE2pg9" data-video="147|2Y3dhhw"></div>   (data-video é opcional)
+      data-aceite="frase" (opcional) mostra uma caixa que a cliente precisa marcar antes de pagar
    2) Botão que abre o mesmo formulário numa janela (página de orçamento):
       <a data-compra="tatuagem" data-produto="..." data-valor="97" href="https://www.mercadopago.com.br/link/...">Pagar</a> */
 (function () {
@@ -56,6 +57,7 @@
       '<label class="cf-f"><span>Seu nome (para o pedido)</span><input type="text" name="nome" autocomplete="name" required value="' + esc(s.nome || '') + '"></label>' +
       '<label class="cf-f"><span>Seu WhatsApp (com DDD)</span><input type="tel" name="zap" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required value="' + esc(s.zap || '') + '"></label>' +
       '<label class="cf-f"><span>Seu e-mail (para receber a arte)</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
+      (cfg.aceite ? '<label class="cf-check"><input type="checkbox" name="aceite" required style="flex:none"><span>' + esc(cfg.aceite) + '</span></label>' : '') +
       '<p class="cf-err" role="alert"></p>' +
       '<button class="cf-btn" type="button"></button>' +
       '<p class="cf-small">Você vai para o Mercado Pago. Pix ou cartão; no parcelado, o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
@@ -72,6 +74,7 @@
       if (!d.nome) { falha('nome', 'Escreva seu nome.'); return; }
       var dig = d.zap.replace(/\D/g, ''); if (dig.length < 10 || dig.length > 13) { falha('zap', 'Confira o WhatsApp: escreva o DDD e o número, como (11) 91234-5678.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Esse e-mail está incompleto. Confira o @ e o final, como .com.'); return; }
+      if (cfg.aceite && !el.querySelector('[name=aceite]').checked) { falha('aceite', 'Marque a caixa acima para continuar.'); return; }
       err.textContent = '';
       var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
       btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
@@ -96,7 +99,7 @@
 
   document.querySelectorAll('[data-compra-form]').forEach(function (el) {
     montar(el, { uso: el.getAttribute('data-uso') || 'tatuagem', produto: el.getAttribute('data-produto') || 'Monograma',
-                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), mostrarPreco: el.hasAttribute('data-preco') });
+                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
   });
 
   document.addEventListener('click', function (e) {
