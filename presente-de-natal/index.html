@@ -10,7 +10,7 @@
 <meta property="og:title" content="Presente de Natal para você | Alanne Dias">
 <meta property="og:description" content="Toque no laço e abra o seu presente.">
 <meta property="og:url" content="https://alannedias.com/presente-de-natal/">
-<meta property="og:image" content="https://alannedias.com/img/presente-natal-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alannedias.com/img/presente-natal-og.jpg">
+<meta property="og:image" content="https://alannedias.com/img/presente-natal-og2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alannedias.com/img/presente-natal-og2.jpg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXZVHZR5FZ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DXZVHZR5FZ')</script>
 <style>
@@ -32,24 +32,20 @@ h1,h2{font-family:"Josefin Sans",sans-serif;font-weight:300;text-transform:upper
 .gift{display:grid;justify-items:center;text-align:center;padding:clamp(2rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
 .gift h1{font-size:clamp(2.1rem,7vw,4.25rem)}
 .gift .hint{margin:.9rem 0 0;color:var(--sub);font-size:1rem;min-height:1.6em}
-.stage{position:relative;width:min(300px,72vw);aspect-ratio:1/1.05;margin-top:clamp(1.75rem,5vw,2.75rem)}
-.box{position:absolute;inset:auto 0 0 0;height:66%;background:var(--box);border-radius:6px}
-.lid{position:absolute;left:-5%;right:-5%;top:22%;height:16%;background:#232323;border-radius:6px;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .8s}
-.rib-v{position:absolute;left:50%;width:15%;transform:translateX(-50%);top:22%;bottom:0;background:var(--ribbon);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .5s}
-.rib-h{position:absolute;left:0;right:0;top:56%;height:12%;background:var(--ribbon);transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .5s}
-.bow{position:absolute;left:50%;top:22%;width:62%;transform:translate(-50%,-62%);border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .6s}
-.bow svg{display:block;width:100%;height:auto;overflow:visible}
-.bow:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
-.bow:hover .loops{transform:scale(1.04)}
-.loops{transform-origin:100px 70px;transition:transform .25s}
-@media(prefers-reduced-motion:no-preference){.gift:not(.open) .bow{animation:nudge 3.2s ease-in-out 1.2s infinite}}
-@keyframes nudge{0%,86%,100%{transform:translate(-50%,-62%) rotate(0)}90%{transform:translate(-50%,-62%) rotate(-5deg)}94%{transform:translate(-50%,-62%) rotate(4deg)}}
-.gift.open .bow{transform:translate(-50%,-150%) scale(.85);opacity:0;pointer-events:none}
-.gift.open .rib-v{transform:translateX(-50%) scaleY(0);transform-origin:bottom;opacity:0}
-.gift.open .rib-h{transform:scaleX(0);opacity:0}
-.gift.open .lid{transform:translateY(-70%) rotate(-9deg);opacity:0}
-.gift.open .stage{height:0;margin:0;overflow:hidden;transition:height .5s .55s,margin .5s .55s}
-
+.stage{position:relative;width:min(300px,74vw);margin-top:clamp(1.25rem,4vw,2.25rem)}
+.giftbtn{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:12px}
+.giftbtn:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.gift-svg{display:block;width:100%;height:auto;overflow:visible}
+.g-bow,.g-lid,.g-rib-v1{transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .6s;transform-box:view-box}
+.g-bow{transform-origin:150px 119px}
+.giftbtn:hover .g-bow{transform:scale(1.04)}
+@media(prefers-reduced-motion:no-preference){.gift:not(.open) .g-bow{animation:nudge 3.4s ease-in-out 1.2s infinite}}
+@keyframes nudge{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}
+.gift.open .g-bow{transform:translateY(-60px) scale(.8);opacity:0}
+.gift.open .g-lid{transform:translateY(-46px) rotate(-7deg);transform-origin:150px 139px;opacity:0}
+.gift.open .g-rib-v1{opacity:0}
+.gift.open .stage{max-height:0;margin:0;overflow:hidden;transition:max-height .5s .55s,margin .5s .55s}
+.gift:not(.open) .stage{max-height:420px}
 .reveal{width:min(34rem,100%);margin-top:.5rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(1.5rem,5vw,2.25rem);text-align:left}
 .reveal[hidden]{display:none}
 .gift.open .reveal{animation:up .6s .55s both}
@@ -92,22 +88,26 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
   <h1>Presente de Natal<br>para você</h1>
   <p class="hint" id="hint">Toque no laço para abrir.</p>
   <div class="stage" id="stage">
-    <div class="box" aria-hidden="true"></div>
-    <div class="rib-v" aria-hidden="true"></div>
-    <div class="rib-h" aria-hidden="true"></div>
-    <div class="lid" aria-hidden="true"></div>
-    <button class="bow" id="bow" type="button" aria-controls="oferta" aria-expanded="false" aria-label="Abrir o presente">
-      <svg viewBox="0 0 200 140" aria-hidden="true">
-        <path d="M92 78 C80 100 68 118 52 136 L70 132 L78 138 C88 118 96 100 100 80Z" fill="#5FAFB3"/>
-        <path d="M108 78 C120 100 132 118 148 136 L130 132 L122 138 C112 118 104 100 100 80Z" fill="#5FAFB3"/>
-        <g class="loops">
-          <path d="M98 70 C70 20 18 18 14 48 C10 78 58 86 98 74Z" fill="#85CED1"/>
-          <path d="M102 70 C130 20 182 18 186 48 C190 78 142 86 102 74Z" fill="#85CED1"/>
-          <path d="M96 70 C76 44 44 36 34 50" fill="none" stroke="#5FAFB3" stroke-width="3" stroke-linecap="round"/>
-          <path d="M104 70 C124 44 156 36 166 50" fill="none" stroke="#5FAFB3" stroke-width="3" stroke-linecap="round"/>
-          <rect x="86" y="58" width="28" height="26" rx="8" fill="#5FAFB3"/>
+    <button class="giftbtn" id="bow" type="button" aria-controls="oferta" aria-expanded="false" aria-label="Abrir o presente">
+      <svg class="gift-svg" viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="g-body">
+          <path d="M58 156 H242 V284 H58 Z" fill="#F7F7F5" stroke="#171717" stroke-width="1.3"/>
+          <g class="g-rib-v1"><path d="M141 156 V284 M159 156 V284" stroke="#171717" stroke-width="1.1"/><path d="M141 156 H159 V284 H141Z" fill="#85CED1" opacity=".55"/></g>
+        </g>
+        <g class="g-lid">
+          <path d="M48 122 H252 V156 H48 Z" fill="#F7F7F5" stroke="#171717" stroke-width="1.3"/>
+          <path d="M141 122 H159 V156 H141Z" fill="#85CED1" opacity=".55"/><path d="M141 122 V156 M159 122 V156" stroke="#171717" stroke-width="1.1"/>
+        </g>
+        <g class="g-bow">
+          <path d="M146 124 C140 146 128 166 112 182 L126 188 C138 170 147 148 152 124Z" fill="#85CED1" fill-opacity=".55" stroke="#171717" stroke-width="1.1"/>
+          <path d="M154 124 C160 146 172 166 188 182 L174 188 C162 170 153 148 148 124Z" fill="#85CED1" fill-opacity=".55" stroke="#171717" stroke-width="1.1"/>
+          <path d="M150 118 C132 90 98 70 82 82 C66 94 84 122 150 120" fill="#85CED1" fill-opacity=".55" stroke="#171717" stroke-width="1.2"/>
+          <path d="M150 118 C168 90 202 70 218 82 C234 94 216 122 150 120" fill="#85CED1" fill-opacity=".55" stroke="#171717" stroke-width="1.2"/>
+          <path d="M146 116 C128 98 106 90 94 96 M154 116 C172 98 194 90 206 96" stroke="#171717" stroke-width=".9" opacity=".6"/>
+          <ellipse cx="150" cy="119" rx="9" ry="8" fill="#F7F7F5" stroke="#171717" stroke-width="1.2"/>
         </g>
       </svg>
+      
     </button>
   </div>
 
