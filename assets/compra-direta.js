@@ -14,6 +14,7 @@
             email: 'entry.1082326739', zap: 'entry.819600908', obs: 'entry.2114357985', origem: 'entry.110161015' };
   var USO = { tatuagem: 'Tatuagem', casamento: 'Casamento' };
 
+  try { var _q = new URLSearchParams(location.search).get('utm_source'); if (_q) sessionStorage.setItem('cd_ori', _q); } catch (x) {}
   var css = document.createElement('style');
   css.textContent =
     '.cf{display:grid;gap:12px;max-width:520px}' +
@@ -82,7 +83,8 @@
       body.append(E.cidade, 'Não informada (compra pelo site)');
       body.append(E.email, d.email);
       body.append(E.zap, d.zap);
-      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + brl(a.valor) + '). Pagamento pelo link do Mercado Pago.');
+      var ori = ''; try { var q = new URLSearchParams(location.search); ori = q.get('utm_source') || sessionStorage.getItem('cd_ori') || ''; if (q.get('utm_source')) sessionStorage.setItem('cd_ori', ori); } catch (x) {}
+      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + brl(a.valor) + '). Pagamento pelo link do Mercado Pago.' + (ori ? ' Veio de: ' + ori + '.' : ''));
       body.append(E.origem, 'Google / site');
       g('begin_checkout', { value: a.valor, currency: 'BRL', items: [{ item_name: produto }] });
       var foi = false;
