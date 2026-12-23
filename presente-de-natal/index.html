@@ -32,20 +32,25 @@ h1,h2{font-family:"Josefin Sans",sans-serif;font-weight:300;text-transform:upper
 .gift{display:grid;justify-items:center;text-align:center;padding:clamp(2rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4rem)}
 .gift h1{font-size:clamp(2.1rem,7vw,4.25rem)}
 .gift .hint{margin:.9rem 0 0;color:var(--sub);font-size:1rem;min-height:1.6em}
-.stage{position:relative;width:min(300px,74vw);margin-top:clamp(1.25rem,4vw,2.25rem)}
-.giftbtn{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:12px}
+.stage{--w:min(440px,86vw);position:relative;width:100vw;margin:calc(var(--w)*.06) calc(50% - 50vw) clamp(1rem,3vw,1.75rem);display:grid;justify-items:center;max-height:calc(var(--w)*.78)}
+.band{position:absolute;left:0;right:0;top:calc(var(--w)*.135);height:calc(var(--w)*.08);display:flex;pointer-events:none}
+.band i{flex:1;background:linear-gradient(180deg,#6E0C10 0,#A9191F 22%,#C7282E 48%,#A3171C 74%,#650A0E 100%);box-shadow:0 6px 14px rgba(80,0,0,.16);transition:transform .9s cubic-bezier(.6,0,.3,1) .15s}
+.giftbtn{position:relative;display:block;width:var(--w);border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
 .giftbtn:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
 .gift-svg{display:block;width:100%;height:auto;overflow:visible}
-.g-bow,.g-lid,.g-rib-v1{transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .6s;transform-box:view-box}
-.g-bow{transform-origin:156px 124px}
-.giftbtn:hover .g-bow{transform:scale(1.04)}
-@media(prefers-reduced-motion:no-preference){.gift:not(.open) .g-bow{animation:nudge 3.4s ease-in-out 1.2s infinite}}
-@keyframes nudge{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}94%{transform:rotate(3deg)}}
-.gift.open .g-bow{transform:translateY(-60px) scale(.8);opacity:0}
-.gift.open .g-lid{transform:translateY(-46px) rotate(-7deg);transform-origin:156px 150px;opacity:0}
-.gift.open .g-rib-v1{opacity:0}
-.gift.open .stage{max-height:0;margin:0;overflow:hidden;transition:max-height .5s .55s,margin .5s .55s}
-.gift:not(.open) .stage{max-height:420px}
+.b-all,.b-loop,.b-tail,.b-knot{transform-box:view-box;transform-origin:200px 70px;transition:transform .75s cubic-bezier(.4,0,.2,1),opacity .55s}
+@media(prefers-reduced-motion:no-preference){.gift:not(.open) .b-all{animation:nudge 3.6s ease-in-out 1.4s infinite}}
+@keyframes nudge{0%,84%,100%{transform:rotate(0)}89%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+.giftbtn:hover .b-knot{transform:scale(1.08)}
+.gift.open .b-loop.l{transform:translate(-46px,-18px) rotate(-30deg) scale(.55);opacity:0}
+.gift.open .b-loop.r{transform:translate(46px,-18px) rotate(30deg) scale(.55);opacity:0}
+.gift.open .b-tail.l{transform:translate(-20px,90px) rotate(10deg);opacity:0}
+.gift.open .b-tail.r{transform:translate(20px,90px) rotate(-10deg);opacity:0}
+.gift.open .b-knot{transform:scale(.3);opacity:0}
+.gift.open .band i:first-child{transform:translateX(-102%)}
+.gift.open .band i:last-child{transform:translateX(102%)}
+.gift.open .stage{max-height:0;margin-bottom:0;overflow:hidden;transition:max-height .5s .8s,margin .5s .8s}
+.gift h1{margin-top:0}
 .reveal{width:min(34rem,100%);margin-top:.5rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(1.5rem,5vw,2.25rem);text-align:left}
 .reveal[hidden]{display:none}
 .gift.open .reveal{animation:up .6s .55s both}
@@ -76,9 +81,6 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .vitrine .vit-video{grid-row:span 2;aspect-ratio:auto;background:#111}
 .vitrine video{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.vitrine{grid-template-columns:1fr 1fr}.vitrine .vit-video{grid-column:1/-1;grid-row:auto;aspect-ratio:auto;height:min(72vh,560px)}}
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;background:#fff;color:#171717;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.14);text-decoration:none;font-size:15px;font-family:Jost,sans-serif}
-.wa-float:focus-visible{outline:3px solid #85CED1;outline-offset:3px}
-@media(max-width:520px){.wa-float span{display:none}.wa-float{padding:12px}}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
@@ -93,60 +95,44 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
 <header><div class="wrap"><a class="brand" href="/" aria-label="Studio Alanne Dias, início">Studio Alanne Dias</a></div></header>
 <main>
 <section class="gift wrap" id="presente">
-  <h1>Presente de Natal<br>para você</h1>
-  <p class="hint" id="hint">Toque no laço para abrir.</p>
   <div class="stage" id="stage">
-    <button class="giftbtn" id="bow" type="button" aria-controls="oferta" aria-expanded="false" aria-label="Abrir o presente">
-      <svg class="gift-svg" viewBox="0 0 300 300" aria-hidden="true">
+    <div class="band" aria-hidden="true"><i></i><i></i></div>
+    <button class="giftbtn" id="bow" type="button" aria-controls="oferta" aria-expanded="false" aria-label="Desfazer o laço e abrir o presente">
+      <svg class="gift-svg" viewBox="0 0 400 320" aria-hidden="true">
         <defs>
-          <linearGradient id="gFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECECE8"/></linearGradient>
-          <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCDCD7"/><stop offset="1" stop-color="#C9C9C3"/></linearGradient>
-          <linearGradient id="gTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F6F6F3"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
-          <linearGradient id="rFront" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5DB3B7"/><stop offset=".45" stop-color="#9FDCDE"/><stop offset="1" stop-color="#4D9FA3"/></linearGradient>
-          <linearGradient id="rSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3F8E92"/><stop offset=".5" stop-color="#6AB9BC"/><stop offset="1" stop-color="#3A8488"/></linearGradient>
-          <linearGradient id="rTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9E2E3"/><stop offset="1" stop-color="#6CBEC1"/></linearGradient>
-          <linearGradient id="loop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2E6E7"/><stop offset=".55" stop-color="#7CC9CC"/><stop offset="1" stop-color="#4A9DA1"/></linearGradient>
-          <linearGradient id="lidShadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-          <radialGradient id="ground"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="vLoop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9292F"/><stop offset=".55" stop-color="#A3181D"/><stop offset="1" stop-color="#6C0C10"/></linearGradient>
+          <linearGradient id="vTailL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A0F13"/><stop offset=".5" stop-color="#B71F25"/><stop offset="1" stop-color="#851115"/></linearGradient>
+          <linearGradient id="vTailR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#6E0C10"/><stop offset=".45" stop-color="#AD1B21"/><stop offset="1" stop-color="#7E1014"/></linearGradient>
+          <radialGradient id="vKnot" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#D0343A"/><stop offset=".6" stop-color="#A3181D"/><stop offset="1" stop-color="#6A0B0F"/></radialGradient>
+          <filter id="velvet" x="-10%" y="-10%" width="120%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0" result="g"/>
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="t"/>
+            <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+            <feDropShadow in="m" dx="0" dy="7" stdDeviation="6" flood-color="#4A0004" flood-opacity=".22"/>
+          </filter>
         </defs>
-        <ellipse cx="160" cy="282" rx="118" ry="16" fill="url(#ground)"/>
-        <g class="g-body">
-          <path d="M62 172 L110 150 H246 L198 172Z" fill="#9C9C96"/><path d="M66 170 L110 152 H240 L198 170Z" fill="#7E7E78"/>
-          <path d="M62 172 H198 V278 H62Z" fill="url(#gFront)"/>
-          <path d="M198 172 L246 150 V256 L198 278Z" fill="url(#gSide)"/>
-          <g class="g-rib-v1">
-            <path d="M120 172 H140 V278 H120Z" fill="url(#rFront)"/>
-            <path d="M213 165.2 L231 156.8 V262.8 L213 271.2Z" fill="url(#rSide)"/>
+        <g class="b-all" filter="url(#velvet)">
+          <path class="b-tail l" d="M190 80 C178 130 150 200 112 276 L134 278 L146 300 C178 230 198 160 208 84Z" fill="url(#vTailL)"/>
+          <path class="b-tail r" d="M210 80 C222 136 248 204 290 268 L270 276 L262 298 C230 232 206 166 194 84Z" fill="url(#vTailR)"/>
+          <g class="b-loop l">
+            <path d="M194 66 C166 40 120 4 82 -6 C60 -11 48 6 54 26 C62 56 104 84 140 88 C166 90 186 82 194 76Z" fill="url(#vLoop)"/>
+            <path d="M194 70 C170 58 130 40 96 34 C120 58 162 78 192 80Z" fill="#4E070A" opacity=".55"/>
+            <path d="M66 2 C86 -2 118 12 146 32" fill="none" stroke="#E0545A" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
           </g>
-          <path d="M62 172 H198 V184 H62Z" fill="url(#lidShadow)"/>
-          <path d="M198 172 L246 150 V162 L198 184Z" fill="url(#lidShadow)"/>
+          <g class="b-loop r">
+            <path d="M206 66 C234 40 280 4 318 -6 C340 -11 352 6 346 26 C338 56 296 84 260 88 C234 90 214 82 206 76Z" fill="url(#vLoop)"/>
+            <path d="M206 70 C230 58 270 40 304 34 C280 58 238 78 208 80Z" fill="#4E070A" opacity=".55"/>
+            <path d="M334 2 C314 -2 282 12 254 32" fill="none" stroke="#E0545A" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <path class="b-knot" d="M184 54 C187 47 213 47 216 54 L220 84 C217 93 183 93 180 84Z" fill="url(#vKnot)"/>
         </g>
-        <g class="g-lid">
-          <path d="M54 140 H206 V172 H54Z" fill="url(#gFront)"/>
-          <path d="M206 140 L258 116 V148 L206 172Z" fill="url(#gSide)"/>
-          <path d="M54 140 L106 116 H258 L206 140Z" fill="url(#gTop)"/>
-          <path d="M120 140 H140 V172 H120Z" fill="url(#rFront)"/>
-          <path d="M223 132.2 L241 123.8 V155.8 L223 164.2Z" fill="url(#rSide)"/>
-          <path d="M120 140 H140 L192 116 H172Z" fill="url(#rTop)"/>
-          <path d="M71 132.2 H223 L241 123.8 H89Z" fill="url(#rTop)"/>
-          <path d="M54 172 H206 L258 148" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
-        </g>
-        <g class="g-bow"><g transform="translate(156 124) scale(1.38) translate(-156 -124)">
-          <path d="M152 126 C140 134 124 146 112 160 L120 158 L118 167 C132 152 146 140 156 130Z" fill="url(#rSide)"/>
-          <path d="M160 126 C172 136 186 146 200 156 L192 156 L196 164 C180 152 166 142 156 130Z" fill="url(#rFront)"/>
-          <path d="M154 122 C138 96 104 84 92 98 C82 110 104 128 154 126Z" fill="url(#loop)"/>
-          <path d="M154 123 C134 104 112 98 102 104 C116 104 136 112 152 125Z" fill="#3F8E92" opacity=".45"/>
-          <path d="M158 122 C176 94 212 84 222 98 C232 112 208 130 158 126Z" fill="url(#loop)"/>
-          <path d="M158 123 C180 104 204 98 212 105 C198 105 176 112 160 125Z" fill="#3F8E92" opacity=".45"/>
-          <path d="M98 99 C108 92 126 94 140 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-          <path d="M216 99 C206 92 188 94 174 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="156" cy="124" rx="11" ry="9" fill="url(#rFront)"/>
-          <ellipse cx="153" cy="121" rx="4.5" ry="3" fill="#fff" opacity=".45"/>
-        </g></g>
       </svg>
-      
     </button>
   </div>
+  <h1>Presente de Natal<br>para você</h1>
+  <p class="hint" id="hint">Toque no laço para abrir.</p>
+
 
   <div class="reveal" id="oferta" hidden>
     <p class="tag">Seu presente</p>
@@ -207,7 +193,6 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
 })();
 </script>
 <noscript><style>.reveal[hidden]{display:block!important}.stage,.hint{display:none}</style></noscript>
-<script src="/assets/compra-direta.js?v=6" defer></script>
-<a class="wa-float" href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vi%20o%20presente%20de%20Natal%20do%20monograma%20para%20tatuagem%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#25D366" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.2 29l6.6-1.7c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/><path fill="#fff" d="M22.6 19.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.2-1.3 3s1.3 3.5 1.5 3.7c.2.2 2.6 3.9 6.2 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.4-.3-.8-.5z"/></svg><span>Dúvidas? WhatsApp</span></a>
+<script src="/assets/compra-direta.js?v=7" defer></script>
 </body>
 </html>

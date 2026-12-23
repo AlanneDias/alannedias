@@ -19,7 +19,7 @@
     '.cf{display:grid;gap:12px;max-width:520px}' +
     '.cf .cf-price{font:400 34px/1.1 "Josefin Sans",Jost,sans-serif;margin:0 0 4px}' +
     '.cf .cf-note{margin:0;color:#303030;font-size:15px}' +
-    '.cf input[type=text],.cf input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #B2B2B2;border-radius:10px;background:#fff;font:400 16px Jost,Arial,sans-serif;color:#000}' +
+    '.cf input[type=text],.cf input[type=email],.cf input[type=tel]{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #B2B2B2;border-radius:10px;background:#fff;font:400 16px Jost,Arial,sans-serif;color:#000}' +
     '.cf input:focus{outline:2px solid #85CED1;outline-offset:1px;border-color:#85CED1}' +
     '.cf .cf-check{display:flex;text-align:left;gap:10px;align-items:center;font-size:15px;cursor:pointer;min-height:40px}' +
     '.cf .cf-check input{width:20px;height:20px;accent-color:#171717;margin:0}' +
@@ -53,6 +53,7 @@
       '<label class="cf-f"><span>O que vai no monograma</span><input type="text" name="texto" placeholder="' + (cfg.uso === 'casamento' ? 'Ex.: A &amp; G' : 'Ex.: Helena, H.M. ou 12.03') + '" autocomplete="off" required></label>' +
       (cfg.video ? '<label class="cf-check"><input type="checkbox" name="video"><span>Adicionar o vídeo do monograma sendo desenhado (+&nbsp;' + brl(cfg.video.valor - cfg.base.valor).replace(' ', '&nbsp;') + ')</span></label>' : '') +
       '<label class="cf-f"><span>Seu nome (para o pedido)</span><input type="text" name="nome" autocomplete="name" required value="' + esc(s.nome || '') + '"></label>' +
+      '<label class="cf-f"><span>Seu WhatsApp (com DDD)</span><input type="tel" name="zap" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required value="' + esc(s.zap || '') + '"></label>' +
       '<label class="cf-f"><span>Seu e-mail (para receber a arte)</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
       '<p class="cf-err" role="alert"></p>' +
       '<button class="cf-btn" type="button"></button>' +
@@ -64,22 +65,23 @@
     el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();
     btn.addEventListener('click', function () {
-      var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim() };
+      var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim(), zap: el.querySelector('[name=zap]').value.trim() };
       function falha(n, m) { var i = el.querySelector('[name=' + n + ']'); err.textContent = m; i.classList.add('cf-bad'); i.setAttribute('aria-invalid', 'true'); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); }
       if (!d.texto) { falha('texto', 'Escreva o que vai no monograma.'); return; }
       if (!d.nome) { falha('nome', 'Escreva seu nome.'); return; }
+      var dig = d.zap.replace(/\D/g, ''); if (dig.length < 10 || dig.length > 13) { falha('zap', 'Confira o WhatsApp: escreva o DDD e o número, como (11) 91234-5678.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Esse e-mail está incompleto. Confira o @ e o final, como .com.'); return; }
       err.textContent = '';
       var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
       btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
-      try { localStorage.setItem('cd_dados', JSON.stringify({ nome: d.nome, email: d.email })); } catch (x) {}
+      try { localStorage.setItem('cd_dados', JSON.stringify({ nome: d.nome, email: d.email, zap: d.zap })); } catch (x) {}
       var body = new URLSearchParams();
       body.append(E.texto, d.texto);
       body.append(E.uso, USO[cfg.uso] || 'Tatuagem');
       body.append(E.nome, d.nome);
       body.append(E.cidade, 'Não informada (compra pelo site)');
       body.append(E.email, d.email);
-      body.append(E.zap, 'Não informado (compra pelo site)');
+      body.append(E.zap, d.zap);
       body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + brl(a.valor) + '). Pagamento pelo link do Mercado Pago.');
       body.append(E.origem, 'Google / site');
       g('begin_checkout', { value: a.valor, currency: 'BRL', items: [{ item_name: produto }] });
