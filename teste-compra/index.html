@@ -90,7 +90,9 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .slider.cards{grid-auto-columns:calc((100% - 36px)/4)}.slider.cards img{object-fit:contain}
 .slider.pele{grid-auto-columns:calc((100% - 24px)/3)}.slider .vit-video{background:#111}
 @media(max-width:760px){.slider.cards{grid-auto-columns:46%}.slider.pele{grid-auto-columns:80%}}
-.apl{margin:0 auto 2.25rem;width:min(100%,380px);aspect-ratio:9/16;max-height:80vh;border-radius:12px;overflow:hidden;background:#111}.apl video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.usos{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-bottom:2.5rem}.usos-txt h3{font:300 clamp(1.4rem,3.5vw,1.9rem)/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .75rem}.usos-txt p{margin:0 0 1rem;color:var(--sub)}.usos-txt ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.usos-txt li{padding:.7rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.usos{grid-template-columns:1fr}.usos .apl{margin:0 auto}}
+.apl{margin:0;width:min(100%,340px);aspect-ratio:9/16;max-height:80vh;border-radius:12px;overflow:hidden;background:#111}.apl video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
@@ -164,7 +166,21 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
 <section class="more">
   <div class="wrap">
     <h2>Símbolos criados pelo Studio</h2>
-    <figure class="apl"><video src="/img/natal-simbolo-aplicado.mp4" poster="/img/natal-simbolo-aplicado.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Símbolo do Studio tatuado e aplicado em boné, toalha, caneca, convite, camiseta, passaporte, caderno e mala"></video></figure>
+    <div class="usos">
+      <figure class="apl"><video src="/img/natal-simbolo-aplicado.mp4" poster="/img/natal-simbolo-aplicado.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Símbolo do Studio tatuado e aplicado em boné, toalha, caneca, convite, camiseta, porta-passaporte, caderno e mala"></video></figure>
+      <div class="usos-txt">
+        <h3>Onde usar o seu símbolo</h3>
+        <p>Você recebe o arquivo em PNG, JPG e PDF. O mesmo símbolo que vai para a pele pode ir para:</p>
+        <ul>
+          <li>Tatuagem fina, no pulso, no braço, na nuca ou nas costas</li>
+          <li>Camiseta, boné e roupão bordados</li>
+          <li>Toalha, caneca e quadro para a casa</li>
+          <li>Caderno, papel de carta e envelope com lacre</li>
+          <li>Porta-passaporte, necessaire e tag de mala</li>
+          <li>Convite e alianças, para quem vai casar</li>
+        </ul>
+      </div>
+    </div>
     <div class="sl-head"><p class="vit-sub">Do nome ao símbolo</p><div class="sl-nav"><button type="button" class="sl-b" data-dir="-1" aria-label="Anterior">‹</button><button type="button" class="sl-b" data-dir="1" aria-label="Próximo">›</button></div></div>
     <div class="slider cards">
       <figure><img src="/img/card-valentina.jpg" alt="Nome Valentina e o símbolo geométrico criado para ele" loading="lazy"></figure>
@@ -178,11 +194,26 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
     </div>
     <div class="sl-head"><p class="vit-sub">Na pele</p><div class="sl-nav"><button type="button" class="sl-b" data-dir="-1" aria-label="Anterior">‹</button><button type="button" class="sl-b" data-dir="1" aria-label="Próximo">›</button></div></div>
     <div class="slider pele">
+      <figure><img src="/img/pele-costela-estencil.jpg" alt="Símbolo geométrico tatuado nas costelas, ao lado do estêncil" loading="lazy"></figure>
       <figure><img src="/img/pele-casal-bracos.jpg" alt="Casal com símbolos combinando tatuados nos braços" loading="lazy"></figure>
       <figure><img src="/img/pele-pulso-sorriso.jpg" alt="Símbolo geométrico tatuado no pulso" loading="lazy"></figure>
+      <figure><img src="/img/pele-braco-perolas.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
+      <figure><img src="/img/pele-costas-camisa-b.jpg" alt="Símbolo geométrico tatuado nas costas" loading="lazy"></figure>
+      <figure><img src="/img/pele-costas-colar.jpg" alt="Símbolo geométrico tatuado nas costas" loading="lazy"></figure>
+      <figure><img src="/img/pele-braco-rosa.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
+      <figure><img src="/img/pele-costas-tres.jpg" alt="Três símbolos de nomes tatuados nas costas" loading="lazy"></figure>
+      <figure><img src="/img/pele-costela-vestido.jpg" alt="Símbolo geométrico tatuado nas costelas" loading="lazy"></figure>
+      <figure><img src="/img/pele-braco-cabelo.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
+      <figure><img src="/img/pele-costas-oculos.jpg" alt="Símbolo geométrico tatuado no alto das costas" loading="lazy"></figure>
       <figure><img src="/img/pele-braco-mao.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
       <figure><img src="/img/pele-costas-camisa.jpg" alt="Símbolo geométrico tatuado nas costas" loading="lazy"></figure>
       <figure><img src="/img/pele-nuca-colar.jpg" alt="Símbolo geométrico tatuado na nuca" loading="lazy"></figure>
+      <figure><img src="/img/pele-costas-vestido.jpg" alt="Símbolo geométrico tatuado nas costas" loading="lazy"></figure>
+      <figure><img src="/img/pele-pescoco.jpg" alt="Símbolo de linhas finas tatuado no pescoço" loading="lazy"></figure>
+      <figure><img src="/img/pele-pulso-jaqueta.jpg" alt="Símbolo geométrico tatuado no pulso" loading="lazy"></figure>
+      <figure><img src="/img/pele-braco-alto.jpg" alt="Símbolo geométrico tatuado no antebraço" loading="lazy"></figure>
+      <figure><img src="/img/pele-braco-bege.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
+      <figure><img src="/img/pele-pulso-rosto-b.jpg" alt="Símbolo geométrico tatuado no pulso" loading="lazy"></figure></figure>
       <figure><img src="/img/pele-braco-erguido.jpg" alt="Símbolo geométrico tatuado no braço" loading="lazy"></figure>
       <figure><img src="/img/pele-pulso-rosto.jpg" alt="Símbolo geométrico tatuado no pulso" loading="lazy"></figure>
       <figure><img src="/img/pele-costas.jpg" alt="Símbolo geométrico tatuado nas costas" loading="lazy"></figure>
@@ -201,7 +232,6 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
       <figure><img src="/img/pele-antebraco-b.jpg" alt="Símbolo geométrico tatuado no antebraço" loading="lazy"></figure>
       <figure><img src="/img/pele-antebraco-n.jpg" alt="Símbolo geométrico tatuado no antebraço" loading="lazy"></figure>
       <figure><img src="/img/pele-m-braco.jpg" alt="Letra M em traço fino tatuada no braço" loading="lazy"></figure>
-      <figure><img src="/img/natal-simbolo-pescoco.jpg" alt="Símbolo de linhas finas tatuado no pescoço" loading="lazy"></figure>
     </div>
   </div>
 </section>
