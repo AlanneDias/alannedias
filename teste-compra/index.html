@@ -79,8 +79,9 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .vitrine{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-auto-rows:auto;gap:12px}
 .vitrine figure{margin:0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#fff}
 .vitrine .vit-video{grid-row:span 2;aspect-ratio:auto;background:#111}
-.vitrine video{display:block;width:100%;height:100%;object-fit:cover}
+.vitrine video,.vitrine img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.vitrine{grid-template-columns:1fr 1fr}.vitrine .vit-video{grid-column:1/-1;grid-row:auto;aspect-ratio:auto;height:min(72vh,560px)}}
+@media(min-width:761px){.vitrine figure:last-child{grid-column:span 2;aspect-ratio:1.62}.vitrine figure:last-child img{object-fit:contain}}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
@@ -159,6 +160,8 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
       <figure><img src="/img/natal-simbolo-valentina.jpg" alt="Símbolo geométrico criado para o nome Valentina" loading="lazy"></figure>
       <figure><img src="/img/natal-simbolo-pescoco.jpg" alt="Símbolo de linhas finas tatuado no pescoço" loading="lazy"></figure>
       <figure><img src="/img/natal-simbolo-braco.jpg" alt="Símbolo geométrico tatuado no antebraço" loading="lazy"></figure>
+      <figure><img src="/img/natal-simbolo-costelas.jpg" alt="Símbolo geométrico de linhas finas tatuado nas costelas" loading="lazy"></figure>
+      <figure><img src="/img/natal-simbolo-costas.jpg" alt="Símbolo geométrico pequeno tatuado no alto das costas" loading="lazy"></figure>
       <figure><img src="/img/natal-simbolo-bn.jpg" alt="Símbolo geométrico de linhas finas com as letras entrelaçadas" loading="lazy"></figure>
     </div>
   </div>
