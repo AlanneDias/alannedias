@@ -111,6 +111,7 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .steps span{color:var(--sub);font-size:.95rem}
 footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px solid var(--line)}
 .ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem}.ft p{margin:0 0 .5rem}.ft-nome{font:300 1.15rem/1.2 "Josefin Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}.ft-t{color:var(--ink);font-weight:400}.ft-links{list-style:none;margin:0;padding:0}.ft-links li{margin:0 0 .35rem}.ft-links a{color:var(--sub)}.ft-legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem}
+.pgs{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}.pgs li{border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;background:#fff;color:var(--ink);font-size:.85rem;line-height:1.2}
 @media(max-width:760px){.ft{grid-template-columns:1fr;gap:1.25rem}}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -179,9 +180,9 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
     <div class="prova" aria-hidden="true"><img src="/img/pele-costela-estencil.jpg" alt=""><img src="/img/pele-casal-bracos.jpg" alt=""><img src="/img/pele-pulso-sorriso.jpg" alt=""><img src="/img/pele-braco-mao.jpg" alt=""></div>
     <p class="prova-txt">Mais de 900 símbolos criados desde 2019.<br>Cada um conta uma história. Algumas delas já estão eternizadas na pele.</p>
     <p class="pergunta">O que você deseja eternizar?</p>
-    <div data-compra-form data-btn="Quero meu símbolo para tatuagem" data-aceite="Entendi que vou receber um símbolo geométrico para tatuagem, e não um monograma de casamento em letra cursiva." data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="57|2pXkcFZ"></div>
+    <div data-compra-form data-btn="Pagar com Mercado Pago" data-aceite="Entendi que vou receber um símbolo geométrico para tatuagem, e não um monograma de casamento em letra cursiva." data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="57|2pXkcFZ" data-paypal="14|https://www.paypal.com/ncp/payment/VCL34GV62EFAN"></div>
     <p class="seguro">Pagamento seguro pelo Mercado Pago · Pix ou cartão</p>
-    <p class="seguro">Mora fora do Brasil? <a href="https://www.paypal.com/ncp/payment/VCL34GV62EFAN" target="_blank" rel="noopener">Pague US$ 14 pelo PayPal</a> · <span lang="en">Outside Brazil? <a href="https://www.paypal.com/ncp/payment/VCL34GV62EFAN" target="_blank" rel="noopener">Pay US$ 14 with PayPal</a></span></p>
+    <p class="seguro"><span lang="en">Outside Brazil? <a href="https://www.paypal.com/ncp/payment/VCL34GV62EFAN" target="_blank" rel="noopener">Pay US$ 14 with PayPal</a></span></p>
     <p class="help">Dúvidas antes de comprar: <a href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vi%20o%20presente%20de%20Natal%20de%20R%24%2057%20do%20monograma%20para%20tatuagem%20e%20tenho%20uma%20d%C3%BAvida." id="zap">WhatsApp</a></p>
   </div>
 </section>
@@ -277,7 +278,8 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
   </div>
   <div class="ft-col">
     <p class="ft-t">Compra segura</p>
-    <p>O pagamento é feito no Mercado Pago, por Pix ou cartão. Os dados do cartão ficam no Mercado Pago e não passam por este site.</p>
+    <p>O pagamento é feito no Mercado Pago, por Pix ou cartão, ou no PayPal, para quem mora fora do Brasil. Os dados do cartão não passam por este site.</p>
+    <ul class="pgs" aria-label="Formas de pagamento"><li>Pix</li><li>Cartão</li><li>Mercado Pago</li><li>PayPal</li></ul>
   </div>
   <div class="ft-col">
     <p class="ft-t">Redes e contato</p>
@@ -308,7 +310,7 @@ footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px so
 })();
 </script>
 <noscript><style>.reveal[hidden]{display:block!important}.stage,.hint{display:none}</style></noscript>
-<script src="/assets/compra-direta.js?v=12" defer></script>
+<script src="/assets/compra-direta.js?v=13" defer></script>
 <script>document.querySelectorAll('.sl-head').forEach(function(h){var sl=h.nextElementSibling;h.querySelectorAll('.sl-b').forEach(function(b){b.addEventListener('click',function(){var f=sl.querySelector('figure');sl.scrollBy({left:(+b.dataset.dir)*(f.offsetWidth+12)*(innerWidth>760?2:1),behavior:'smooth'});});});});</script>
 </body>
 </html>
