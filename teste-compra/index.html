@@ -75,7 +75,7 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .vitrine figure{margin:0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#fff}
 .vitrine .vit-video{grid-row:span 2;aspect-ratio:auto;background:#111}
 .vitrine video{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.vitrine{grid-template-columns:1fr 1fr}.vitrine .vit-video{grid-column:1/-1;grid-row:auto;aspect-ratio:9/12}}
+@media(max-width:760px){.vitrine{grid-template-columns:1fr 1fr}.vitrine .vit-video{grid-column:1/-1;grid-row:auto;aspect-ratio:auto;height:min(72vh,560px)}}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
@@ -137,7 +137,7 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
   <div class="wrap">
     <h2>Símbolos do Studio</h2>
     <div class="vitrine">
-      <figure class="vit-video"><video src="/img/natal-monograma-aplicacoes.mp4" poster="/img/natal-monograma-aplicacoes.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Monograma do Studio aplicado em caneca, passaporte, camisa, papelaria, caderno e broche"></video></figure>
+      <figure class="vit-video"><video src="/img/natal-monograma-aplicacoes.mp4?v=2" poster="/img/natal-monograma-aplicacoes.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Monograma do Studio aplicado em caneca, passaporte, camisa, papelaria, caderno e broche"></video></figure>
       <figure><img src="/img/natal-simbolo-valentina.jpg" alt="Símbolo geométrico criado para o nome Valentina" loading="lazy"></figure>
       <figure><img src="/img/natal-simbolo-pescoco.jpg" alt="Símbolo de linhas finas tatuado no pescoço" loading="lazy"></figure>
       <figure><img src="/img/natal-simbolo-braco.jpg" alt="Símbolo geométrico tatuado no antebraço" loading="lazy"></figure>
@@ -152,7 +152,7 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
     <ol class="steps">
       <li><b>Escreva o que vai no monograma</b><span>Nome, iniciais ou data, seu nome e seu e-mail, no quadro acima.</span></li>
       <li><b>Pague pelo Mercado Pago</b><span>Pix ou cartão. No parcelado, há acréscimo do cartão.</span></li>
-      <li><b>Receba as opções</b><span>Em 3 a 5 dias úteis, na sua pasta digital, com o link enviado por e-mail.</span></li>
+      <li><b>Receba o seu monograma</b><span>Em 3 a 5 dias úteis, na sua pasta digital, com o link enviado por e-mail.</span></li>
     </ol>
   </div>
 </section>
@@ -175,6 +175,6 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
 })();
 </script>
 <noscript><style>.reveal[hidden]{display:block!important}.stage,.hint{display:none}</style></noscript>
-<script src="/assets/compra-direta.js?v=4" defer></script>
+<script src="/assets/compra-direta.js?v=5" defer></script>
 </body>
 </html>

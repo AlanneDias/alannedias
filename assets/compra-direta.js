@@ -26,6 +26,7 @@
     '.cf .cf-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:6px;background:#171717;color:#fff;font:500 13px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
     '.cf .cf-btn:hover{background:#000}.cf .cf-btn[disabled]{opacity:.6;cursor:wait}' +
     '.cf .cf-btn:focus-visible{outline:3px solid #85CED1;outline-offset:2px}' +
+    '.cf input.cf-bad{border-color:#b42318!important;box-shadow:0 0 0 1px #b42318}' +
     '.cf .cf-err{color:#b42318;font-size:14px;margin:0;min-height:1.2em}' +
     '.cf .cf-small{font-size:13px;color:#555;margin:0}' +
     '.cd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999}' +
@@ -59,12 +60,14 @@
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
     function pintar() { var a = atual(); btn.textContent = 'Pague agora'; if (price) price.textContent = brl(a.valor); }
     if (vid) vid.addEventListener('change', pintar);
+    el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();
     btn.addEventListener('click', function () {
       var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim() };
-      if (!d.texto) { err.textContent = 'Escreva o que vai no monograma.'; el.querySelector('[name=texto]').focus(); return; }
-      if (!d.nome) { err.textContent = 'Escreva seu nome.'; el.querySelector('[name=nome]').focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Confira o e-mail.'; el.querySelector('[name=email]').focus(); return; }
+      function falha(n, m) { var i = el.querySelector('[name=' + n + ']'); err.textContent = m; i.classList.add('cf-bad'); i.setAttribute('aria-invalid', 'true'); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); }
+      if (!d.texto) { falha('texto', 'Escreva o que vai no monograma.'); return; }
+      if (!d.nome) { falha('nome', 'Escreva seu nome.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Confira o e-mail.'); return; }
       err.textContent = '';
       var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
       btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
