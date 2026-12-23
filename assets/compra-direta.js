@@ -57,7 +57,7 @@
       '<p class="cf-small">Pix ou cartão. No parcelado, o acréscimo do cartão fica com quem compra. Depois da confirmação do pagamento, você recebe a previsão e o link da pasta no seu e-mail.</p>';
     var btn = el.querySelector('.cf-btn'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
-    function pintar() { var a = atual(); btn.textContent = 'Pagar\u00a0' + brl(a.valor).replace(' ', '\u00a0'); if (price) price.textContent = brl(a.valor); }
+    function pintar() { var a = atual(); btn.textContent = 'Pague agora'; if (price) price.textContent = brl(a.valor); }
     if (vid) vid.addEventListener('change', pintar);
     pintar();
     btn.addEventListener('click', function () {
