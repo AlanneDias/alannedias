@@ -708,8 +708,8 @@ function renderResumo(){
   cp.disabled=!pronto; cp.style.opacity=cp.disabled?'.4':'';
   const so=st[atual], linkPag=(window.StudioFx?.currency??'BRL')==='BRL' && precoFixo() && so.base==='mono' && !so.urg ? (so.extras.includes('video')?'1h33k6C':'2KNX5nV') : null;
   const pg=document.getElementById('pagar');
-  if(linkPag){pg.href='https://www.mercadopago.com.br/link/'+linkPag;pg.textContent='Pagar '+brl(T);pg.dataset.valor=T;pg.hidden=false;z.classList.add('quote-zap-alt');['background:transparent','color:#171717','-webkit-text-fill-color:#171717','border-color:#171717'].forEach(d=>{const[k,v]=d.split(':');z.style.setProperty(k,v,'important')});}
-  else{pg.hidden=true;pg.removeAttribute('href');z.classList.remove('quote-zap-alt');['background','color','-webkit-text-fill-color','border-color'].forEach(k=>z.style.removeProperty(k));document.getElementById('pagar-next').hidden=true;}
+  if(linkPag){pg.href='https://www.mercadopago.com.br/link/'+linkPag;pg.textContent='Pagar '+brl(T);pg.dataset.valor=T;pg.hidden=false;z.classList.add('quote-zap-alt');['background:#D4D4D4','color:#0A0A0A','-webkit-text-fill-color:#0A0A0A','border-color:#D4D4D4','width:100%','align-self:stretch'].forEach(d=>{const[k,v]=d.split(':');z.style.setProperty(k,v,'important')});}
+  else{pg.hidden=true;pg.removeAttribute('href');z.classList.remove('quote-zap-alt');['background','color','-webkit-text-fill-color','border-color','width','align-self'].forEach(k=>z.style.removeProperty(k));document.getElementById('pagar-next').hidden=true;}
   av.textContent=linkPag?'Valor fixo, no Pix ou no cartão em até 3x.':'Eu confirmo o valor antes do pagamento.';
   const email = document.getElementById('enviar-email');
   if (temPedido()) {
