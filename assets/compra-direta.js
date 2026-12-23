@@ -19,14 +19,15 @@
     '.cf{display:grid;gap:12px;max-width:520px}' +
     '.cf .cf-price{font:400 34px/1.1 "Josefin Sans",Jost,sans-serif;margin:0 0 4px}' +
     '.cf .cf-note{margin:0;color:#303030;font-size:15px}' +
-    '.cf input[type=text],.cf input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #B2B2B2;border-radius:6px;background:#fff;font:400 16px Jost,Arial,sans-serif;color:#000}' +
+    '.cf input[type=text],.cf input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #B2B2B2;border-radius:10px;background:#fff;font:400 16px Jost,Arial,sans-serif;color:#000}' +
     '.cf input:focus{outline:2px solid #85CED1;outline-offset:1px;border-color:#85CED1}' +
     '.cf .cf-check{display:flex;text-align:left;gap:10px;align-items:center;font-size:15px;cursor:pointer;min-height:40px}' +
     '.cf .cf-check input{width:20px;height:20px;accent-color:#171717;margin:0}' +
-    '.cf .cf-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:6px;background:#171717;color:#fff;font:500 13px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
+    '.cf .cf-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:#171717;color:#fff;font:500 13px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
     '.cf .cf-btn:hover{background:#000}.cf .cf-btn[disabled]{opacity:.6;cursor:wait}' +
     '.cf .cf-btn:focus-visible{outline:3px solid #85CED1;outline-offset:2px}' +
     '.cf input.cf-bad{border-color:#b42318!important;box-shadow:0 0 0 1px #b42318}' +
+    '.cf .cf-f{display:grid;gap:6px;text-align:left}.cf .cf-f span{font:400 14px/1.3 Jost,Arial,sans-serif;color:#303030}' +
     '.cf .cf-err{color:#b42318;font-size:14px;margin:0;min-height:1.2em}' +
     '.cf .cf-small{font-size:13px;color:#555;margin:0}' +
     '.cd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999}' +
@@ -49,13 +50,13 @@
     el.classList.add('cf');
     el.innerHTML =
       (cfg.mostrarPreco ? '<p class="cf-price" aria-live="polite" style="font-size:34px!important;line-height:1.1!important;margin:0 0 4px!important"></p>' : '') +
-      '<input type="text" name="texto" aria-label="O que vai no monograma" placeholder="' + (cfg.uso === 'casamento' ? 'Iniciais do casal. Ex.: A &amp; G' : 'Nome, iniciais ou data. Ex.: Helena') + '" autocomplete="off" required>' +
+      '<label class="cf-f"><span>O que vai no monograma</span><input type="text" name="texto" placeholder="' + (cfg.uso === 'casamento' ? 'Ex.: A &amp; G' : 'Ex.: Helena, H.M. ou 12.03') + '" autocomplete="off" required></label>' +
       (cfg.video ? '<label class="cf-check"><input type="checkbox" name="video"><span>Adicionar o vídeo do monograma sendo desenhado (+&nbsp;' + brl(cfg.video.valor - cfg.base.valor).replace(' ', '&nbsp;') + ')</span></label>' : '') +
-      '<input type="text" name="nome" aria-label="Seu nome" placeholder="Seu nome" autocomplete="name" required value="' + esc(s.nome || '') + '">' +
-      '<input type="email" name="email" aria-label="E-mail para receber os arquivos" placeholder="E-mail para receber os arquivos" autocomplete="email" required value="' + esc(s.email || '') + '">' +
+      '<label class="cf-f"><span>Seu nome (para o pedido)</span><input type="text" name="nome" autocomplete="name" required value="' + esc(s.nome || '') + '"></label>' +
+      '<label class="cf-f"><span>Seu e-mail (para receber a arte)</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
       '<p class="cf-err" role="alert"></p>' +
       '<button class="cf-btn" type="button"></button>' +
-      '<p class="cf-small">Pix ou cartão. No parcelado, o acréscimo do cartão fica com quem compra. Depois da confirmação do pagamento, você recebe a previsão e o link da pasta no seu e-mail.</p>';
+      '<p class="cf-small">Você vai para o Mercado Pago. Pix ou cartão; no parcelado, o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
     var btn = el.querySelector('.cf-btn'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
     function pintar() { var a = atual(); btn.textContent = 'Pague agora'; if (price) price.textContent = brl(a.valor); }
@@ -67,7 +68,7 @@
       function falha(n, m) { var i = el.querySelector('[name=' + n + ']'); err.textContent = m; i.classList.add('cf-bad'); i.setAttribute('aria-invalid', 'true'); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); }
       if (!d.texto) { falha('texto', 'Escreva o que vai no monograma.'); return; }
       if (!d.nome) { falha('nome', 'Escreva seu nome.'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Confira o e-mail.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Esse e-mail está incompleto. Confira o @ e o final, como .com.'); return; }
       err.textContent = '';
       var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
       btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
