@@ -93,12 +93,15 @@ section.more h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:1.5rem}
 .usos{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-bottom:2.5rem}.usos-txt h3{font:300 clamp(1.4rem,3.5vw,1.9rem)/1.2 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .75rem}.usos-txt p{margin:0 0 1rem;color:var(--sub)}.usos-txt ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.usos-txt li{padding:.7rem 0;border-bottom:1px solid var(--line)}
 @media(max-width:760px){.usos{grid-template-columns:1fr}.usos .apl{margin:0 auto}}
 .apl{margin:0;width:min(100%,340px);aspect-ratio:9/16;max-height:80vh;border-radius:12px;overflow:hidden;background:#111}.apl video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.seguro{margin:.9rem 0 0;text-align:center;font-size:.9rem;color:var(--sub)}.seguro::before{content:"";display:inline-block;width:.7em;height:.8em;margin-right:.45em;vertical-align:-.05em;border:1.5px solid currentColor;border-radius:2px;box-shadow:inset 0 0 0 0}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:1.25rem}
 .steps li::before{content:counter(s);display:block;font-family:"Josefin Sans",sans-serif;font-size:1.75rem;line-height:1;margin-bottom:.6rem}
 .steps b{display:block;font-weight:500;margin-bottom:.25rem}
 .steps span{color:var(--sub);font-size:.95rem}
-footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid var(--line)}
+footer{padding:2.5rem 0 3rem;font-size:.95rem;color:var(--sub);border-top:1px solid var(--line)}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem}.ft p{margin:0 0 .5rem}.ft-nome{font:300 1.15rem/1.2 "Josefin Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}.ft-t{color:var(--ink);font-weight:400}.ft-links{list-style:none;margin:0;padding:0}.ft-links li{margin:0 0 .35rem}.ft-links a{color:var(--sub)}.ft-legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem}
+@media(max-width:760px){.ft{grid-template-columns:1fr;gap:1.25rem}}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -159,6 +162,7 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
       <li>Apresentação em 3 a 5 dias úteis após a confirmação do pagamento</li>
     </ul>
     <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem (Presente de Natal)" data-base="57|2pXkcFZ"></div>
+    <p class="seguro">Pagamento seguro pelo Mercado Pago · Pix ou cartão</p>
     <p class="help">Dúvidas antes de comprar: <a href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vi%20o%20presente%20de%20Natal%20de%20R%24%2057%20do%20monograma%20para%20tatuagem%20e%20tenho%20uma%20d%C3%BAvida." id="zap">WhatsApp</a></p>
   </div>
 </section>
@@ -247,7 +251,26 @@ footer{padding:2rem 0 3rem;font-size:.9rem;color:var(--sub);border-top:1px solid
   </div>
 </section>
 </main>
-<footer><div class="wrap">Studio Alanne Dias · <a href="/">alannedias.com</a> · Oferta válida para pagamentos até 26/12/2026.</div></footer>
+<footer><div class="wrap ft">
+  <div class="ft-sobre">
+    <p class="ft-nome">Studio Alanne Dias</p>
+    <p>Sou Alanne Dias, designer. Desde 2019 crio símbolos e monogramas personalizados, e já são mais de 900 símbolos para tatuagem feitos para clientes do Brasil e de fora.</p>
+  </div>
+  <div class="ft-col">
+    <p class="ft-t">Compra segura</p>
+    <p>O pagamento é feito no Mercado Pago, por Pix ou cartão. Os dados do cartão ficam no Mercado Pago e não passam por este site.</p>
+  </div>
+  <div class="ft-col">
+    <p class="ft-t">Redes e contato</p>
+    <ul class="ft-links">
+      <li><a href="https://www.instagram.com/alannedias.designer/" target="_blank" rel="noopener">Instagram @alannedias.designer</a></li>
+      <li><a href="https://www.tiktok.com/@alannedias.designer" target="_blank" rel="noopener">TikTok @alannedias.designer</a></li>
+      <li><a href="https://wa.me/5583998361156" target="_blank" rel="noopener">WhatsApp (83) 99836-1156</a></li>
+      <li><a href="/">alannedias.com</a></li>
+    </ul>
+  </div>
+  <p class="ft-legal">Oferta válida para pagamentos até 26/12/2026. Entrega digital em 3 a 5 dias úteis após a confirmação do pagamento.</p>
+</div></footer>
 
 <script>
 (function(){
