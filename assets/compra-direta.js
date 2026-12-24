@@ -5,6 +5,7 @@
    1) Formulário na página:
       <div data-compra-form data-uso="tatuagem" data-produto="Monograma para tatuagem"
            data-base="97|2tE2pg9" data-video="147|2Y3dhhw"></div>   (data-video é opcional)
+      data-paypal="14|https://www.paypal.com/ncp/payment/..." (opcional) mostra um segundo botão, com o valor em dólar
       data-aceite="frase" (opcional) mostra uma caixa que a cliente precisa marcar antes de pagar
    2) Botão que abre o mesmo formulário numa janela (página de orçamento):
       <a data-compra="tatuagem" data-produto="..." data-valor="97" href="https://www.mercadopago.com.br/link/...">Pagar</a> */
@@ -27,6 +28,7 @@
     '.cf .cf-check input{width:20px;height:20px;accent-color:#171717;margin:0}' +
     '.cf .cf-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:#171717;color:#fff;font:500 13px/1.2 Jost,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
     '.cf .cf-btn:hover{background:#000}.cf .cf-btn[disabled]{opacity:.6;cursor:wait}' +
+    '.cf .cf-btn.cf-pp{background:#fff;color:#171717;border:1px solid #171717}.cf .cf-btn.cf-pp:hover{background:#ECECEC}' +
     '.cf .cf-btn:focus-visible{outline:3px solid #85CED1;outline-offset:2px}' +
     '.cf input.cf-bad{border-color:#b42318!important;box-shadow:0 0 0 1px #b42318}' +
     '.cf .cf-f{display:grid;gap:6px;text-align:left}.cf .cf-f span{font:400 14px/1.3 Jost,Arial,sans-serif;color:#303030}' +
@@ -46,6 +48,8 @@
   function salvo() { try { return JSON.parse(localStorage.getItem('cd_dados') || '{}'); } catch (e) { return {}; } }
   function op(s) { if (!s) return null; var p = s.split('|'); return { valor: +p[0], link: MP + p[1] }; }
 
+  function opPP(s) { if (!s) return null; var p = s.split('|'); return { valor: +p[0], link: p[1] }; }
+
   /* monta o formulário dentro de "el" e chama "fim" ao enviar */
   function montar(el, cfg) {
     var s = salvo();
@@ -59,25 +63,27 @@
       '<label class="cf-f"><span>Seu e-mail (para receber a arte)</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
       (cfg.aceite ? '<label class="cf-check"><input type="checkbox" name="aceite" required style="flex:none"><span>' + esc(cfg.aceite) + '</span></label>' : '') +
       '<p class="cf-err" role="alert"></p>' +
-      '<button class="cf-btn" type="button"></button>' +
-      '<p class="cf-small">Você vai para o Mercado Pago. Pix ou cartão; no parcelado, o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
-    var btn = el.querySelector('.cf-btn'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
+      '<button class="cf-btn cf-mp" type="button"></button>' +
+      (cfg.paypal ? '<button class="cf-btn cf-pp" type="button"></button>' : '') +
+      '<p class="cf-small">' + (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
+    var btn = el.querySelector('.cf-mp'), pp = el.querySelector('.cf-pp'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
-    function pintar() { var a = atual(); btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (price) price.textContent = brl(a.valor); }
+    function pintar() { var a = atual(); btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = 'Pagar com PayPal · US$ ' + cfg.paypal.valor; if (price) price.textContent = brl(a.valor); }
     if (vid) vid.addEventListener('change', pintar);
     el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();
-    btn.addEventListener('click', function () {
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { btn.disabled = false; if (pp) pp.disabled = false; pintar(); } });
+    function pagar(bt, usd) {
       var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim(), zap: el.querySelector('[name=zap]').value.trim() };
       function falha(n, m) { var i = el.querySelector('[name=' + n + ']'); err.textContent = m; i.classList.add('cf-bad'); i.setAttribute('aria-invalid', 'true'); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); }
       if (!d.texto) { falha('texto', 'Escreva o que vai no monograma.'); return; }
       if (!d.nome) { falha('nome', 'Escreva seu nome.'); return; }
-      var dig = d.zap.replace(/\D/g, ''); if (dig.length < 10 || dig.length > 13) { falha('zap', 'Confira o WhatsApp: escreva o DDD e o número, como (11) 91234-5678.'); return; }
+      var dig = d.zap.replace(/\D/g, ''); if (usd ? (dig.length < 7 || dig.length > 15) : (dig.length < 10 || dig.length > 13)) { falha('zap', usd ? 'Confira o WhatsApp: escreva o código do país e o número, como +351 912 345 678.' : 'Confira o WhatsApp: escreva o DDD e o número, como (11) 91234-5678.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', 'Esse e-mail está incompleto. Confira o @ e o final, como .com.'); return; }
       if (cfg.aceite && !el.querySelector('[name=aceite]').checked) { falha('aceite', 'Marque a caixa acima para continuar.'); return; }
       err.textContent = '';
-      var a = atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
-      btn.disabled = true; btn.textContent = 'Abrindo o pagamento…';
+      var a = usd ? cfg.paypal : atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
+      btn.disabled = true; if (pp) pp.disabled = true; bt.textContent = 'Abrindo o pagamento…';
       try { localStorage.setItem('cd_dados', JSON.stringify({ nome: d.nome, email: d.email, zap: d.zap })); } catch (x) {}
       var body = new URLSearchParams();
       body.append(E.texto, d.texto);
@@ -87,19 +93,21 @@
       body.append(E.email, d.email);
       body.append(E.zap, d.zap);
       var ori = ''; try { var q = new URLSearchParams(location.search); ori = sessionStorage.getItem('cd_ori') || (q.get('utm_source') || ''); } catch (x) {}
-      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + brl(a.valor) + '). Pagamento pelo link do Mercado Pago.' + (ori ? ' Veio de: ' + ori + '.' : ''));
+      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + (usd ? 'US$ ' + a.valor : brl(a.valor)) + '). Pagamento pelo link do ' + (usd ? 'PayPal' : 'Mercado Pago') + '.' + (ori ? ' Veio de: ' + ori + '.' : ''));
       body.append(E.origem, 'Google / site');
-      g('begin_checkout', { value: a.valor, currency: 'BRL', items: [{ item_name: produto }] });
+      g('begin_checkout', { value: a.valor, currency: usd ? 'USD' : 'BRL', items: [{ item_name: produto }] });
       var foi = false;
       function ir() { if (foi) return; foi = true; location.href = a.link; }
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).then(ir, ir);
       setTimeout(ir, 2500);
-    });
+    }
+    btn.addEventListener('click', function () { pagar(btn, false); });
+    if (pp) pp.addEventListener('click', function () { pagar(pp, true); });
   }
 
   document.querySelectorAll('[data-compra-form]').forEach(function (el) {
     montar(el, { uso: el.getAttribute('data-uso') || 'tatuagem', produto: el.getAttribute('data-produto') || 'Monograma',
-                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
+                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), paypal: opPP(el.getAttribute('data-paypal')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
   });
 
   document.addEventListener('click', function (e) {
