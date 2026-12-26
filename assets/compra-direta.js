@@ -16,7 +16,21 @@
             email: 'entry.1082326739', zap: 'entry.819600908', obs: 'entry.2114357985', origem: 'entry.110161015' };
   var USO = { tatuagem: 'Tatuagem', casamento: 'Casamento' };
 
-  try { var _u = new URLSearchParams(location.search), _q = _u.get('utm_source'); if (_q) sessionStorage.setItem('cd_ori', _q + (_u.get('utm_medium') ? '/' + _u.get('utm_medium') : '')); } catch (x) {}
+  /* Origem da visita: guardada por 30 dias, para não se perder se a pessoa voltar depois ou em outra aba. */
+  var ATR = 'cd_atr', DIAS30 = 2592000000;
+  function limpo(t, n) { return String(t || '').replace(/[^\wÀ-ÿ .,:+|\/-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+  function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  (function () {
+    try {
+      var u = new URLSearchParams(location.search), f = u.get('fbclid') || '';
+      if (!u.get('utm_source') && !f) return;
+      localStorage.setItem(ATR, JSON.stringify({ s: limpo(u.get('utm_source'), 40), m: limpo(u.get('utm_medium'), 40), c: limpo(u.get('utm_campaign'), 80),
+        a: limpo(u.get('utm_content'), 80), k: limpo(u.get('utm_term'), 80), fbc: /^[\w.-]{5,500}$/.test(f) ? 'fb.1.' + Date.now() + '.' + f : '', t: Date.now() }));
+    } catch (x) {}
+  })();
+  function origem() { try { var o = JSON.parse(localStorage.getItem(ATR) || 'null'); return o && Date.now() - o.t < DIAS30 ? o : {}; } catch (x) { return {}; } }
+  function codigo() { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = ''; for (var i = 0; i < 7; i++) r += c.charAt(Math.floor(Math.random() * c.length)); return 'S-' + r; }
+  function px(ev, d, id) { if (typeof window.fbq === 'function') window.fbq('track', ev, d, id ? { eventID: id } : undefined); }
   var css = document.createElement('style');
   css.textContent =
     '.cf{display:grid;gap:12px;max-width:520px}' +
@@ -65,7 +79,7 @@
       '<p class="cf-err" role="alert"></p>' +
       '<button class="cf-btn cf-mp" type="button"></button>' +
       (cfg.paypal ? '<button class="cf-btn cf-pp" type="button"></button>' : '') +
-      '<p class="cf-small">' + (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe a previsão e o link da pasta no seu e-mail.</p>';
+      '<p class="cf-small">' + (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe por e-mail a previsão e o link da sua pasta. A apresentação chega em 3 a 5 dias úteis.</p>';
     var btn = el.querySelector('.cf-mp'), pp = el.querySelector('.cf-pp'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
     function pintar() { var a = atual(); btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = 'Pagar com PayPal · US$ ' + cfg.paypal.valor; if (price) price.textContent = brl(a.valor); }
@@ -89,12 +103,16 @@
       body.append(E.texto, d.texto);
       body.append(E.uso, USO[cfg.uso] || 'Tatuagem');
       body.append(E.nome, d.nome);
-      body.append(E.cidade, 'Não informada (compra pelo site)');
+      
       body.append(E.email, d.email);
       body.append(E.zap, d.zap);
-      var ori = ''; try { var q = new URLSearchParams(location.search); ori = sessionStorage.getItem('cd_ori') || (q.get('utm_source') || ''); } catch (x) {}
-      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + (usd ? 'US$ ' + a.valor : brl(a.valor)) + '). Pagamento pelo link do ' + (usd ? 'PayPal' : 'Mercado Pago') + '.' + (ori ? ' Veio de: ' + ori + '.' : ''));
-      body.append(E.origem, 'Google / site');
+      var o = origem(), ped = codigo(), pago = /^(anuncio|cpc|ppc|paid.*)$/i.test(o.m || ''), meta = /^(meta|facebook|fb|instagram|ig)/i.test(o.s || '');
+      var ori = (o.s || '') + (o.m ? '/' + o.m : '');
+      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + (usd ? 'US$ ' + a.valor : brl(a.valor)) + '). Pagamento pelo link do ' + (usd ? 'PayPal' : 'Mercado Pago') + '.' + ' Pedido: ' + ped + '.' + (ori ? ' Veio de: ' + ori + '.' : '') + (o.c ? ' Campanha: ' + o.c + '.' : '') + (o.a ? ' Anúncio: ' + o.a + '.' : ''));
+      body.append(E.origem, pago && meta ? 'Anúncio no Instagram/Facebook' : 'Google / site');
+      /* Dados técnicos da visita, lidos só pela planilha para ligar o pagamento ao anúncio. */
+      body.append(E.cidade, 'Não informada (compra pelo site) #m=' + JSON.stringify({ p: ped, fbc: cookie('_fbc') || o.fbc || '', fbp: cookie('_fbp'), ua: navigator.userAgent.slice(0, 300), url: location.origin + location.pathname }));
+      px('InitiateCheckout', { value: a.valor, currency: usd ? 'USD' : 'BRL', content_name: produto, content_category: cfg.uso }, ped);
       g('begin_checkout', { value: a.valor, currency: usd ? 'USD' : 'BRL', items: [{ item_name: produto }] });
       var foi = false;
       function ir() { if (foi) return; foi = true; location.href = a.link; }
@@ -109,6 +127,9 @@
     montar(el, { uso: el.getAttribute('data-uso') || 'tatuagem', produto: el.getAttribute('data-produto') || 'Monograma',
                  base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), paypal: opPP(el.getAttribute('data-paypal')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
   });
+
+  var prim = document.querySelector('[data-compra-form]');
+  if (prim) px('ViewContent', { value: +(prim.getAttribute('data-base') || '0').split('|')[0], currency: 'BRL', content_name: prim.getAttribute('data-produto') || 'Monograma', content_category: prim.getAttribute('data-uso') || 'tatuagem' });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-compra]');
