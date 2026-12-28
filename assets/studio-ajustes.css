@@ -33,4 +33,62 @@
 
 /* orçamento: com urgência não há link de pagamento; o botão Pagar precisa sumir */
 #pagar[hidden]{display:none!important}
+
+  /* ───── Páginas de serviço (main.srv): foto e preço no topo, projetos, título à esquerda e conteúdo à direita ───── */
+  html body:has(main.srv) { background: #ECECEC !important; }
+  body main.srv { padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem) !important; }
+  main.srv > * { margin-block: 0 clamp(3rem, 6vw, 5.5rem) !important; padding-block: 0 !important; max-width: none !important; }
+  main.srv > :last-child { margin-bottom: 0 !important; }
+  .srv-topo { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap: clamp(1.5rem, 5vw, 5rem) !important; align-items: center !important; }
+  .srv-topo.srv-largo { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr) !important; }
+  .srv-topo h1 { margin: 0 0 1rem !important; font-size: clamp(2rem, 4.2vw, 3.6rem) !important; line-height: 1.1 !important; overflow-wrap: normal !important; }
+  .srv-topo .srv-lead { margin: 0 !important; font-weight: 400 !important; color: #0A0A0A !important; font-size: 1.15rem !important; line-height: 1.5 !important; max-width: 34ch !important; }
+  .srv-topo .srv-preco { margin: 1.4rem 0 1.4rem !important; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 "Josefin Sans", sans-serif !important; }
+  .srv-bt { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; }
+  .srv-bt .cta { margin: 0 !important; gap: .35em !important; }
+  .srv-bt .srv-2 { background: #D4D4D4 !important; }
+  .srv-bt .srv-2:hover { background: #C2C2C2 !important; }
+  main.srv figure { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; max-width: none !important; }
+  main.srv .srv-topo figure img { display: block !important; width: 100% !important; height: auto !important; max-height: 640px !important; object-fit: cover !important; border-radius: 12px !important; }
+  .srv-fotos { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: clamp(12px, 1.6vw, 20px) !important; }
+  main.srv .srv-fotos img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 1 !important; object-fit: cover !important; border-radius: 12px !important; }
+  main.srv .srv-fotos figcaption { display: block !important; position: static !important; width: auto !important; height: auto !important; clip: auto !important; clip-path: none !important; margin: .5rem 0 0 !important; padding: 0 !important; font-size: 1rem !important; line-height: 1.4 !important; text-align: left !important; color: #0A0A0A !important; }
+  .srv-bloco { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,2fr) !important; gap: 1rem clamp(1.5rem, 5vw, 5rem) !important; }
+  .srv-bloco > h2, main.srv .dep h2 { margin: 0 !important; font-size: clamp(1.5rem, 2.4vw, 2rem) !important; line-height: 1.2 !important; }
+  .srv-bloco > div > :first-child { margin-top: 0 !important; }
+  .srv-bloco :is(p, li, dd, td, th, summary) { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+  .srv-bloco :is(ul, ol) { padding-left: 1.2rem !important; max-width: none !important; }
+  .srv-bloco li { margin-bottom: .45rem !important; max-width: 62ch !important; }
+  main.srv .dep ul { grid-template-columns: repeat(5, minmax(0,1fr)) !important; margin: 1.4rem 0 0 !important; padding: 0 !important; max-width: none !important; }
+  main.srv .dep .dep-nota { margin: .5rem 0 0 !important; max-width: none !important; }
+  .srv-mais { display: flex !important; flex-wrap: wrap !important; gap: 0 1.6rem !important; }
+  .srv-mais a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; font-size: 1rem !important; text-transform: none !important; letter-spacing: 0 !important; text-decoration: underline !important; text-underline-offset: 4px !important; }
+  body[data-studio-page] main .eyebrow, .journal-subtitle { display: none !important; }
+  @media (max-width: 1100px) { main.srv .dep ul { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+  @media (max-width: 760px) {
+    .srv-topo, .srv-topo.srv-largo, .srv-bloco, main.srv .dep ul { grid-template-columns: minmax(0,1fr) !important; }
+    main.srv .srv-topo figure { order: -1 !important; }
+    main.srv .srv-topo figure img { max-height: 46svh !important; }
+    .srv-topo .srv-lead { max-width: none !important; }
+    .srv-fotos { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  }
+
+  /* ───── Início: projetos ───── */
+  .home-pj { box-sizing: border-box !important; width: var(--studio-width) !important; max-width: 75rem !important; margin: 0 auto !important; padding: clamp(3rem, 6vw, 5.5rem) 0 0 !important; }
+  .home-pj h2 { font-variation-settings: "wght" 200 !important; margin: 0 0 1.5rem !important; font: 300 clamp(1.5rem, 3.5vw, 2.75rem)/1.2 "Josefin Sans", sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase !important; }
+  .home-pj ul { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: clamp(12px, 1.6vw, 20px) !important; }
+  .home-pj a { display: block !important; color: #0A0A0A !important; text-decoration: none !important; }
+  .home-pj img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 1 !important; object-fit: cover !important; border-radius: 12px !important; }
+  .home-pj span { display: block !important; padding-top: .5rem !important; font: 400 1rem/1.4 Jost, Arial, sans-serif !important; }
+  .home-pj a:hover span { text-decoration: underline !important; text-underline-offset: 4px !important; }
+  body[data-studio-page="home"] #contato { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 1.5rem !important; min-height: 0 !important; padding-block: clamp(3rem, 6vw, 5.5rem) !important; }
+  body[data-studio-page="home"] #contato h2 { margin: 0 !important; font-size: clamp(2.2rem, 5.5vw, 4.5rem) !important; line-height: 1.1 !important; transform: none !important; }
+  body[data-studio-page="home"] #contato .row { margin: 0 !important; padding: 0 !important; }
+  /* ───── Artigo: exemplos com link de compra ───── */
+  .art-ex { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 16px !important; margin: 1.5rem 0 2.5rem !important; }
+  .art-ex a { display: block !important; background: #FAFAFA !important; color: #0A0A0A !important; text-decoration: none !important; border-radius: 12px !important; overflow: hidden !important; }
+  .art-ex img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 1 !important; object-fit: cover !important; border-radius: 0 !important; margin: 0 !important; }
+  .art-ex span { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; gap: 0 1rem !important; padding: 14px 16px !important; font-size: 1.0625rem !important; }
+  .art-ex b { font-weight: 500 !important; }
+  @media (max-width: 760px) { .home-pj ul { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
 }

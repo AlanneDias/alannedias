@@ -10,7 +10,7 @@
   const current = languages.find(x=>x.lang.toLowerCase()===document.documentElement.lang.toLowerCase()) || languages[0];
   const languageLabel = current.lang==='en'?'Language':'Idioma';
   // Commercial pages and journal indexes keep navigation in the selected locale.
-  const localizedRoutes=new Set(['/','/sobre/','/orcamento/','/blog/','/monogramas/','/monogramas-para-tatuagem/','/identidade-visual/','/criacao-de-sites/','/catalogos-interativos/','/casamentos/']);
+  const localizedRoutes=new Set(['/','/sobre/','/orcamento/','/blog/','/monogramas/','/simbolo-para-tatuagem/','/identidade-visual/','/criacao-de-sites/','/catalogos-interativos/','/casamentos/']);
   document.querySelectorAll('a[href^="/"]').forEach(anchor=>{
     if(anchor.matches('[data-studio-language]'))return;
     const url=new URL(anchor.getAttribute('href'),location.origin);
