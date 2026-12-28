@@ -1,0 +1,41 @@
+/* Pedido dentro da página do serviço: opções com foto, escolha das artes e resumo. */
+@layer studio-ajustes {
+  main.srv .pd-op { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: clamp(20px, 3vw, 40px) !important; }
+  .pd-op article { display: flex; flex-direction: column; }
+  main.srv .pd-op img { display: block !important; width: 100% !important; max-width: none !important; aspect-ratio: 4 / 3 !important; height: auto !important; object-fit: cover !important; border-radius: 12px !important; }
+  main.srv .pd-op img.pd-base { object-position: 50% 88% !important; }
+  main.srv .pd-op h2 { margin: 1.1rem 0 .35rem !important; font-size: clamp(1.4rem, 2.2vw, 1.8rem) !important; line-height: 1.2 !important; }
+  main.srv .pd-op .pd-v { margin: 0 0 .6rem !important; font: 400 1.5rem/1.2 "Josefin Sans", sans-serif !important; color: #0A0A0A !important; }
+  main.srv .pd-op .pd-d { margin: 0 0 1.2rem !important; font-size: 1.0625rem !important; line-height: 1.55 !important; max-width: 46ch !important; color: #0A0A0A !important; font-weight: 400 !important; }
+  .pd-op .cta { margin-top: auto !important; align-self: flex-start !important; }
+  .pd-op .srv-2 { background: #D4D4D4 !important; }
+  main.srv .pd { scroll-margin-top: 80px; }
+  main.srv .pd > h2 { margin: 0 0 .4rem !important; font-size: clamp(1.6rem, 2.8vw, 2.3rem) !important; }
+  main.srv .pd > .pd-sub { margin: 0 0 1.6rem !important; font-size: 1.0625rem !important; font-weight: 400 !important; color: #0A0A0A !important; }
+  .pd-g { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(280px,1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .pd-l { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pd-l label { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 2px 14px; align-content: start; padding: 16px; border-radius: 10px; background: #FAFAFA; box-shadow: inset 0 0 0 1px transparent; cursor: pointer; }
+  .pd-l label:hover { box-shadow: inset 0 0 0 1px #767676; }
+  .pd-l label:has(:checked) { box-shadow: inset 0 0 0 2px #0A0A0A; }
+  .pd-l label:has(:focus-visible) { outline: 3px solid #0A0A0A; outline-offset: 3px; }
+  .pd-l input { appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid #555; border-radius: 6px; background: #fff center/16px no-repeat; cursor: pointer; }
+  .pd-l input:checked { border-color: #0A0A0A; background-color: #85CED1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0A0A' stroke-width='2.2'%3E%3Cpath d='M3 8.5l3.4 3.4L13 5'/%3E%3C/svg%3E"); }
+  .pd-l b { font: 500 1.0625rem/1.4 Jost, Arial, sans-serif !important; color: #0A0A0A; }
+  .pd-l small { grid-column: 2; font: 400 1rem/1.45 Jost, Arial, sans-serif; color: #303030; }
+  .pd-l em { grid-column: 2; font: 500 1rem/1.45 Jost, Arial, sans-serif; color: #0A0A0A; }
+  .pd-l em:empty { display: none; }
+  .pd-r { position: sticky; top: 76px; padding: clamp(20px, 2.2vw, 28px); border-radius: 12px; background: #FAFAFA; }
+  main.srv .pd-r h3 { margin: 0 0 .8rem !important; font: 500 1.125rem/1.35 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+  main.srv .pd-r ul { list-style: none !important; margin: 0 0 1.2rem !important; padding: 0 !important; max-width: none !important; }
+  main.srv .pd-r li { display: flex; justify-content: space-between; gap: 14px; margin: 0 0 .4rem !important; font-size: 1rem !important; line-height: 1.45 !important; }
+  .pd-r li span:last-child:not(:first-child) { white-space: nowrap; }
+  .pd-r .pd-data { display: block; margin: 0 0 1.2rem; font: 400 1rem/1.4 Jost, Arial, sans-serif; }
+  .pd-r .pd-data input { display: block; width: 100%; min-height: 46px; margin-top: 6px; padding: 8px 12px; border: 1px solid #767676; border-radius: 8px; background: #fff; color: #0A0A0A; font: 400 1rem Jost, Arial, sans-serif; }
+  main.srv .pd-r .pd-av { margin: -.5rem 0 1.2rem !important; font-size: 1rem !important; line-height: 1.45 !important; font-weight: 500 !important; }
+  main.srv .pd-r .pd-t { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 .2rem !important; font-size: 1.0625rem !important; }
+  .pd-t strong { font: 400 1.9rem/1.1 "Josefin Sans", sans-serif !important; }
+  main.srv .pd-r .pd-p { margin: 0 0 1.2rem !important; font-size: 1rem !important; line-height: 1.45 !important; }
+  .pd-r .cta { width: 100% !important; justify-content: center !important; text-align: center !important; margin: 0 !important; }
+  @media (max-width: 900px) { .pd-g { grid-template-columns: minmax(0,1fr); } .pd-r { position: static; } }
+  @media (max-width: 640px) { main.srv .pd-op, .pd-l { grid-template-columns: minmax(0,1fr) !important; } .pd-l label { padding: 13px 14px; } }
+}
