@@ -48,7 +48,7 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Símbolo para tatuagem em inglês
 
-`/en/custom-tattoo-symbol/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O expresso de 24 horas fica em `data-paypal-expresso="31|link"` (31 é o total). `/en/simbolo-para-tatuagem/` só redireciona para lá. Não mostre preço em real nessa página. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página e na descrição. No orçamento em inglês, "1 monogram" usa `"p":119.48`, que o conversor mostra como US$ 21,00.
+`/en/custom-tattoo-symbol/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O expresso de 24 horas fica em `data-paypal-expresso="31|link"` (31 é o total). `/en/simbolo-para-tatuagem/` só redireciona para lá. Não mostre preço em real nessa página. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página e na descrição.
 
 ## Ano Novo, Marca Nova
 
@@ -57,6 +57,10 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 - **Troca de peças:** funciona como no orçamento de casamento. São três incluídas (`INCLUI`) e R$ 75 por peça extra (`EXTRA`), no script da página. Se o valor mudar, altere também o texto do FAQ (na página e no JSON-LD). Cada opção em `.opcoes` tem o mesmo `value` do `data-id` da simulação em `.pecas`.
 - **Simulação das peças:** o nome digitado aparece nas peças escolhidas (`[data-nome]`). O nome também entra na mensagem dos botões de WhatsApp da página. Ele não é enviado ao Analytics.
 - **Projetos em várias áreas:** foto à esquerda e lista à direita. A ordem das fotos em `.areas-fotos` é a mesma das áreas em `.areas-nomes`; ao incluir um projeto, acrescente nos dois. Não use nome de cliente: só a área.
+
+## Monograma de casamento em inglês
+
+`/en/wedding-monogram/` segue a mesma lógica: US$ 21 e expresso a US$ 31, com links próprios do PayPal ("Custom Wedding Monogram"). O atributo `data-data` no formulário pergunta a data do casamento. Não mostre preço em real nessa página. Nas páginas em inglês, o monograma custa US$ 21; na Início e no orçamento o valor é `119.48`, que o conversor mostra como US$ 21,00.
 
 ## Segurança e publicação
 
