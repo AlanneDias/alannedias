@@ -17,7 +17,7 @@
     const base=url.pathname.replace(/^\/(?:pt-pt|en|es)(?=\/|$)/,'')||'/';
     if(!localizedRoutes.has(base))return;
     anchor.href=current.prefix+base+url.search+url.hash;
-    if(base==='/blog/' && /^(?:BLOG)(?: \(PT(?:-BR)?\))?$/i.test(anchor.textContent.trim()))anchor.textContent='BLOG';
+    if(base==='/blog/' && !anchor.closest('footer') && /^(?:BLOG)(?: \(PT(?:-BR)?\))?$/i.test(anchor.textContent.trim()))anchor.textContent='BLOG';
   });
   const dock=document.querySelector('.studio-dock,nav.dock');
   if(dock && !Array.from(dock.querySelectorAll('a')).some(a=>new URL(a.href,location.origin).pathname===current.prefix+'/blog/')){
