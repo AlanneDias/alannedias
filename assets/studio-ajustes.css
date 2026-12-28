@@ -91,4 +91,31 @@
   .art-ex span { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; gap: 0 1rem !important; padding: 14px 16px !important; font-size: 1.0625rem !important; }
   .art-ex b { font-weight: 500 !important; }
   @media (max-width: 760px) { .home-pj ul { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+
+  /* ───── Padrão das páginas de compra e campanha (<body class="padrao">): mesmo fundo, topo, largura, títulos e botão do resto do site */
+  body.padrao { background: #ECECEC !important; }
+  body.padrao > .topo-padrao { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; box-sizing: border-box !important; width: min(1200px, calc(100% - 128px)) !important; min-height: 56px !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  body.padrao .topo-logo { display: inline-flex !important; align-items: center !important; min-height: 44px !important; font: 400 17px/1 'Josefin Sans', sans-serif !important; letter-spacing: .14em !important; color: #0A0A0A !important; text-decoration: none !important; white-space: nowrap !important; }
+  body.padrao .topo-lado { display: flex !important; align-items: center !important; gap: 8px !important; }
+  body.padrao .topo-lado :is(.idioma a, .topo-link) { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 40px !important; min-height: 44px !important; padding: 0 !important; font: 400 13px/1 Jost, Arial, sans-serif !important; letter-spacing: .08em !important; color: #0A0A0A !important; text-transform: uppercase !important; }
+  body.padrao .topo-lado .topo-link { padding: 0 12px !important; text-decoration: none !important; }
+  body.padrao .topo-bt { display: inline-flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; min-height: 44px !important; padding: 0 20px !important; border-radius: 999px !important; background: #85CED1 !important; color: #0A0A0A !important; font: 400 13px/1 Jost, Arial, sans-serif !important; letter-spacing: .08em !important; text-decoration: none !important; white-space: nowrap !important; }
+  body.padrao :is(.topo-bt, .pay, .btn-fim, .cf .cf-btn):hover { background: #6FBFC3 !important; }
+  body.padrao :is(.pay, .btn-fim, .cf .cf-btn) { min-height: 48px !important; border: 0 !important; background: #85CED1 !important; color: #0A0A0A !important; font-weight: 400 !important; font-size: 14px !important; letter-spacing: .06em !important; }
+  body.padrao .wrap { width: min(1200px, calc(100% - 128px)) !important; max-width: none !important; }
+  body.padrao :is(h1, h2) { font-weight: 200 !important; font-variation-settings: "wght" 200 !important; letter-spacing: .04em !important; }
+  body.padrao h2:not(.cf h2, .reveal h2) { font-size: clamp(24px, 2.78vw, 38px) !important; }
+
+
+  @media (max-width: 760px) {
+    body.padrao > .topo-padrao, body.padrao .wrap { width: calc(100% - 40px) !important; }
+    body.padrao .topo-logo { font-size: 15px !important; }
+    body.padrao .topo-bt { min-height: 40px !important; padding: 0 14px !important; }
+  }
+  @media (max-width: 359px) { body.padrao .topo-bt { display: none !important; } }
+  /* Links do rodapé iguais em todas as páginas */
+  html body footer.studio-footer a { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; }
+  /* Legenda dos projetos em duas linhas: competência e segmento */
+  body :is(.home-pj, .srv-fotos) :is(li, figure) b { display: block !important; margin-top: 4px !important; font: 500 16px/1.35 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #0A0A0A !important; }
+  body :is(.home-pj, .srv-fotos) :is(li, figure) small { display: block !important; font: 400 15px/1.4 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #303030 !important; }
 }

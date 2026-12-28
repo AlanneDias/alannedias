@@ -68,9 +68,16 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Páginas de serviço e início
 
-- Páginas de serviço usam `<main class="srv">`: foto, preço e botão no topo, projetos, blocos com título à esquerda e texto à direita. O estilo fica no fim de `assets/studio-ajustes.css`; as fotos quadradas, em `img/projetos/`. Legenda só com a área, sem nome de cliente. Sem subtítulos: só entra texto que informa.
+- Páginas de serviço usam `<main class="srv">`: foto, preço e botão no topo, projetos, blocos com título à esquerda e texto à direita. O estilo fica no fim de `assets/studio-ajustes.css`; as fotos quadradas, em `img/projetos/`. Legenda em duas linhas (`<b>` competência, `<small>` segmento), sem nome de cliente. Sem subtítulos: só entra texto que informa.
 - A capa da Início (foto, "Brand & Web Designer", menu) não deve ser alterada. A seção "Projetos" (`.home-pj`) vem depois de Serviços. Ordem dos serviços: empresas (branding), sites e catálogos (design digital), casamentos e, por último, monogramas, que são porta de entrada.
 - `/monogramas-para-tatuagem/` e `/en/monogramas-para-tatuagem/` só redirecionam para `/simbolo-para-tatuagem/` e `/en/custom-tattoo-symbol/`, que aparecem no Google.
+
+## Padrão entre as páginas
+
+- Todas as páginas usam fundo `#ECECEC`, logo "ALANNE DIAS" em Josefin 17 px, conteúdo de até 1200 px, títulos finos e botão principal `#85CED1`.
+- Páginas de compra e campanha (símbolo, monograma de casamento, Ano Novo) usam `<body class="padrao">` e `<header class="topo-padrao">`: logo, idioma e botão que leva ao formulário. Sem a barra Início/Sobre/Blog, para não tirar a pessoa da compra. Estilo em `assets/studio-ajustes.css`.
+- Rodapé único em todas as páginas: serviços, studio, redes sociais, bandeiras de pagamento e aviso de medição. Estilo em `assets/studio-rodape.css`; ao mudar o HTML, mude em todas as páginas.
+- Valores: site a partir de R$ 800; hospedagem do site institucional R$ 60/mês ou R$ 720/ano; identidade visual e monograma de casamento com até 3 rodadas de ajustes.
 
 ## Segurança e publicação
 
