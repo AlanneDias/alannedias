@@ -48,7 +48,7 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Símbolo para tatuagem em inglês
 
-`/en/simbolo-para-tatuagem/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página, na descrição e no botão de idioma da versão em português. No orçamento em inglês, "1 monogram" usa `"p":119.48`, que o conversor mostra como US$ 21,00.
+`/en/custom-tattoo-symbol/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O expresso de 24 horas fica em `data-paypal-expresso="31|link"` (31 é o total). `/en/simbolo-para-tatuagem/` só redireciona para lá. Não mostre preço em real nessa página. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página e na descrição. No orçamento em inglês, "1 monogram" usa `"p":119.48`, que o conversor mostra como US$ 21,00.
 
 ## Ano Novo, Marca Nova
 

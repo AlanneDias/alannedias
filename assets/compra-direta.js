@@ -8,6 +8,7 @@
       data-paypal="14|https://www.paypal.com/ncp/payment/..." (opcional) mostra um segundo botão, com o valor em dólar
       data-aceite="frase" (opcional) mostra uma caixa que a cliente precisa marcar antes de pagar
       Página em inglês (<html lang="en">): use só data-paypal="21|link". O formulário sai em inglês e cobra em dólar.
+      data-paypal-expresso="31|link" (opcional) mostra a caixa Express 24 hours; 31 é o total, já com o adicional.
       Com o link vazio (data-paypal="21|"), o pedido vai para o WhatsApp, para o Studio enviar a cobrança.
    2) Botão que abre o mesmo formulário numa janela (página de orçamento):
       <a data-compra="tatuagem" data-produto="..." data-valor="97" href="https://www.mercadopago.com.br/link/...">Pagar</a> */
@@ -80,18 +81,19 @@
     el.classList.add('cf');
     el.innerHTML =
       (cfg.mostrarPreco ? '<p class="cf-price" aria-live="polite" style="font-size:34px!important;line-height:1.1!important;margin:0 0 4px!important"></p>' : '') +
-      '<label class="cf-f"><span>' + t('O que vai no monograma', 'What goes in the symbol') + '</span><input type="text" name="texto" placeholder="' + (cfg.uso === 'casamento' ? t('Ex.: A &amp; G', 'E.g. A &amp; G') : t('Ex.: Helena, H.M. ou 12.03', 'E.g. Helena, H.M. or 03.12')) + '" autocomplete="off" required></label>' +
+      '<label class="cf-f"><span>' + t('O que vai no monograma', 'What goes into your symbol') + '</span><input type="text" name="texto" placeholder="' + (cfg.uso === 'casamento' ? t('Ex.: A &amp; G', 'E.g. A &amp; G') : t('Ex.: Helena, H.M. ou 12.03', 'E.g. Helena, H.M. or 03.12')) + '" autocomplete="off" required></label>' +
       (cfg.video ? '<label class="cf-check"><input type="checkbox" name="video"><span>Adicionar o vídeo do monograma sendo desenhado (+&nbsp;' + brl(cfg.video.valor - cfg.base.valor).replace(' ', '&nbsp;') + ')</span></label>' : '') +
+      (cfg.expresso ? '<label class="cf-check"><input type="checkbox" name="expresso"><span>Express 24 hours +US$&nbsp;' + (cfg.expresso.valor - cfg.paypal.valor) + '</span></label>' : '') +
       '<label class="cf-f"><span>' + t('Seu nome (para o pedido)', 'Your name') + '</span><input type="text" name="nome" autocomplete="name" required value="' + esc(s.nome || '') + '"></label>' +
       '<label class="cf-f"><span>' + t('Seu WhatsApp (com DDD)', 'Your WhatsApp (with country code)') + '</span><input type="tel" name="zap" autocomplete="tel" inputmode="tel" placeholder="' + t('(11) 91234-5678', '+1 555 123 4567') + '" required value="' + esc(s.zap || '') + '"></label>' +
-      '<label class="cf-f"><span>' + t('Seu e-mail (para receber a arte)', 'Your email (to receive the design)') + '</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
+      '<label class="cf-f"><span>' + t('Seu e-mail (para receber a arte)', 'Your email (to receive the artwork)') + '</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
       (cfg.aceite ? '<label class="cf-check"><input type="checkbox" name="aceite" required style="flex:none"><span>' + esc(cfg.aceite) + '</span></label>' : '') +
       '<p class="cf-err" role="alert"></p>' +
       (cfg.base ? '<button class="cf-btn cf-mp" type="button"></button>' : '') +
       (cfg.paypal ? '<button class="cf-btn' + (cfg.base ? ' cf-pp' : '') + ' cf-usd" type="button"></button>' : '') +
       BANDEIRAS +
-      '<p class="cf-small">' + (!cfg.base ? (cfg.paypal.link ? 'You will be taken to PayPal. Pay with your PayPal account or a card, in US dollars.' : 'Your order opens on WhatsApp and I send you the PayPal request in US dollars.') + ' After the payment is confirmed, you receive an email with the date and the link to your folder. The design arrives in 3 to 5 business days.</p>' : (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe por e-mail a previsão e o link da sua pasta. A apresentação chega em 3 a 5 dias úteis.</p>');
-    var btn = el.querySelector('.cf-mp'), pp = el.querySelector('.cf-usd'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
+      '<p class="cf-small">' + (!cfg.base ? (cfg.paypal.link ? 'You will be taken to PayPal. Pay with your PayPal account or a card, in US dollars.' : 'Your order opens on WhatsApp and I send you the PayPal request in US dollars.') + ' After the payment is confirmed, you receive an email with the date and the link to your folder. <span class="cf-prazo">The artwork arrives in 3 to 5 business days.</span></p>' : (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe por e-mail a previsão e o link da sua pasta. A apresentação chega em 3 a 5 dias úteis.</p>');
+    var btn = el.querySelector('.cf-mp'), pp = el.querySelector('.cf-usd'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]'), exp = el.querySelector('[name=expresso]');
     if (!cfg.base) {
       /* no exterior: sem Pix, Mercado Pago e Elo; com PayPal */
       el.querySelectorAll('.cf-flags li').forEach(function (li) { if (/^(Pix|Mercado Pago|Elo)$/.test(li.title)) li.remove(); });
@@ -99,21 +101,23 @@
       fl.insertAdjacentHTML('afterbegin', '<li title="PayPal"><svg viewBox="0 0 48 30" role="img" aria-label="PayPal"><rect x=".5" y=".5" width="47" height="29" rx="4" fill="#fff" stroke="#D9D9D9"/><text x="24" y="19.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle" font-size="11" font-style="italic"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></li>');
     }
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
-    function pintar() { var a = atual(); if (btn) btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = cfg.base ? 'Pagar com PayPal · US$ ' + cfg.paypal.valor : (el.getAttribute('data-btn') || 'Pay US$' + cfg.paypal.valor); if (price) price.textContent = a ? brl(a.valor) : 'US$' + cfg.paypal.valor; }
+    function dolar() { return exp && exp.checked ? cfg.expresso : cfg.paypal; }
+    function pintar() { var pz = el.querySelector('.cf-prazo'); if (pz && exp) pz.textContent = exp.checked ? 'Express: the artwork arrives within 24 hours after the payment is confirmed. Total: US$ ' + cfg.expresso.valor + '.' : 'The artwork arrives in 3 to 5 business days.'; var a = atual(); if (btn) btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = cfg.base ? 'Pagar com PayPal · US$ ' + cfg.paypal.valor : (el.getAttribute('data-btn') || 'Pay US$' + cfg.paypal.valor) + (exp ? ' · US$ ' + dolar().valor : ''); if (price) price.textContent = a ? brl(a.valor) : 'US$' + cfg.paypal.valor; }
     if (vid) vid.addEventListener('change', pintar);
+    if (exp) exp.addEventListener('change', pintar);
     el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();
     window.addEventListener('pageshow', function (e) { if (e.persisted) { if (btn) btn.disabled = false; if (pp) pp.disabled = false; pintar(); } });
     function pagar(bt, usd) {
       var d = { texto: el.querySelector('[name=texto]').value.trim(), nome: el.querySelector('[name=nome]').value.trim(), email: el.querySelector('[name=email]').value.trim(), zap: el.querySelector('[name=zap]').value.trim() };
       function falha(n, m) { var i = el.querySelector('[name=' + n + ']'); err.textContent = m; i.classList.add('cf-bad'); i.setAttribute('aria-invalid', 'true'); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); i.focus({ preventScroll: true }); }
-      if (!d.texto) { falha('texto', t('Escreva o que vai no monograma.', 'Write what goes in the symbol.')); return; }
+      if (!d.texto) { falha('texto', t('Escreva o que vai no monograma.', 'Write what goes into your symbol.')); return; }
       if (!d.nome) { falha('nome', t('Escreva seu nome.', 'Write your name.')); return; }
       var dig = d.zap.replace(/\D/g, ''); if (usd ? (dig.length < 7 || dig.length > 15) : (dig.length < 10 || dig.length > 13)) { falha('zap', usd ? t('Confira o WhatsApp: escreva o código do país e o número, como +351 912 345 678.', 'Check your WhatsApp: write the country code and number, like +1 555 123 4567.') : 'Confira o WhatsApp: escreva o DDD e o número, como (11) 91234-5678.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { falha('email', t('Esse e-mail está incompleto. Confira o @ e o final, como .com.', 'This email looks incomplete. Check the @ and the ending, like .com.')); return; }
       if (cfg.aceite && !el.querySelector('[name=aceite]').checked) { falha('aceite', t('Marque a caixa acima para continuar.', 'Tick the box above to continue.')); return; }
       err.textContent = '';
-      var a = usd ? cfg.paypal : atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '');
+      var a = usd ? dolar() : atual(), produto = cfg.produto + (vid && vid.checked ? ' com vídeo' : '') + (usd && exp && exp.checked ? ' expresso 24 horas' : '');
       if (btn) btn.disabled = true; if (pp) pp.disabled = true; bt.textContent = t('Abrindo o pagamento…', 'Opening payment…');
       try { localStorage.setItem('cd_dados', JSON.stringify({ nome: d.nome, email: d.email, zap: d.zap })); } catch (x) {}
       var body = new URLSearchParams();
@@ -132,7 +136,7 @@
       px('InitiateCheckout', { value: a.valor, currency: usd ? 'USD' : 'BRL', content_name: produto, content_category: cfg.uso }, ped);
       g('begin_checkout', { value: a.valor, currency: usd ? 'USD' : 'BRL', items: [{ item_name: produto }] });
       var foi = false;
-      function ir() { if (foi) return; foi = true; location.href = a.link || ZAP + encodeURIComponent('Hi Alanne! I would like to order the custom tattoo symbol (US$' + a.valor + '). Order: ' + ped + '. Symbol: ' + d.texto + '. Name: ' + d.nome + '. Email: ' + d.email + '.'); }
+      function ir() { if (foi) return; foi = true; location.href = a.link || ZAP + encodeURIComponent('Hi Alanne! I would like to order the custom tattoo symbol' + (exp && exp.checked ? ', Express 24 hours' : '') + ' (US$ ' + a.valor + '). Order: ' + ped + '. Symbol: ' + d.texto + '. Name: ' + d.nome + '. Email: ' + d.email + '.'); }
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).then(ir, ir);
       setTimeout(ir, 2500);
     }
@@ -142,7 +146,7 @@
 
   document.querySelectorAll('[data-compra-form]').forEach(function (el) {
     montar(el, { uso: el.getAttribute('data-uso') || 'tatuagem', produto: el.getAttribute('data-produto') || 'Monograma',
-                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), paypal: opPP(el.getAttribute('data-paypal')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
+                 base: op(el.getAttribute('data-base')), video: op(el.getAttribute('data-video')), paypal: opPP(el.getAttribute('data-paypal')), expresso: opPP(el.getAttribute('data-paypal-expresso')), mostrarPreco: el.hasAttribute('data-preco'), aceite: el.getAttribute('data-aceite') });
   });
 
   var prim = document.querySelector('[data-compra-form]');
