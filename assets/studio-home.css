@@ -443,7 +443,6 @@
   /* ───────── Rodapé ───────── */
   body[data-studio-page="home"] .studio-footer {
     border-top: 0 !important;
-    padding: clamp(1.5rem, 3vw, 2.25rem) 0 .25rem !important;
   }
   body[data-studio-page="home"] .studio-footer-links a {
     min-width: 2.75rem !important;

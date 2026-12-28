@@ -1,0 +1,25 @@
+/* Rodapé único do site. Mudanças de visual do rodapé são feitas só aqui. */
+@font-face{font-family:Jost;src:url('/assets/fonts/jost-latin.woff2') format('woff2');font-display:swap;font-weight:300 500}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer{display:block!important;box-sizing:border-box!important;float:none!important;clear:both;
+  width:min(1152px,calc(100vw - 128px))!important;max-width:none!important;margin:0 0 0 50%!important;transform:translateX(-50%)!important;
+  padding:48px 0!important;border:0!important;background:none!important;color:#3F3D3A!important;font-family:Jost,Arial,sans-serif!important;font-weight:400;text-align:left!important;opacity:1!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-inner{display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer p{margin:0!important;padding:0!important;max-width:none!important;font:400 12px/1.5 Jost,Arial,sans-serif!important;color:#3F3D3A!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-credit{letter-spacing:.14em!important;text-transform:uppercase}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links{display:flex!important;align-items:center;gap:4px!important;margin:0 -12px 0 0!important;padding:0!important;width:auto!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links a{display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#3F3D3A!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links a:hover{opacity:.6}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links a:focus-visible{outline:2px solid #0A0A0A!important;outline-offset:0}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links svg{display:block;width:20px!important;height:20px!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-pay{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:8px!important;list-style:none!important;margin:16px 0!important;padding:0!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-pay li{display:block!important;line-height:0;margin:0!important;padding:0!important;border:0!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-pay svg{display:block;width:48px!important;height:30px!important}
+html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-credit span{margin:0 .35em!important;padding:0!important}
+@media (max-width:760px){
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer{width:calc(100vw - 40px)!important;padding:32px 0 96px!important}
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body:has(.studio-dock,.fixed>.cta) footer.studio-footer{padding-bottom:152px!important}
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-inner{flex-direction:column;align-items:flex-start!important;gap:8px!important}
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-links{margin:0 0 0 -12px!important}
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-pay{gap:6px!important}
+  html:not(#_):not(#__):not(#___):not(#____):not(#_____) body footer.studio-footer .studio-footer-pay svg{width:42px!important;height:26px!important}
+}
