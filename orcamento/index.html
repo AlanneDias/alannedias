@@ -436,7 +436,7 @@ const brl = v => window.StudioFx?.format(v) ?? ('R$ ' + v.toLocaleString('pt-BR'
 const emCentavos = valor => Math.round((valor + Number.EPSILON) * 100) / 100;
 const categoriaAtual = () => CATS.find(c=>c.id===atual);
 const precoFixo = () => atual==='monograma' || (atual==='casamento' && st.casamento.base==='mono');
-const pix = total => emCentavos(total*(precoFixo()?1:0.95));
+const pix = total => emCentavos(total*(precoFixo()||atual==='casamento'?1:0.95));
 
 // Urgência de 48 horas só para monogramas (inclui o monograma do casal).
 function aceitaUrgencia(id){return id==='monograma'||(id==='casamento'&&st.casamento?.base==='mono');}
@@ -689,7 +689,7 @@ function renderResumo(){
   document.getElementById('total-label').textContent=atual==='site'?'Total inicial estimado':'Total estimado';
   document.getElementById('total').textContent=prefixo+brl(T);
   const P=pix(T);
-  document.getElementById('pix').textContent=!T?'':window.StudioFx?.currency!=='BRL'?(window.StudioFx?.note()||''):(P<T?'ou '+prefixo.toLowerCase()+brl(P)+' no Pix · cartão em até 3x':precoFixo()?'Pix ou cartão · acréscimo no parcelado':'Pix ou cartão em até 3x');
+  document.getElementById('pix').textContent=!T?'':window.StudioFx?.currency!=='BRL'?(window.StudioFx?.note()||''):(P<T?'ou '+prefixo.toLowerCase()+brl(P)+' no Pix · cartão em até 3x':atual==='casamento'&&!precoFixo()?'No Pix, metade para reservar e metade na entrega · cartão em até 3x com acréscimo':precoFixo()?'Pix ou cartão · acréscimo no parcelado':'Pix ou cartão em até 3x');
   const z=document.getElementById('zap'), cp=document.getElementById('copiar'), av=document.getElementById('aviso');
   const pronto = temPedido();
   const delivery=document.getElementById('quote-summary-delivery');

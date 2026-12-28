@@ -2,8 +2,10 @@
 (() => {
   const raiz = document.querySelector('[data-pedido]');
   if (!raiz) return;
-  const { titulo, preco, inclui, extra, diasUteis } = JSON.parse(raiz.dataset.pedido);
-  const reais = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  const { preco, inclui, extra, diasUteis, ...T } = JSON.parse(raiz.dataset.pedido);
+  const lang = document.documentElement.lang || 'pt-BR';
+  const reais = v => window.StudioFx?.format(v) ?? 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  const faltam = n => n === 1 ? T.falta1 : T.faltaN.replace('{n}', n);
   const caixas = [...raiz.querySelectorAll('.pd-l input')];
   const q = s => raiz.querySelector(s);
   const escolhidas = [];
@@ -28,19 +30,20 @@
     q('.pd-r ul').replaceChildren(...[...q('.pd-r').dataset.base.split('|')].map(n => linha(n)),
       ...escolhidas.map((n, i) => linha(n, i >= inclui ? '+ ' + reais(extra) : '')));
     const falta = inclui - escolhidas.length;
-    if (falta > 0) q('.pd-r ul').append(linha(falta === 1 ? '1 arte para escolher' : falta + ' artes para escolher'));
+    if (falta > 0) q('.pd-r ul').append(linha(faltam(falta)));
     q('.pd-t strong').textContent = reais(total);
-    q('[data-pix]').textContent = reais(Math.round(total * 95) / 100);
+    const metade = q('[data-metade]');
+    if (metade) metade.textContent = reais(total / 2);
 
     const v = q('.pd-data input').value, data = v && new Date(v + 'T00:00');
     const dias = data ? uteisAte(data) : null;
     const aviso = q('.pd-av');
     aviso.hidden = !(data && dias < diasUteis);
-    let t = 'Olá, Alanne! Quero a ' + titulo + '.\n';
-    if (escolhidas.length) t += '\nArtes que escolhi:\n' + escolhidas.map((n, i) => '• ' + n + (i >= inclui ? ' (extra)' : '')).join('\n') + '\n';
-    if (falta > 0) t += '\nFalta escolher ' + (falta === 1 ? '1 arte' : falta + ' artes') + '.\n';
-    t += '\nTotal: ' + reais(total);
-    if (data) t += '\nData do casamento: ' + data.toLocaleDateString('pt-BR');
+    let t = T.ola + '\n';
+    if (escolhidas.length) t += '\n' + T.artes + '\n' + escolhidas.map((n, i) => '• ' + n + (i >= inclui ? ' (' + T.extraTxt + ')' : '')).join('\n') + '\n';
+    if (falta > 0) t += '\n' + faltam(falta) + '\n';
+    t += '\n' + T.total + ': ' + reais(total);
+    if (data) t += '\n' + T.data + ': ' + data.toLocaleDateString(lang === 'en' ? 'en-US' : lang, { day: 'numeric', month: 'long', year: 'numeric' });
     q('.pd-r .cta').href = 'https://wa.me/5583998361156?text=' + encodeURIComponent(t);
   }
   raiz.addEventListener('change', e => {
@@ -53,4 +56,5 @@
   });
   caixas.forEach(c => c.checked && escolhidas.push(c.value)); // volta do navegador
   atualizar();
+  window.addEventListener('studio:fx-ready', atualizar);
 })();
