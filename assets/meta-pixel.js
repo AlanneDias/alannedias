@@ -13,5 +13,5 @@
   window.fbq('init', ID);
   window.fbq('track', 'PageView');
   var r = document.querySelector('footer');
-  if (r) { var a = document.createElement('p'); a.textContent = 'Este site usa Google Analytics e o Pixel da Meta para medir visitas e anúncios.'; a.style.cssText = 'max-width:1100px;margin:0 auto;padding:0 20px 24px;font-size:.85rem;opacity:.8'; r.appendChild(a); }
+  if (r) { var a = document.createElement('p'); a.textContent = 'Este site usa Google Analytics e o Pixel da Meta para medir visitas e anúncios.'; a.style.cssText = 'max-width:1100px;margin:0 auto;padding:0 20px 24px;font-size:.85rem;opacity:.8'; (r.querySelector('.ft') ? (a.style.cssText = 'grid-column:1/-1;margin:-1.5rem 0 0;font-size:.85rem', r.querySelector('.ft')) : r).appendChild(a); }
 })();
