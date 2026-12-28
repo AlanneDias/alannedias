@@ -47,6 +47,7 @@
     '.cf input.cf-bad{border-color:#b42318!important;box-shadow:0 0 0 1px #b42318}' +
     '.cf .cf-f{display:grid;gap:6px;text-align:left}.cf .cf-f span{font:400 14px/1.3 Jost,Arial,sans-serif;color:#303030}' +
     '.cf .cf-err{color:#b42318;font-size:14px;margin:0;min-height:1.2em}' +
+    '.cf .cf-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin:0;padding:0}.cf .cf-flags li{display:block;line-height:0;margin:0;padding:0;border:0}.cf .cf-flags svg{display:block;width:42px;height:26px}' +
     '.cf .cf-small{font-size:14px;color:#303030;margin:0}' +
     '.cd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9999}' +
     '@media(min-width:640px){.cd-bg{align-items:center;padding:24px}}' +
@@ -64,6 +65,9 @@
 
   function opPP(s) { if (!s) return null; var p = s.split('|'); return { valor: +p[0], link: p[1] }; }
 
+  /* bandeiras aceitas, logo abaixo do botão de pagamento */
+  var BANDEIRAS = "<ul class=\"cf-flags\" aria-label=\"Formas de pagamento\"><li title=\"Pix\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"Pix\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#fff\" stroke=\"#D9D9D9\"/><g transform=\"translate(13 15) rotate(45)\"><rect x=\"-5.5\" y=\"-5.5\" width=\"11\" height=\"11\" rx=\"2.6\" fill=\"none\" stroke=\"#32BCAD\" stroke-width=\"2.4\"/></g><text x=\"32\" y=\"19.5\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"12\" fill=\"#32BCAD\">pix</text></svg></li><li title=\"Mercado Pago\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"Mercado Pago\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#00B1EA\"/><text x=\"24\" y=\"13.5\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"7.6\" fill=\"#fff\">mercado</text><text x=\"24\" y=\"22.5\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"7.6\" fill=\"#fff\">pago</text></svg></li><li title=\"Visa\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"Visa\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#1434CB\"/><text x=\"24\" y=\"20\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#fff\" letter-spacing=\".5\">VISA</text></svg></li><li title=\"Mastercard\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"Mastercard\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#252525\"/><circle cx=\"19.5\" cy=\"15\" r=\"7.5\" fill=\"#EB001B\"/><circle cx=\"28.5\" cy=\"15\" r=\"7.5\" fill=\"#F79E1B\"/><path d=\"M24 9a7.5 7.5 0 0 1 0 12a7.5 7.5 0 0 1 0-12z\" fill=\"#FF5F00\"/></svg></li><li title=\"Elo\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"Elo\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#000\"/><circle cx=\"11\" cy=\"10\" r=\"2.4\" fill=\"#FFCB05\"/><circle cx=\"8.6\" cy=\"15\" r=\"2.4\" fill=\"#00A4E0\"/><circle cx=\"11\" cy=\"20\" r=\"2.4\" fill=\"#EF4123\"/><text x=\"28\" y=\"20\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"13\" fill=\"#fff\">elo</text></svg></li><li title=\"American Express\"><svg viewBox=\"0 0 48 30\"  role=\"img\" aria-label=\"American Express\"><rect x=\".5\" y=\".5\" width=\"47\" height=\"29\" rx=\"4\" fill=\"#2E77BC\"/><text x=\"24\" y=\"14\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#fff\">AMERICAN</text><text x=\"24\" y=\"23\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#fff\">EXPRESS</text></svg></li></ul>";
+
   /* monta o formulário dentro de "el" e chama "fim" ao enviar */
   function montar(el, cfg) {
     var s = salvo();
@@ -79,6 +83,7 @@
       '<p class="cf-err" role="alert"></p>' +
       '<button class="cf-btn cf-mp" type="button"></button>' +
       (cfg.paypal ? '<button class="cf-btn cf-pp" type="button"></button>' : '') +
+      BANDEIRAS +
       '<p class="cf-small">' + (cfg.paypal ? 'Mercado Pago: Pix ou cartão, em real. PayPal: para quem mora fora do Brasil, em dólar. No parcelado do Mercado Pago,' : 'Você vai para o Mercado Pago. Pix ou cartão; no parcelado,') + ' o acréscimo do cartão é pago por quem compra. Depois da confirmação, você recebe por e-mail a previsão e o link da sua pasta. A apresentação chega em 3 a 5 dias úteis.</p>';
     var btn = el.querySelector('.cf-mp'), pp = el.querySelector('.cf-pp'), err = el.querySelector('.cf-err'), price = el.querySelector('.cf-price'), vid = el.querySelector('[name=video]');
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
