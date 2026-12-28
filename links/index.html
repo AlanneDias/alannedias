@@ -15,46 +15,51 @@
 @font-face{font-family:"Josefin Sans";src:url('/assets/fonts/josefin-sans-latin.woff2') format('woff2');font-display:swap;font-weight:200 600}
 *{box-sizing:border-box}
 body{margin:0;background:#ECECEC;color:#0A0A0A;font:400 16px/1.5 Jost,Arial,sans-serif}
-main{width:min(100% - 32px,480px);margin:0 auto;padding:20px 0 32px}
-.topo{text-align:center}
-.topo img{display:block;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:#A3A3A3}
-h1{margin:0;font:300 1.35rem/1.2 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.topo p{margin:6px 0 0;color:#303030;line-height:1.45}
-ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
-li a{display:grid;grid-template-columns:112px 1fr;align-items:center;min-height:112px;background:#FAFAFA;color:inherit;text-decoration:none;border-radius:20px;overflow:hidden;transition:background .2s}
-li img{display:block;width:112px;height:100%;min-height:112px;object-fit:cover}
-li a>span{padding:14px 18px}
-li b{display:block;font:400 1.15rem/1.25 "Josefin Sans",sans-serif;letter-spacing:.03em}
-.preco{display:block;margin-top:6px;font:400 1.5rem/1.1 "Josefin Sans",sans-serif}
+main{width:min(100% - 32px,480px);margin:0 auto;padding:16px 0 32px}
+.topo{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}
+.topo img{display:block;width:76px;height:76px;border-radius:50%;background:#A3A3A3}
+h1{margin:0;font:300 1.2rem/1.2 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.topo p{margin:4px 0 0;font-size:.95rem;line-height:1.35}
+.prova{text-wrap:balance;margin:8px 0 0;color:#303030;font-size:.875rem;line-height:1.35}
+ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+li a{position:relative;display:grid;grid-template-columns:104px 1fr;align-items:center;min-height:104px;background:#FAFAFA;color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;transition:background .2s}
+li a::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border:solid #0A0A0A;border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+li img{display:block;width:104px;height:100%;min-height:104px;object-fit:cover}
+li a>span{padding:10px 36px 10px 14px}
+li b{display:block;font:400 1.0625rem/1.25 "Josefin Sans",sans-serif}
+.oque{display:block;color:#303030;font-size:.8125rem;line-height:1.35}
+.preco{display:block;margin-top:5px;font:400 1.375rem/1.1 "Josefin Sans",sans-serif}
 li a:hover,li a:active{background:#fff}
 a:focus-visible{outline:3px solid #0A0A0A;outline-offset:3px}
-.fim{margin-top:20px;text-align:center;color:#303030;font-size:.95rem}
+.fim{margin-top:8px;text-align:center;color:#303030;font-size:.95rem}
 .fim p{margin:4px 0 0}
-.zap{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;color:#0A0A0A;text-underline-offset:4px}
+.zap{display:inline-flex;align-items:center;gap:12px;min-height:52px;color:#0A0A0A;text-underline-offset:4px}.zap svg{box-sizing:border-box;width:48px;height:48px;padding:10px;border-radius:50%;background:#25D366}
 .nota{font-size:.8125rem}
-@media(max-width:340px){li a{grid-template-columns:92px 1fr}li img{width:92px}}
+@media(max-width:340px){li a{grid-template-columns:84px 1fr}li img{width:84px}.topo{grid-template-columns:60px 1fr}.topo img{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<div class="topo"><img src="/img/links-alanne.webp" alt="Alanne Dias" width="192" height="192" fetchpriority="high">
+<div class="topo"><img src="/img/links-alanne.webp" alt="Alanne Dias" width="192" height="192" fetchpriority="high"><div>
 <h1>Studio Alanne Dias</h1>
-<p>Transformo nomes em símbolos ✨<br><span lang="en">I turn names into symbols ✨</span></p></div>
+<p>Transformo nomes em símbolos<br><span lang="en">I turn names into symbols</span></p></div></div>
+<p class="prova">+980 símbolos criados desde 2019&nbsp;· 5.0 no Google em 30 avaliações</p>
 <ul>
-<li><a href="/simbolo-para-tatuagem/" lang="pt-BR" hreflang="pt-BR"><img src="/img/links-tatuagem-1.webp" alt="Símbolo de linhas finas tatuado no antebraço" width="320" height="320"><span><b>Símbolo para tatuagem</b><span class="preco">R$ 97</span></span></a></li>
-<li><a href="/monograma-casamento/" lang="pt-BR" hreflang="pt-BR"><img src="/img/links-casamento-1.webp" alt="Monograma A e G em dourado aplicado em envelope de casamento" width="320" height="320"><span><b>Monograma de casamento</b><span class="preco">R$ 97</span></span></a></li>
-<li><a href="/en/custom-tattoo-symbol/" lang="en" hreflang="en"><img src="/img/links-tatuagem-2.webp" alt="Fine line symbol tattooed on the wrist" width="320" height="320"><span><b>Custom tattoo symbol</b><span class="preco">US$ 21</span></span></a></li>
-<li><a href="/en/wedding-monogram/" lang="en" hreflang="en"><img src="/img/links-casamento-2.webp" alt="Gold M and E monogram on a wedding envelope" width="320" height="320"><span><b>Wedding monogram</b><span class="preco">US$ 21</span></span></a></li>
+<li><a href="/simbolo-para-tatuagem/" lang="pt-BR" hreflang="pt-BR"><img src="/img/links-tatuagem-1.webp" alt="Símbolo de linhas finas tatuado no antebraço" width="320" height="320"><span><b>Símbolo para tatuagem</b><span class="oque">Arquivo digital em 3 a 5 dias úteis</span><span class="preco">R$ 97</span></span></a></li>
+<li><a href="/monograma-casamento/" lang="pt-BR" hreflang="pt-BR"><img src="/img/links-casamento-1.webp" alt="Monograma A e G em dourado aplicado em envelope de casamento" width="320" height="320"><span><b>Monograma de casamento</b><span class="oque">3 opções em 3 a 5 dias úteis</span><span class="preco">R$ 97</span></span></a></li>
+<li><a href="/en/custom-tattoo-symbol/" lang="en" hreflang="en"><img src="/img/links-tatuagem-2.webp" alt="Fine line symbol tattooed on the wrist" width="320" height="320"><span><b>Custom tattoo symbol</b><span class="oque">Digital file in 3 to 5 business days</span><span class="preco">US$ 21</span></span></a></li>
+<li><a href="/en/wedding-monogram/" lang="en" hreflang="en"><img src="/img/links-casamento-2.webp" alt="Gold M and E monogram on a wedding envelope" width="320" height="320"><span><b>Wedding monogram</b><span class="oque">3 options in 3 to 5 business days</span><span class="preco">US$ 21</span></span></a></li>
 </ul>
+<script>/* Celular que não está em português: opções em inglês primeiro. */if(!/^pt/i.test(navigator.language||"pt"))document.querySelectorAll("li:has([lang=en])").forEach(function(l,i){l.parentNode.insertBefore(l,l.parentNode.children[i])})</script>
 <div class="fim">
-<a class="zap" href="https://wa.me/5583998361156?text=Ol%C3%A1%21%20Vim%20pelo%20link%20da%20bio%20e%20tenho%20uma%20d%C3%BAvida.">Dúvidas? Fale no WhatsApp</a>
-<p>+980 símbolos criados desde 2019 · 5.0 no Google em 30 avaliações</p>
+<a class="zap" href="https://wa.me/5583998361156?text=Ol%C3%A1%2C%20Alanne%21%20Vim%20do%20TikTok%20e%20quero%20saber%20mais%20sobre%20os%20s%C3%ADmbolos."><svg viewBox="0 0 32 32" width="48" height="48" aria-hidden="true"><path fill="#fff" d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.55 1.75 6.53L3 29l6.62-1.73a13 13 0 0 0 6.42 1.64h.01C23.24 28.91 29 23.2 29 16.02 29 8.83 23.24 3 16.04 3Zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.23-3.93 1.03 1.05-3.83-.26-.4a10.7 10.7 0 0 1-1.65-5.75c0-5.95 4.86-10.8 10.84-10.8 2.9 0 5.62 1.12 7.66 3.17a10.7 10.7 0 0 1 3.17 7.64c0 5.96-4.87 10.67-10.97 10.67Zm5.95-8.1c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.74.17-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.63-1.62a9.9 9.9 0 0 1-1.82-2.26c-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.7 0 1.6 1.17 3.14 1.33 3.36.16.22 2.3 3.5 5.57 4.91.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38Z"/></svg><span>Dúvidas? Fale no WhatsApp</span></a>
 <p class="nota">Este site usa o Google Analytics e o Pixel da Meta para medir visitas e anúncios.</p>
 </div>
 </main>
 <script>
 /* Leva a origem (utm, fbclid, ttclid) para a página de compra e conta cada toque. */
+if(/utm_source=(instagram|ig)/i.test(location.search)){var z=document.querySelector('.zap');z.href=z.href.replace('TikTok','Instagram')}
 document.querySelectorAll('li a').forEach(function(a){if(location.search)a.href+=location.search});
 document.addEventListener('click',function(e){var a=e.target.closest('main a');if(a&&typeof gtag==='function')gtag('event','link_bio',{destino:a.pathname.length>1&&a.host===location.host?a.pathname:'whatsapp',transport_type:'beacon'})});
 </script>

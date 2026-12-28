@@ -64,7 +64,7 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Página de links da bio
 
-`/links/` recebe o clique da bio do TikTok e do Instagram: quatro botões e o WhatsApp, sem menu. Use os endereços `https://alannedias.com/links/?utm_source=tiktok&utm_medium=bio` e `?utm_source=instagram&utm_medium=bio`: a origem segue até a planilha de pedidos. Os preços estão escritos na página; ao mudar um preço, altere aqui também. As fotos `img/links-*.webp` são recortes leves.
+`/links/` recebe o clique da bio do TikTok e do Instagram: quatro botões e o WhatsApp, sem menu. Use os endereços `https://alannedias.com/links/?utm_source=tiktok&utm_medium=bio` e `?utm_source=instagram&utm_medium=bio`: a origem segue até a planilha de pedidos. A mensagem do WhatsApp diz "Vim do TikTok"; com `utm_source=instagram`, diz "Vim do Instagram". Os preços estão escritos na página; ao mudar um preço, altere aqui também. As fotos `img/links-*.webp` são recortes leves.
 
 ## Segurança e publicação
 
