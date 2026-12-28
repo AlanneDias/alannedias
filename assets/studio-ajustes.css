@@ -1,0 +1,33 @@
+/* Leitura e acessibilidade em todas as páginas. Nenhuma cor nova: o contraste vem de letra maior,
+   peso maior e do preto que o site já usa.
+   É a PRIMEIRA folha de cada página: com !important, a camada declarada primeiro vence as outras. */
+@layer studio-ajustes {
+  /* Peso do texto corrido */
+  body :is(main, .wrap, .frame) :is(p, li, dd, td, summary, label):not([class]) { font-weight: 400 !important; }
+
+  /* Letras pequenas de menus, botões e rodapé */
+  body :is(.studio-dock, nav.dock) a,
+  body :is(.studio-quote, .studio-language-tab, .pill.cta) { font-size: 13px !important; letter-spacing: .08em !important; }
+  body :is(main .cta, main .btn, .lk, .studio-cta, .btn-fim, .pay) { font-size: 14px !important; letter-spacing: .06em !important; }
+  body :is(.lbl, .eyebrow, .pl, .stat-label, .studio-footer-credit, .studio-footer-note) { font-size: 13px !important; }
+  html body footer.studio-footer :is(.studio-footer-credit, .studio-footer-note) { font-size: 13px !important; color: #0A0A0A !important; }
+
+  /* Subtítulo da capa: preto cheio. No celular fica acima do título, fora do cabelo. */
+  .h2o h1.h2t .l3 { font-size: clamp(14px, 1.15vw, 17px) !important; letter-spacing: .12em !important; opacity: 1 !important; color: #0A0A0A !important; mix-blend-mode: normal !important; font-weight: 500 !important; font-variation-settings: "wght" 500 !important; }
+
+  /* Barra do topo com o mesmo fundo da página (sem faixa cinza nas páginas claras) */
+  body > header.studio-nav { background: inherit !important; }
+
+  /* Perguntas frequentes: toque de 44 px, sem traços */
+  main details, .wrap details { border: 0 !important; padding-block: 0 !important; }
+  main summary, .wrap summary { min-height: 44px !important; padding-block: 10px !important; }
+
+  /* Nome do estúdio com área de toque de 44 px */
+  body :is(.studio-logo, nav.nav .logo) { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
+
+  @media (max-width: 760px) {
+    .h2o h1.h2t { display: flex !important; flex-direction: column !important; top: 60px !important; }
+    .h2o h1.h2t .l3 { order: -1 !important; margin: 0 0 8px !important; padding: 0 16px !important; text-align: left !important; font-size: 13px !important; letter-spacing: .04em !important; }
+    body :is(.studio-dock, nav.dock) a { letter-spacing: .04em !important; }
+  }
+}

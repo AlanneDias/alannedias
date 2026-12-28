@@ -11,7 +11,7 @@
 </script>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="/assets/studio-ajustes.css?v=1">
 <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg?v=bolinha" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aqua-round"><meta name="theme-color" content="#ECECEC">
@@ -519,13 +519,14 @@ function renderPainel(){
 function diasUteisPrazoNormal(categoria, pacote){
   if(categoria==='site') return 15;
   if(categoria==='monograma' || pacote==='mono') return 5;
+  if(categoria==='casamento') return 20;
   return 10;
 }
 
 function prazoDaEntrega(categoria,pacote){
   if(pacote && st[categoria].urg) return 'Prazo de entrega urgente: até 48 horas.';
   if(categoria==='monograma'||(categoria==='casamento'&&pacote==='mono')) return 'Apresentação inicial em 3 a 5 dias úteis após a confirmação do pagamento.';
-  if(categoria==='casamento' && !pacote) return 'Monograma do casal: apresentação em 3 a 5 dias úteis após a confirmação do pagamento. Identidade visual para casamento: 10 dias úteis.';
+  if(categoria==='casamento' && !pacote) return 'Monograma do casal: apresentação em 3 a 5 dias úteis após a confirmação do pagamento. Identidade visual para casamento: 20 dias úteis.';
   const dias=diasUteisPrazoNormal(categoria, pacote);
   return 'Prazo de entrega: '+dias+' dias úteis.';
 }

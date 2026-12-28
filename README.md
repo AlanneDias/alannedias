@@ -25,7 +25,7 @@ O site tem só o tema claro. Não há botão para alternar, e o sistema escuro d
 - Para marcar à mão, use `data-btn="primary|secondary|tertiary"` (exemplo: "Conhecer o serviço" nos posts do blog, e os quatro botões da 404).
 - As regras ficam em `@layer studio-buttons` com `!important`, para vencer as regras antigas sem disputa de especificidade.
 - Botões lado a lado têm a mesma largura: no resumo do orçamento, "Enviar por e-mail" e "Copiar resumo" dividem a linha em duas colunas iguais.
-- Raios concêntricos: onde um cartão guarda outro elemento arredondado, o raio de fora é o de dentro mais o espaço entre eles (`--r-inner` + `--gap`). Vale hoje para o cartão de oferta do Ano Novo, Marca Nova.
+- Raios concêntricos: onde um cartão guarda outro elemento arredondado, o raio de fora é o de dentro mais o espaço entre eles (`--r-inner` + `--gap`).
 
 ## Botão flutuante do WhatsApp
 
@@ -35,6 +35,28 @@ O site tem só o tema claro. Não há botão para alternar, e o sistema escuro d
 - Cada clique conta como `whatsapp_click` no GA4: pelo `studio-analytics.js` nas páginas que o carregam e, nas demais, pelo próprio botão (com `placement: "floating"`). Nunca os dois.
 - Para tirar de uma página, remova a linha `<script src="/assets/studio-whatsapp.js…">` dela.
 - No Ano Novo, Marca Nova, o botão sobe quando a barra "Reservar pelo WhatsApp" aparece no celular, para não cobrir a barra.
+
+## Leitura e acessibilidade
+
+`assets/studio-ajustes.css` é a primeira folha de todas as páginas. Aumenta letras pequenas, reforça o peso do texto, garante 44 px de toque nas perguntas frequentes e tira os traços delas. Não cria cor nova. Precisa continuar sendo a primeira: com `!important`, a camada declarada primeiro vence as outras.
+
+Prazo da identidade visual de casamento: 20 dias úteis, na página de casamentos e no orçamento (`diasUteisPrazoNormal`, nos 4 idiomas).
+
+## Faixa de fotos e depoimentos
+
+`assets/studio-faixa.css` e `assets/studio-faixa.js` fazem a faixa que atravessa a tela e os depoimentos em `/simbolo-para-tatuagem/` e `/monograma-casamento/`. A faixa anda sozinha, para com o mouse, o toque ou o botão, e fica parada para quem pede menos animação. Os depoimentos são trechos de avaliações reais do Google (dez/2026: nota 5,0, 30 avaliações). Ao mudar, copie o texto da avaliação e atualize o número.
+
+## Símbolo para tatuagem em inglês
+
+`/en/simbolo-para-tatuagem/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página, na descrição e no botão de idioma da versão em português. No orçamento em inglês, "1 monogram" usa `"p":119.48`, que o conversor mostra como US$ 21,00.
+
+## Ano Novo, Marca Nova
+
+`/ano-novo-marca-nova/` tem o CSS num único bloco `<style>`. Todas as seções começam na mesma margem (`--edge`).
+
+- **Troca de peças:** funciona como no orçamento de casamento. São três incluídas (`INCLUI`) e R$ 75 por peça extra (`EXTRA`), no script da página. Se o valor mudar, altere também o texto do FAQ (na página e no JSON-LD). Cada opção em `.opcoes` tem o mesmo `value` do `data-id` da simulação em `.pecas`.
+- **Simulação das peças:** o nome digitado aparece nas peças escolhidas (`[data-nome]`). O nome também entra na mensagem dos botões de WhatsApp da página. Ele não é enviado ao Analytics.
+- **Projetos em várias áreas:** foto à esquerda e lista à direita. A ordem das fotos em `.areas-fotos` é a mesma das áreas em `.areas-nomes`; ao incluir um projeto, acrescente nos dois. Não use nome de cliente: só a área.
 
 ## Segurança e publicação
 
