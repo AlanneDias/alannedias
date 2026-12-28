@@ -1,5 +1,6 @@
 /* Pedido dentro da página do serviço: opções com foto, escolha das artes e resumo. */
 @layer studio-ajustes {
+  main.srv > .pd-h1 { margin-bottom: 1.8rem !important; font-size: clamp(2rem, 4.2vw, 3.6rem) !important; line-height: 1.1 !important; }
   main.srv .pd-op { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: clamp(20px, 3vw, 40px) !important; }
   .pd-op article { display: flex; flex-direction: column; }
   main.srv .pd-op img { display: block !important; width: 100% !important; max-width: none !important; aspect-ratio: 4 / 3 !important; height: auto !important; object-fit: cover !important; border-radius: 12px !important; }
@@ -24,6 +25,14 @@
   .pd-l small { grid-column: 2; font: 400 1rem/1.45 Jost, Arial, sans-serif; color: #303030; }
   .pd-l em { grid-column: 2; font: 500 1rem/1.45 Jost, Arial, sans-serif; color: #0A0A0A; }
   .pd-l em:empty { display: none; }
+  .pd-l input[type=radio] { border-radius: 50%; }
+  .pd-l.pd-1 { grid-template-columns: minmax(0,1fr); }
+  main.srv .pd-g h3 { margin: 1.8rem 0 .8rem !important; font: 500 1.125rem/1.35 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+  main.srv .pd-op.pd-4 { grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: clamp(16px, 2vw, 24px) !important; }
+  main.srv .pd-op.pd-4 img { aspect-ratio: 4 / 5 !important; }
+  main.srv .pd-op.pd-4 article { position: relative; }
+  .pd-op.pd-4 .cta::after { content: ""; position: absolute; inset: 0; }
+  main.srv .pd-pac p { max-width: none !important; }
   .pd-r { position: sticky; top: 76px; padding: clamp(20px, 2.2vw, 28px); border-radius: 12px; background: #FAFAFA; }
   main.srv .pd-r h3 { margin: 0 0 .8rem !important; font: 500 1.125rem/1.35 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
   main.srv .pd-r ul { list-style: none !important; margin: 0 0 1.2rem !important; padding: 0 !important; max-width: none !important; }
@@ -37,5 +46,6 @@
   main.srv .pd-r .pd-p { margin: 0 0 1.2rem !important; font-size: 1rem !important; line-height: 1.45 !important; }
   .pd-r .cta { width: 100% !important; justify-content: center !important; text-align: center !important; margin: 0 !important; }
   @media (max-width: 900px) { .pd-g { grid-template-columns: minmax(0,1fr); } .pd-r { position: static; } }
-  @media (max-width: 640px) { main.srv .pd-op, .pd-l { grid-template-columns: minmax(0,1fr) !important; } .pd-l label { padding: 13px 14px; } }
+  @media (max-width: 1000px) { main.srv .pd-op.pd-4 { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+  @media (max-width: 640px) { main.srv .pd-op.pd-4 { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 24px 12px !important; } .pd-op.pd-4 .cta { padding-inline: 14px !important; } main.srv .pd-op:not(.pd-4), .pd-l { grid-template-columns: minmax(0,1fr) !important; } .pd-l label { padding: 13px 14px; } }
 }
