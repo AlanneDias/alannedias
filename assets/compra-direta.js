@@ -8,7 +8,8 @@
       data-paypal="14|https://www.paypal.com/ncp/payment/..." (opcional) mostra um segundo botão, com o valor em dólar
       data-aceite="frase" (opcional) mostra uma caixa que a cliente precisa marcar antes de pagar
       Página em inglês (<html lang="en">): use só data-paypal="21|link". O formulário sai em inglês e cobra em dólar.
-      data-paypal-expresso="31|link" (opcional) mostra a caixa Express 24 hours; 31 é o total, já com o adicional.
+      data-paypal-expresso="31.50|link" (opcional) mostra a caixa Express 24 hours; 31.50 é o total, já com o adicional.
+      Fora do formulário, [data-preco-total] acompanha o total e [data-prazo] acompanha o prazo quando a caixa é marcada.
       data-data (opcional) pergunta a data do casamento; ela entra nas observações da planilha.
       Com o link vazio (data-paypal="21|"), o pedido vai para o WhatsApp, para o Studio enviar a cobrança.
    2) Botão que abre o mesmo formulário numa janela (página de orçamento):
@@ -67,6 +68,7 @@
   var ZAP = 'https://wa.me/5583998361156?text=';
   function g(n, p) { if (typeof gtag === 'function') gtag('event', n, p || {}); }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function usd2(v) { return v % 1 ? v.toFixed(2) : String(v); }
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
   function salvo() { try { return JSON.parse(localStorage.getItem('cd_dados') || '{}'); } catch (e) { return {}; } }
   function op(s) { if (!s) return null; var p = s.split('|'); return { valor: +p[0], link: MP + p[1] }; }
@@ -85,7 +87,7 @@
       '<label class="cf-f"><span>' + t('O que vai no monograma', cfg.uso === 'casamento' ? 'Initials or names of the couple' : 'What goes into your symbol') + '</span><input type="text" name="texto" placeholder="' + (cfg.uso === 'casamento' ? t('Ex.: A &amp; G', 'E.g. A &amp; G') : t('Ex.: Helena, H.M. ou 12.03', 'E.g. Helena, H.M. or 03.12')) + '" autocomplete="off" required></label>' +
       (cfg.data ? '<label class="cf-f"><span>' + t('Data do casamento (se já tiver)', 'Wedding date (if already set)') + '</span><input type="date" name="data"></label>' : '') +
       (cfg.video ? '<label class="cf-check"><input type="checkbox" name="video"><span>Adicionar o vídeo do monograma sendo desenhado (+&nbsp;' + brl(cfg.video.valor - cfg.base.valor).replace(' ', '&nbsp;') + ')</span></label>' : '') +
-      (cfg.expresso ? '<label class="cf-check"><input type="checkbox" name="expresso"><span>Express 24 hours +US$&nbsp;' + (cfg.expresso.valor - cfg.paypal.valor) + '</span></label>' : '') +
+      (cfg.expresso ? '<label class="cf-check"><input type="checkbox" name="expresso"><span>Express 24 hours +' + Math.round((cfg.expresso.valor / cfg.paypal.valor - 1) * 100) + '% (US$&nbsp;' + usd2(cfg.expresso.valor - cfg.paypal.valor) + ')</span></label>' : '') +
       '<label class="cf-f"><span>' + t('Seu nome (para o pedido)', 'Your name') + '</span><input type="text" name="nome" autocomplete="name" required value="' + esc(s.nome || '') + '"></label>' +
       '<label class="cf-f"><span>' + t('Seu WhatsApp (com DDD)', 'Your WhatsApp (with country code)') + '</span><input type="tel" name="zap" autocomplete="tel" inputmode="tel" placeholder="' + t('(11) 91234-5678', '+1 555 123 4567') + '" required value="' + esc(s.zap || '') + '"></label>' +
       '<label class="cf-f"><span>' + t('Seu e-mail (para receber a arte)', 'Your email (to receive the artwork)') + '</span><input type="email" name="email" autocomplete="email" inputmode="email" required value="' + esc(s.email || '') + '"></label>' +
@@ -104,9 +106,13 @@
     }
     function atual() { return vid && vid.checked ? cfg.video : cfg.base; }
     function dolar() { return exp && exp.checked ? cfg.expresso : cfg.paypal; }
-    function pintar() { var pz = el.querySelector('.cf-prazo'), oq = cfg.uso === 'casamento' ? 'the 3 options arrive' : 'the artwork arrives', Oq = 'T' + oq.slice(1); if (pz && exp) pz.textContent = exp.checked ? 'Express: ' + oq + ' within 24 hours after the payment is confirmed. Total: US$ ' + cfg.expresso.valor + '.' : Oq + ' in 3 to 5 business days.'; var a = atual(); if (btn) btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = cfg.base ? 'Pagar com PayPal · US$ ' + cfg.paypal.valor : (el.getAttribute('data-btn') || 'Pay US$' + cfg.paypal.valor) + (exp ? ' · US$ ' + dolar().valor : ''); if (price) price.textContent = a ? brl(a.valor) : 'US$ ' + dolar().valor; }
+    function pintar() { var pz = el.querySelector('.cf-prazo'), oq = cfg.uso === 'casamento' ? 'the 3 options arrive' : 'the artwork arrives', Oq = 'T' + oq.slice(1); if (pz && exp) pz.textContent = exp.checked ? 'Express: ' + oq + ' within 24 hours after the payment is confirmed. Total: US$ ' + usd2(cfg.expresso.valor) + '.' : Oq + ' in 3 to 5 business days.'; var a = atual(); if (btn) btn.textContent = el.getAttribute('data-btn') || 'Pague agora'; if (pp) pp.textContent = cfg.base ? 'Pagar com PayPal · US$ ' + cfg.paypal.valor : (el.getAttribute('data-btn') || 'Pay US$' + cfg.paypal.valor) + (exp ? ' · US$ ' + usd2(dolar().valor) : ''); if (price) price.textContent = a ? brl(a.valor) : 'US$ ' + usd2(dolar().valor); }
     if (vid) vid.addEventListener('change', pintar);
-    if (exp) exp.addEventListener('change', pintar);
+    if (exp) exp.addEventListener('change', function () {
+      pintar();
+      document.querySelectorAll('[data-preco-total]').forEach(function (e) { e.textContent = 'US$ ' + usd2(dolar().valor); });
+      document.querySelectorAll('[data-prazo]').forEach(function (e) { if (!e.dataset.normal) e.dataset.normal = e.textContent; e.textContent = exp.checked ? e.dataset.prazo : e.dataset.normal; });
+    });
     el.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('cf-bad')) { e.target.classList.remove('cf-bad'); e.target.removeAttribute('aria-invalid'); err.textContent = ''; } });
     pintar();
     window.addEventListener('pageshow', function (e) { if (e.persisted) { if (btn) btn.disabled = false; if (pp) pp.disabled = false; pintar(); } });
@@ -132,14 +138,14 @@
       body.append(E.zap, d.zap);
       var o = origem(), ped = codigo(), pago = /^(anuncio|cpc|ppc|paid.*)$/i.test(o.m || ''), meta = /^(meta|facebook|fb|instagram|ig)/i.test(o.s || '');
       var ori = (o.s || '') + (o.m ? '/' + o.m : '');
-      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + (usd ? 'US$ ' + a.valor : brl(a.valor)) + '). Pagamento pelo link do ' + (usd ? 'PayPal' : 'Mercado Pago') + '.' + (usd && !a.link ? ' FALTA ENVIAR A COBRANÇA DO PAYPAL.' : '') + (EN ? ' Cliente em inglês.' : '') + (dc ? ' Data do casamento: ' + dc.split('-').reverse().join('/') + '.' : '') + ' Pedido: ' + ped + '.' + (ori ? ' Veio de: ' + ori + '.' : '') + (o.c ? ' Campanha: ' + o.c + '.' : '') + (o.a ? ' Anúncio: ' + o.a + '.' : ''));
+      body.append(E.obs, 'COMPRA PELO SITE: ' + produto + ' (' + (usd ? 'US$ ' + usd2(a.valor).replace('.', ',') : brl(a.valor)) + '). Pagamento pelo link do ' + (usd ? 'PayPal' : 'Mercado Pago') + '.' + (usd && !a.link ? ' FALTA ENVIAR A COBRANÇA DO PAYPAL.' : '') + (EN ? ' Cliente em inglês.' : '') + (dc ? ' Data do casamento: ' + dc.split('-').reverse().join('/') + '.' : '') + ' Pedido: ' + ped + '.' + (ori ? ' Veio de: ' + ori + '.' : '') + (o.c ? ' Campanha: ' + o.c + '.' : '') + (o.a ? ' Anúncio: ' + o.a + '.' : ''));
       body.append(E.origem, pago && meta ? 'Anúncio no Instagram/Facebook' : 'Google / site');
       /* Dados técnicos da visita, lidos só pela planilha para ligar o pagamento ao anúncio. */
       body.append(E.cidade, 'Não informada (compra pelo site) #m=' + JSON.stringify({ p: ped, fbc: cookie('_fbc') || o.fbc || '', fbp: cookie('_fbp'), ua: navigator.userAgent.slice(0, 300), url: location.origin + location.pathname }));
       px('InitiateCheckout', { value: a.valor, currency: usd ? 'USD' : 'BRL', content_name: produto, content_category: cfg.uso }, ped);
       g('begin_checkout', { value: a.valor, currency: usd ? 'USD' : 'BRL', items: [{ item_name: produto }] });
       var foi = false;
-      function ir() { if (foi) return; foi = true; location.href = a.link || ZAP + encodeURIComponent('Hi Alanne! I would like to order the ' + (cfg.uso === 'casamento' ? 'wedding monogram' : 'custom tattoo symbol') + (exp && exp.checked ? ', Express 24 hours' : '') + ' (US$ ' + a.valor + '). Order: ' + ped + '. For: ' + d.texto + '. Name: ' + d.nome + '. Email: ' + d.email + '.'); }
+      function ir() { if (foi) return; foi = true; location.href = a.link || ZAP + encodeURIComponent('Hi Alanne! I would like to order the ' + (cfg.uso === 'casamento' ? 'wedding monogram' : 'custom tattoo symbol') + (exp && exp.checked ? ', Express 24 hours' : '') + ' (US$ ' + usd2(a.valor) + '). Order: ' + ped + '. For: ' + d.texto + '. Name: ' + d.nome + '. Email: ' + d.email + '.'); }
       fetch(FORM, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).then(ir, ir);
       setTimeout(ir, 2500);
     }

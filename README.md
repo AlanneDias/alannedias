@@ -48,7 +48,7 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Símbolo para tatuagem em inglês
 
-`/en/custom-tattoo-symbol/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O expresso de 24 horas fica em `data-paypal-expresso="31|link"` (31 é o total). `/en/simbolo-para-tatuagem/` só redireciona para lá. Não mostre preço em real nessa página. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página e na descrição.
+`/en/custom-tattoo-symbol/` cobra em dólar: o valor e o link ficam em `data-paypal="21|link"`, no formulário. O expresso de 24 horas fica em `data-paypal-expresso="31.50|link"` (31.50 é o total: US$ 21 + 50%). Se mudar, altere também o preço no link do PayPal. `/en/simbolo-para-tatuagem/` só redireciona para lá. Não mostre preço em real nessa página. O link é do PayPal (Links de pagamento, "Custom Tattoo Symbol"). Sem link, o pedido vai para o WhatsApp e a planilha recebe "FALTA ENVIAR A COBRANÇA DO PAYPAL". O preço também aparece no topo da página e na descrição.
 
 ## Ano Novo, Marca Nova
 
@@ -60,7 +60,7 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 ## Monograma de casamento em inglês
 
-`/en/wedding-monogram/` segue a mesma lógica: US$ 21 e expresso a US$ 31, com links próprios do PayPal ("Custom Wedding Monogram"). O atributo `data-data` no formulário pergunta a data do casamento. Não mostre preço em real nessa página. Nas páginas em inglês, o monograma custa US$ 21; na Início e no orçamento o valor é `119.48`, que o conversor mostra como US$ 21,00.
+`/en/wedding-monogram/` segue a mesma lógica: US$ 21 e expresso a US$ 31,50, com links próprios do PayPal ("Custom Wedding Monogram"). O atributo `data-data` no formulário pergunta a data do casamento. Não mostre preço em real nessa página. Nas páginas em inglês, o monograma custa US$ 21; na Início e no orçamento o valor é `119.48`, que o conversor mostra como US$ 21,00.
 
 ## Segurança e publicação
 
