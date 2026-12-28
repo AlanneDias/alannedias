@@ -30,4 +30,7 @@
     .h2o h1.h2t .l3 { order: -1 !important; margin: 0 0 8px !important; padding: 0 16px !important; text-align: left !important; font-size: 13px !important; letter-spacing: .04em !important; }
     body :is(.studio-dock, nav.dock) a { letter-spacing: .04em !important; }
   }
+
+/* orçamento: com urgência não há link de pagamento; o botão Pagar precisa sumir */
+#pagar[hidden]{display:none!important}
 }
