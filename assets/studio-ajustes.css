@@ -118,4 +118,24 @@
   /* Legenda dos projetos em duas linhas: competência e segmento */
   body :is(.home-pj, .srv-fotos) :is(li, figure) b { display: block !important; margin-top: 4px !important; font: 500 16px/1.35 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #0A0A0A !important; }
   body :is(.home-pj, .srv-fotos) :is(li, figure) small { display: block !important; font: 400 15px/1.4 Jost, Arial, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #303030 !important; }
+  /* ───── Início: números logo abaixo da capa e chamada da campanha */
+  .home-num { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 1.5rem !important; width: var(--studio-width) !important; max-width: 75rem !important; margin: 0 auto !important; padding: clamp(2.5rem, 5vw, 4.5rem) 0 0 !important; }
+  .home-num strong { display: block !important; font: 200 clamp(2.4rem, 5vw, 4rem)/1.05 'Josefin Sans', sans-serif !important; font-variation-settings: "wght" 200 !important; color: #0A0A0A !important; white-space: nowrap !important; }
+  .home-num span { display: block !important; margin-top: 6px !important; font: 400 16px/1.35 Jost, Arial, sans-serif !important; color: #303030 !important; }
+  .home-camp { display: flex !important; flex-wrap: wrap !important; gap: 4px 24px !important; align-items: baseline !important; box-sizing: border-box !important; width: var(--studio-width) !important; max-width: 75rem !important; margin: clamp(2rem, 4vw, 3rem) auto 0 !important; padding: 20px 24px !important; border-radius: 16px !important; background: #85CED1 !important; color: #0A0A0A !important; text-decoration: none !important; font: 400 16px/1.45 Jost, Arial, sans-serif !important; }
+  .home-camp b { font: 400 20px/1.2 'Josefin Sans', sans-serif !important; }
+  .home-camp:hover span { text-decoration: underline !important; }
+  @media (max-width: 760px) { .home-num { grid-template-columns: 1fr 1fr !important; gap: 1.75rem 1.25rem !important; } }
+  /* Fotos de projetos com link e sites no ar */
+  .srv-fotos a { display: block !important; color: inherit !important; text-decoration: none !important; }
+  .srv-fotos a:hover b, .home-pj a:hover b { text-decoration: underline !important; text-underline-offset: 4px !important; }
+  html body main.srv .srv-fotos.srv-sites { grid-template-columns: repeat(3, 1fr) !important; }
+  html body main.srv .srv-fotos.srv-sites figure img { aspect-ratio: 3 / 2 !important; object-fit: cover !important; height: auto !important; width: 100% !important; }
+  @media (max-width: 760px) { html body main.srv .srv-fotos.srv-sites { grid-template-columns: 1fr !important; } }
+  /* Sobre: formação, experiência e studio */
+  .sobre-cv { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 2rem !important; padding: clamp(2.5rem, 5vw, 4.5rem) 0 !important; }
+  .sobre-cv h2 { margin: 0 0 .75rem !important; font: 200 clamp(1.6rem, 2.6vw, 2.2rem)/1.2 'Josefin Sans', sans-serif !important; font-variation-settings: "wght" 200 !important; letter-spacing: .04em !important; text-transform: uppercase !important; color: #0A0A0A !important; }
+  .sobre-cv ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+  .sobre-cv li { margin: 0 0 .6rem !important; font: 400 17px/1.45 Jost, Arial, sans-serif !important; color: #0A0A0A !important; }
+  @media (max-width: 760px) { .sobre-cv { grid-template-columns: 1fr !important; } }
 }

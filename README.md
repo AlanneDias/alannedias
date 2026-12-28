@@ -79,6 +79,13 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 - Rodapé único em todas as páginas: serviços, studio, redes sociais, bandeiras de pagamento e aviso de medição. Estilo em `assets/studio-rodape.css`; ao mudar o HTML, mude em todas as páginas.
 - Valores: site a partir de R$ 800; hospedagem do site institucional R$ 60/mês ou R$ 720/ano; identidade visual e monograma de casamento com até 3 rodadas de ajustes.
 
+## Projetos, sites e campanha
+
+- Os cards de "Projetos" (Início e Identidade visual) abrem o projeto certo em `/post/exemplos-de-identidade-visual/#...` (também em `/en/` e `/es/`). Projeto novo: criar o `<h3 id>` com texto e foto nos três artigos e apontar o card para ele.
+- `criacao-de-sites` mostra sites no ar (`.srv-sites`, fotos `img/projetos/site-*.webp`). Conferir de tempos em tempos se os links ainda abrem.
+- Prazos: site 15 a 30 dias úteis, sem opção de urgência no orçamento; identidade para empresas 10; casamento 20.
+- Campanha Ano Novo: a chamada da Início some e a página avisa o encerramento sozinha em 31/12/2026 (data no código das duas páginas).
+
 ## Segurança e publicação
 
 O projeto é estático e não possui login, tokens de acesso nem backend de autenticação. O orçamento é calculado no navegador e enviado como mensagem pré-preenchida ao WhatsApp, portanto os valores devem ser confirmados antes de qualquer cobrança. Não adicione senhas, credenciais, tokens de API ou informações privadas aos arquivos publicados. Proteja a conta GitHub com autenticação em dois fatores e mantenha HTTPS ativado na hospedagem.
