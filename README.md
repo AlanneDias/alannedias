@@ -62,6 +62,10 @@ Prazo da identidade visual de casamento: 20 dias úteis, na página de casamento
 
 `/en/wedding-monogram/` segue a mesma lógica: US$ 21 e expresso a US$ 31,50, com links próprios do PayPal ("Custom Wedding Monogram"). O atributo `data-data` no formulário pergunta a data do casamento. Não mostre preço em real nessa página. Nas páginas em inglês, o monograma custa US$ 21; na Início e no orçamento o valor é `119.48`, que o conversor mostra como US$ 21,00.
 
+## Página de links da bio
+
+`/links/` recebe o clique da bio do TikTok e do Instagram: quatro botões e o WhatsApp, sem menu. Use os endereços `https://alannedias.com/links/?utm_source=tiktok&utm_medium=bio` e `?utm_source=instagram&utm_medium=bio`: a origem segue até a planilha de pedidos. Os preços estão escritos na página; ao mudar um preço, altere aqui também. As fotos `img/links-*.webp` são recortes leves.
+
 ## Segurança e publicação
 
 O projeto é estático e não possui login, tokens de acesso nem backend de autenticação. O orçamento é calculado no navegador e enviado como mensagem pré-preenchida ao WhatsApp, portanto os valores devem ser confirmados antes de qualquer cobrança. Não adicione senhas, credenciais, tokens de API ou informações privadas aos arquivos publicados. Proteja a conta GitHub com autenticação em dois fatores e mantenha HTTPS ativado na hospedagem.
