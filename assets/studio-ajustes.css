@@ -12,7 +12,7 @@
   body :is(.lbl, .eyebrow, .pl, .stat-label, .studio-footer-credit, .studio-footer-note) { font-size: 13px !important; }
   html body footer.studio-footer :is(.studio-footer-credit, .studio-footer-note) { font-size: 13px !important; color: #0A0A0A !important; }
 
-  /* Subtítulo da capa: preto cheio. No celular fica acima do título, fora do cabelo. */
+  /* Subtítulo da capa: preto cheio. No celular fica à direita, abaixo do título, no fundo cinza. */
   .h2o h1.h2t .l3 { font-size: clamp(14px, 1.15vw, 17px) !important; letter-spacing: .12em !important; opacity: 1 !important; color: #0A0A0A !important; mix-blend-mode: normal !important; font-weight: 500 !important; font-variation-settings: "wght" 500 !important; }
 
   /* Barra do topo com o mesmo fundo da página (sem faixa cinza nas páginas claras) */
@@ -26,8 +26,8 @@
   body :is(.studio-logo, nav.nav .logo) { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
 
   @media (max-width: 760px) {
-    .h2o h1.h2t { display: flex !important; flex-direction: column !important; top: 60px !important; }
-    .h2o h1.h2t .l3 { order: -1 !important; margin: 0 0 8px !important; padding: 0 16px !important; text-align: left !important; font-size: 13px !important; letter-spacing: .04em !important; }
+    .h2o h1.h2t { display: flex !important; flex-direction: column !important; top: 84px !important; }
+    .h2o h1.h2t .l3 { margin: 14px 0 0 !important; padding: 0 16px !important; text-align: right !important; font-size: 15px !important; line-height: 1.35 !important; letter-spacing: .02em !important; text-transform: none !important; }
     body :is(.studio-dock, nav.dock) a { letter-spacing: .04em !important; }
   }
 
