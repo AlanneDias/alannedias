@@ -1,0 +1,18 @@
+/* Blog e posts: somente Montserrat. Carregado por último em /blog/ e /post/.
+   A cadeia de :not(#_) vence as regras com !important das outras folhas. */
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format("woff2")}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body,
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body *{font-family:Montserrat,Arial,sans-serif!important;font-variation-settings:normal!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body main :is(h1,h2,h3){text-transform:none!important;letter-spacing:-.015em!important;font-weight:600!important;text-wrap:balance}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body main h1{font-size:clamp(1.8rem,4vw,2.75rem)!important;line-height:1.18!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry h2{font-size:clamp(1.35rem,2.6vw,1.75rem)!important;line-height:1.25!important;margin:0 0 .8rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry h3{font-size:1.125rem!important;line-height:1.35!important;letter-spacing:0!important;margin:1.6rem 0 .35rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry :is(p,li):not(.eyebrow,.prompt *){font-size:1.0625rem!important;line-height:1.7!important;font-weight:400!important;letter-spacing:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry :is(strong,b){font-weight:600!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry :is(td,th){font-size:.9375rem!important;line-height:1.5!important;font-weight:400!important;letter-spacing:0!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry th{font-weight:600!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry .cta{font-size:.9375rem!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry ul.ideias h3{font-size:1.0625rem!important;margin:.8rem 0 .3rem!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .entry ul.ideias p{font-size:.9375rem!important;line-height:1.55!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .blog-card h2{font-size:1.1875rem!important;line-height:1.35!important}
+html:not(#_):not(#_):not(#_):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .blog-card h2 a{font-size:inherit!important;font-weight:600!important;letter-spacing:inherit!important}
