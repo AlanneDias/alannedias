@@ -382,13 +382,13 @@ const CATS = [
      {id:'mono2', n:'Pacote com 2 monogramas', d:'Você recebe 2 artes digitais personalizadas.', p:160, inclui:0},
      {id:'mono3', n:'Pacote com 3 monogramas', d:'Você recebe 3 artes digitais personalizadas.', p:240, inclui:0}],
    itens:null,
-   extras:[{id:'video', n:'Vídeo do monograma sendo desenhado', p:50}]},
+   extras:[{id:'moldura', n:'Moldura', d:'Moldura ao redor do monograma.', p:50},{id:'video', n:'Vídeo do monograma sendo desenhado', p:50}]},
   {id:'casamento', nome:'CASAMENTO', titulo:'Identidade visual para casamentos',
    base:[
      {id:'mono', n:'Monograma do casal', d:'Você informa os nomes ou as iniciais do casal e recebe o monograma pronto em arquivo digital. A entrega é somente digital.', p:97, inclui:0},
      {id:'idv', n:'Identidade visual para casamento', d:'Criação do monograma, das cores e das fontes, apresentação em mockups e 4 artes digitais incluídas. Você escolhe quais receber.', p:700, inclui:4}],
    itens:ITENS_CASAMENTO, extraP:75,
-   extras:[{id:'video', n:'Vídeo do monograma sendo desenhado', p:50, only:'mono'}]},
+   extras:[{id:'moldura', n:'Moldura', d:'Moldura ao redor do monograma.', p:50, only:'mono'},{id:'video', n:'Vídeo do monograma sendo desenhado', p:50, only:'mono'}]},
   {id:'empresa', nome:'EMPRESA', titulo:'Identidade visual para empresas',
    base:[{id:'idv', n:'Identidade visual para empresas', d:'Símbolo e logo, paleta de cores, fontes, manual da marca e quatro artes digitais à sua escolha.', p:980, inclui:4}],
    itens:ITENS_EMPRESA, extraP:75,
@@ -644,7 +644,7 @@ function renderSteps(c,s,P){
   if(extrasDisp.length && b){
     const s3=step('Extras', 'Opcional');
     const g3=document.createElement('div'); g3.className='opts';
-    extrasDisp.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,'Registro em vídeo do processo de desenho do monograma.','+ '+brl(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
+    extrasDisp.forEach(e=>g3.appendChild(opt('checkbox','ex-'+c.id,s.extras.includes(e.id),!s.base,e.n,e.d||'Registro em vídeo do processo de desenho do monograma.','+ '+brl(e.p),null,ev=>{ if(ev.target.checked) s.extras.push(e.id); else s.extras=s.extras.filter(x=>x!==e.id); render();})));
     s3.appendChild(g3);
     P.appendChild(s3);
   }
@@ -713,9 +713,9 @@ function renderResumo(){
   document.getElementById('quote-mobile-total').textContent=prefixo+brl(T);
   document.getElementById('resumo-orcamento').classList.toggle('quote-empty', !pronto);
   cp.disabled=!pronto; cp.style.opacity=cp.disabled?'.4':'';
-  const so=st[atual], linkPag=(window.StudioFx?.currency??'BRL')==='BRL' && precoFixo() && so.base==='mono' && !so.urg ? (so.extras.includes('video')?'2Y3dhhw':'2tE2pg9') : null;
+  const so=st[atual], linkPag=(window.StudioFx?.currency??'BRL')==='BRL' && precoFixo() && so.base==='mono' && !so.urg ? (so.extras.includes('moldura')?(so.extras.includes('video')?'2sQbQvE':'14Q4axH'):so.extras.includes('video')?'2Y3dhhw':'2tE2pg9') : null;
   const pg=document.getElementById('pagar');
-  if(linkPag){pg.href='https://www.mercadopago.com.br/link/'+linkPag;pg.textContent='Pagar '+brl(T);pg.dataset.valor=T;pg.dataset.compra=atual==='casamento'?'casamento':'tatuagem';pg.dataset.produto=(atual==='casamento'?'Monograma de casamento':'Monograma')+(so.extras.includes('video')?' com vídeo':'');pg.hidden=false;z.classList.add('quote-zap-alt');['background:#D4D4D4','color:#0A0A0A','-webkit-text-fill-color:#0A0A0A','border-color:#D4D4D4','width:100%','align-self:stretch'].forEach(d=>{const[k,v]=d.split(':');z.style.setProperty(k,v,'important')});}
+  if(linkPag){pg.href='https://www.mercadopago.com.br/link/'+linkPag;pg.textContent='Pagar '+brl(T);pg.dataset.valor=T;pg.dataset.compra=atual==='casamento'?'casamento':'tatuagem';pg.dataset.produto=(atual==='casamento'?'Monograma de casamento':'Monograma')+(so.extras.includes('moldura')?' com moldura'+(so.extras.includes('video')?' e vídeo':''):so.extras.includes('video')?' com vídeo':'');pg.hidden=false;z.classList.add('quote-zap-alt');['background:#D4D4D4','color:#0A0A0A','-webkit-text-fill-color:#0A0A0A','border-color:#D4D4D4','width:100%','align-self:stretch'].forEach(d=>{const[k,v]=d.split(':');z.style.setProperty(k,v,'important')});}
   else{pg.hidden=true;pg.removeAttribute('href');z.classList.remove('quote-zap-alt');['background','color','-webkit-text-fill-color','border-color','width','align-self'].forEach(k=>z.style.removeProperty(k));}
   av.textContent=linkPag?'Valor fixo no Pix ou no cartão à vista. No parcelado, há acréscimo do cartão.':'Eu confirmo o valor antes do pagamento.';
   const email = document.getElementById('enviar-email');
@@ -1586,7 +1586,7 @@ html:not(#_):not(#__):not(#___):not(#____) body[data-studio-page="quote"] #resum
 @layer quote-approved{
   body[data-studio-page="quote"] .wrap :is(.step-h small,.opt .d,.opt .p,#enviar-email,#copiar){letter-spacing:normal!important;word-spacing:normal!important}
 }
-</style><script src="/assets/compra-direta.js?v=16" defer></script>
+</style><script src="/assets/compra-direta.js?v=20" defer></script>
 <link rel="stylesheet" href="/assets/studio-rodape.css?v=2">
 <link rel="stylesheet" href="/assets/studio-orcamento.css?v=1">
 </body>
